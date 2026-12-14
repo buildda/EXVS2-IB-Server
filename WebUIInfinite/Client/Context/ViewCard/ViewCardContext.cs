@@ -9,5 +9,4 @@ public class ViewCardContext
     public string ChipId { get; set; } = string.Empty;
     public TriadCourseOverallResult TriadCourseOverallResult { get; set; } = new();
     public List<BattleHistorySummary> BattleHistorySummaries { get; set; } = new();
-    public PlayerStatistics? Statistics { get; set; }
 }

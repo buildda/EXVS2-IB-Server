@@ -35,9 +35,10 @@ public class GetPlayerLevelCommandHandler : IRequestHandler<GetPlayerLevelComman
         {
             RoundLevel = 0, // Legacy DTO field; rounds are not used by the current client.
             PlayerLevel = playerLevel.PlayerLevelId,
-            BadgeId = playerLevel.BadgeId,
             CurrentExp = playerLevel.PlayerExp,
             AbleToStepUpRound = false,
+            BadgeId = playerLevel.BadgeId,
+            BadgeExp = playerLevel.BadgeExp,
             ExpRequirement = new ExpRequirement()
             {
                 Round1Exp = PlayerLevelExp.Round1Exp,

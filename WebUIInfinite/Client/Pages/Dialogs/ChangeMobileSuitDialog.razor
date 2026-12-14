@@ -23,13 +23,13 @@
 <MudDialog>
     <DialogContent>
         <MudTable Elevation="5" Items="@_mobileSuits" Filter="@Filter" @ref="_mudTable" @bind-SelectedItem="@_selectedMobileSuit"
-                  RowClassFunc="@SelectedRowClassFunc" T="MobileSuit" Hover="true" FixedHeader="true" RowsPerPage="@_pageSizeOptions[0]">
+                  RowClassFunc="@SelectedRowClassFunc" T="MobileSuit" Hover="true" FixedHeader="true">
             <ColGroup>
                 <col style="width: 50px;" />
                 <col />
             </ColGroup>
             <ToolBarContent>
-                <MudTextField @bind-Value="_searchString" Placeholder="Search" Adornment="Adornment.Start" Immediate="false"
+                <MudTextField @bind-Value="_searchString" Placeholder="@localizer["search"]" Adornment="Adornment.Start" Immediate="false"
                               AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0">
                 </MudTextField>
             </ToolBarContent>
@@ -59,7 +59,7 @@
                         @localizer["msdialog_series"]
                     </MudTableSortLabel>
                 </MudTh>
-                <MudTh Style="text-align: center;">
+                <MudTh>
                     <MudTableSortLabel SortBy="@(new Func<MobileSuit, object>(x => x.Cost))">
                         Cost
                     </MudTableSortLabel>
@@ -99,7 +99,7 @@
                     }
                     <div class="d-flex flex-grow-1 gap-4">
                         <div class="d-flex flex-none my-auto">
-                            <MudImage ObjectPosition="ObjectPosition.Center" Src="@mobileSuitImagePath" Fluid="true" ObjectFit="ObjectFit.Cover" Width="120"/>
+                            <MudImage ObjectPosition="ObjectPosition.Center" Src="@mobileSuitImagePath" Fluid="true" ObjectFit="ObjectFit.Cover" Width="119" Height="80"/>
                         </div>
                         <div class="d-flex my-auto">
                             @NameService.GetMobileSuitName(context.Id)
@@ -110,48 +110,57 @@
                     @{
                         var pilotImagePath = $"images/pilots/{context.Id}_0.webp";
                         var pilotName = @NameService.GetMobileSuitPilotName(context.Id);
-
-                        if (pilotName == "-" || pilotName == "?" || pilotName == "/")
+                    }
+                    <div class="d-flex flex-column align-center" style="width: 100%; text-align: center;">
+                        @if (pilotName == "-" || pilotName == "?" || pilotName == "/")
                         {
-                            @NameService.GetMobileSuitPilotName(context.Id)
+                            <MudText Typo="Typo.body2">@pilotName</MudText>
                         }
                         else
                         {
-                            <MudImage ObjectPosition="ObjectPosition.Center" Src="@pilotImagePath" Fluid="true" ObjectFit="ObjectFit.Cover" Width="180"/>
-                            <br/>
-                            @NameService.GetMobileSuitPilotName(context.Id)
+                            <MudImage ObjectPosition="ObjectPosition.Center" Src="@pilotImagePath" Fluid="true"
+                                      ObjectFit="ObjectFit.Cover" Width="180" Style="max-width: 100%;"/>
+                            <MudText Typo="Typo.body2" Class="mt-1">@pilotName</MudText>
                         }
-                    }
+                    </div>
                 </MudTd>
                 <MudTd DataLabel="@localizer["msdialog_pilot_seiyuu"]" Class="cursor-pointer">@NameService.GetMobileSuitSeiyuuName(context.Id)</MudTd>
                 <MudTd DataLabel="@localizer["msdialog_series"]" Class="cursor-pointer">@NameService.GetMobileSuitSeriesName(context.Id)</MudTd>
-                <MudTd DataLabel="Cost" Class="cursor-pointer" Style="text-align: center;">
-                    @if (context.Id == 0)
+                @{
+                    var cost = "N/A";
+                    var costStyle = "";
+                    if (context.Id > 0)
                     {
-                        <span>N/A</span>
-                    }
-                    else if (context.Cost == 0)
-                    {
-                        <em>ALL</em>
-                    }
-                    else if (CostColor(context.Cost) is string color)
-                    {
-                        var cost = context.Cost;
-                        if (_unavailableCostImages.Contains(cost))
+                        cost = context.Cost.ToString();
+
+                        if (context.Cost == 1500)
                         {
-                            <span style="font-style: italic; font-weight: bold; color: @color;">@cost</span>
+                            costStyle = "font-style: italic; font-weight: bold; color: rgb(153, 255, 0);";
                         }
-                        else
+                        
+                        if (context.Cost == 2000)
                         {
-                            <img @key="cost" src="@($"images/cost/{cost}.webp")" alt="@cost" width="85"
-                                 style="vertical-align: middle;" @onerror="() => _unavailableCostImages.Add(cost)" />
+                            costStyle = "font-style: italic; font-weight: bold; color: rgb(255, 241, 29);";
+                        }
+                        
+                        if (context.Cost == 2500)
+                        {
+                            costStyle = "font-style: italic; font-weight: bold; color: rgb(255, 137, 0);";
+                        }
+                        
+                        if (context.Cost == 3000)
+                        {
+                            costStyle = "font-style: italic; font-weight: bold; color: rgb(247, 0, 58);";
+                        }
+
+                        if (context.Id > 0 && context.Cost == 0)
+                        {
+                            cost = "ALL";
+                            costStyle = "font-style: italic;";
                         }
                     }
-                    else
-                    {
-                        @context.Cost
-                    }
-                </MudTd>
+                }
+                <MudTd DataLabel="Cost" Class="cursor-pointer" Style="@costStyle">@cost</MudTd>
                  @{
                     if (context.Id == 0 || context.MasteryPoint < 0)
                     {
@@ -198,7 +207,7 @@
                 }
             </RowTemplate>
             <PagerContent>
-                <MudTablePager PageSizeOptions="@_pageSizeOptions" />
+                <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@_pageSizeOptions" />
             </PagerContent>
         </MudTable>
         <MudText Class="mt-4 d-block" Typo="Typo.caption">
@@ -206,8 +215,8 @@
         </MudText>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Color="Color.Primary" OnClick="Submit">Ok</MudButton>
+        <MudButton OnClick="Cancel">@localizer["dialog_cancel"]</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">@localizer["dialog_ok"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -234,17 +243,6 @@
 
     private readonly int[] _pageSizeOptions = { 5, 10, 25, 50, 100 };
 
-    private readonly HashSet<uint> _unavailableCostImages = new();
-
-    private static string? CostColor(uint cost) => cost switch
-    {
-        1500 => "#99ff00",
-        2000 => "#fff11d",
-        2500 => "#ff8900",
-        3000 => "#f7003a",
-        _ => null
-    };
-
     private MudTable<MobileSuit> _mudTable = null!;
     
     // ReSharper disable once NotAccessedField.Local
@@ -253,10 +251,10 @@
     protected override async Task OnInitializedAsync()
     {
         await base.OnInitializedAsync();
-        _mobileSuits = AggregatedMobileSuits.Where(ms => ms.Id is >= 1 and <= 1000).ToList();
+        _mobileSuits = AggregatedMobileSuits.Where(ms => ms.Id is >= 1 and <= 65534).ToList();
         _selectedMobileSuit = _mobileSuits.FirstOrDefault(ms => ms.Id == Data);
-        if (_selectedMobileSuit is not null)
-            _selectedPage = CalculateCurrentPage(_mobileSuits, _selectedMobileSuit, _pageSizeOptions[0]);
+        var firstPageOption = _pageSizeOptions.ToList().FirstOrDefault();
+        _selectedPage = CalculateCurrentPage(_mobileSuits, _selectedMobileSuit, firstPageOption);
     }
 
     protected override void OnAfterRender(bool firstRender)

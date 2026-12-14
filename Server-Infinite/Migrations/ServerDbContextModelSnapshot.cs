@@ -1497,9 +1497,6 @@ namespace ServerInfinite.Migrations
                     b.Property<uint>("DefaultGaugeDesignId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("ReplaySettingsJson")
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("StageRandoms")
                         .IsRequired()
                         .HasColumnType("TEXT");

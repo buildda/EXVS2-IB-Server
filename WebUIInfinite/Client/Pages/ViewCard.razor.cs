@@ -11,72 +11,83 @@ public partial class ViewCard
     [Parameter]
     public string ChipId { get; set; } = string.Empty;
     
+    [Parameter]
+    public string AccessCode { get; set; } = string.Empty;
+
+    // Blazor 的查询字符串绑定不支持 uint?/int? 这类可空数值，改成 string 后手动解析。
+    [SupplyParameterFromQuery(Name = "msId")]
+    public string? MsIdQuery { get; set; }
+
+    [SupplyParameterFromQuery(Name = "battleId")]
+    public string? BattleIdQuery { get; set; }
+
+    public uint? MsId => uint.TryParse(MsIdQuery, out var mobileSuitId) ? mobileSuitId : null;
+
+    public int? BattleId => int.TryParse(BattleIdQuery, out var battleHistoryId) ? battleHistoryId : null;
+
+    private int _activeTabIndex;
+
     [Inject]
-    private IJSRuntime _jsRuntime { get; set; } = null!;
+    private IJSRuntime? _jsRuntime { get; set; }
     
     private string? errorMessage = null;
     
     private readonly List<BreadcrumbItem> breadcrumbs = new();
     
-    private ViewCardContext _viewCardContext = new();
-    private const int HistoryTab = 1;
-    private int _activeTab;
-    private bool _historyLoaded;
-    private bool _historyFailed;
+    private readonly ViewCardContext _viewCardContext = new();
     
-    [Inject] private BattleHistoriesFiller _battleHistoriesFiller { get; set; } = null!;
+    [Inject] private TriadCourseOverallResultFiller _triadCourseOverallResultFiller { get; set; }
+
     
     private bool _loading = true;
     
-    protected override async Task OnParametersSetAsync()
+    protected override async Task OnInitializedAsync()
     {
-        _loading = true;
-        errorMessage = null;
-        _activeTab = 0;
-        _historyLoaded = _historyFailed = false;
-        breadcrumbs.Clear();
+        await base.OnInitializedAsync();
         breadcrumbs.Add(new BreadcrumbItem("Menu", href: $"Cards/SingularCardMenu/{ChipId}", disabled: false));
-        var context = new ViewCardContext { ChipId = ChipId };
-        _viewCardContext = context;
+
         try
         {
-            context.AccessCode = await _jsRuntime.InvokeAsync<string>("accessCode.get");
-            if (string.IsNullOrWhiteSpace(context.AccessCode))
-            {
-                errorMessage = localizer["stats_load_error"];
-                return;
-            }
+            AccessCode = await _jsRuntime.InvokeAsync<string>("accessCode.get");
         }
-        catch (Exception ex)
+        catch (Exception exception)
         {
-            if (context == _viewCardContext)
-                errorMessage = localizer["stats_load_error"];
-            Logger.LogWarning("Could not open card ({Error})", ex.GetType().Name);
+            Logger.LogWarning(exception, "Failed to read access code from localStorage.");
+            AccessCode = string.Empty;
         }
-        finally
+
+        if (string.IsNullOrEmpty(AccessCode))
         {
-            if (context == _viewCardContext)
-                _loading = false;
+            errorMessage = localizer["invalid_user_login"];
+            return;
+        }
+
+        _viewCardContext.AccessCode = AccessCode;
+        _viewCardContext.ChipId = ChipId;
+
+        try
+        {
+            await _triadCourseOverallResultFiller.Fill(_viewCardContext);
+        }
+        catch (Exception exception)
+        {
+            Logger.LogWarning(exception, "Failed to load triad course results.");
         }
     }
     
-    private Task TabChanged() => _activeTab == HistoryTab
-        ? ShowAllHistory() : Task.CompletedTask;
-
-    private async Task ShowAllHistory()
+    protected override void OnParametersSet()
     {
-        if (_historyLoaded) return;
-        _historyFailed = false;
-        var context = _viewCardContext;
-        try
+        _loading = false;
+
+        if (MsId is not null || BattleId is not null)
         {
-            await _battleHistoriesFiller.Fill(context);
-            if (context == _viewCardContext) _historyLoaded = true;
+            // Tabs: 战绩(0) 使用率(1) 场数(2) 胜场(3) 胜率(4) 街机(5) 对战记录(6) 截图(7)
+            _activeTabIndex = 6;
         }
-        catch (Exception ex)
+        else
         {
-            if (context == _viewCardContext) _historyFailed = true;
-            Logger.LogWarning("Could not load battle history ({Error})", ex.GetType().Name);
+            _activeTabIndex = 0;
         }
     }
+
 }

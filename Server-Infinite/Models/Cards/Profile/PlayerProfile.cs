@@ -22,7 +22,7 @@ public class PlayerProfile : BaseEntity
     
     [Required]
     /// <summary>1 = open_player_level true; 0 = false. Maps to PreLoadCard <c>open_player_level</c>.</summary>
-    public uint OpenEchelon { get; set; } = 0;
+    public uint OpenEchelon { get; set; } = 1;
     
     [Required]
     public bool OpenSkillpoint { get; set; } = true;

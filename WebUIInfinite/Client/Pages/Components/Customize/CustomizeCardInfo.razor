@@ -1,0 +1,153 @@
+@using System.Net.Http.Json
+@using WebUIInfinite.Client.Context.CustomizeCard
+@using WebUIInfinite.Client.Services
+@using WebUIInfinite.Shared.Dto.Card
+@using WebUIInfinite.Shared.Dto.Response
+
+@inject HttpClient Http
+@inject ISnackbar Snackbar
+@inject IResponseSnackService ResponseSnackService
+@inject IJSRuntime JsRuntime
+
+<MudCard Class="my-2" Elevation="5">
+    <MudCardHeader>
+        <CardHeaderContent>
+            <MudText Typo="Typo.h6">@localizer["card_info"]</MudText>
+        </CardHeaderContent>
+        <CardHeaderActions>
+            <MudIconButton Icon="@Icons.Material.Filled.Save" Variant="Variant.Filled" OnClick="@Save"
+                           Color="Color.Primary" Size="Size.Large" aria-label="save"></MudIconButton>
+        </CardHeaderActions>
+    </MudCardHeader>
+    <MudCardContent>
+        <MudStack Spacing="3">
+            <MudTextField T="string" @bind-Value="_accessCode" @bind-Value:after="ValidateAccessCode"
+                          Label="@localizer["card_access_code"]"
+                          Variant="Variant.Outlined"
+                          Immediate="true"
+                          Error="@_accessCodeError"
+                          ErrorText="@(@_accessCodeError ? localizer["card_access_code_required"].Value : null)"/>
+            <MudTextField T="string" @bind-Value="_chipId" @bind-Value:after="ValidateChipId"
+                          Label="@localizer["card_chip_id"]"
+                          Variant="Variant.Outlined"
+                          Immediate="true"
+                          Error="@_chipIdError"
+                          ErrorText="@(@_chipIdError ? localizer["card_chip_id_required"].Value : null)"/>
+            <MudText Typo="Typo.body2" Class="mud-text-secondary">
+                @localizer["card_created_at"]: @FormatCreatedAt()
+            </MudText>
+        </MudStack>
+    </MudCardContent>
+</MudCard>
+
+@code {
+    [Parameter]
+    public CustomizeCardContext CustomizeCardContext { get; set; } = new();
+
+    private string _accessCode = string.Empty;
+    private string _chipId = string.Empty;
+    private DateTime _createdAt = DateTime.MinValue;
+    private bool _accessCodeError;
+    private bool _chipIdError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            var credentials = await Http.GetFromJsonAsync<CardCredentialsDto>(
+                $"/ui/card/getCredentials/{CustomizeCardContext.AccessCode}/{CustomizeCardContext.ChipId}");
+
+            if (credentials is null)
+            {
+                return;
+            }
+
+            _accessCode = credentials.AccessCode;
+            _chipId = credentials.ChipId;
+            _createdAt = credentials.CreatedAt;
+        }
+        catch (Exception)
+        {
+            _accessCode = CustomizeCardContext.AccessCode;
+            _chipId = CustomizeCardContext.ChipId;
+        }
+    }
+
+    private void ValidateAccessCode()
+    {
+        _accessCodeError = string.IsNullOrWhiteSpace(_accessCode);
+    }
+
+    private void ValidateChipId()
+    {
+        _chipIdError = string.IsNullOrWhiteSpace(_chipId);
+    }
+
+    private string FormatCreatedAt()
+    {
+        return _createdAt == DateTime.MinValue ? "-" : _createdAt.ToString("yyyy/MM/dd HH:mm");
+    }
+
+    private async Task Save()
+    {
+        ValidateAccessCode();
+        ValidateChipId();
+
+        if (_accessCodeError)
+        {
+            Snackbar.Add(localizer["card_access_code_required"], Severity.Error);
+            return;
+        }
+
+        if (_chipIdError)
+        {
+            Snackbar.Add(localizer["card_chip_id_required"], Severity.Error);
+            return;
+        }
+
+        var request = new UpdateCardCredentialsRequest
+        {
+            AccessCode = CustomizeCardContext.AccessCode,
+            ChipId = CustomizeCardContext.ChipId,
+            NewAccessCode = _accessCode.Trim(),
+            NewChipId = _chipId.Trim()
+        };
+
+        var response = await Http.PostAsJsonAsync("/ui/card/updateCredentials", request);
+        var result = await response.Content.ReadFromJsonAsync<BasicResponse>()
+                     ?? new BasicResponse { Success = false };
+
+        if (result.Success)
+        {
+            // 卡片凭据已变化：同步上下文与浏览器里的访问码，后续读写才不会失败。
+            CustomizeCardContext.AccessCode = request.NewAccessCode;
+            CustomizeCardContext.ChipId = request.NewChipId;
+
+            try
+            {
+                await JsRuntime.InvokeVoidAsync("accessCode.set", request.NewAccessCode);
+            }
+            catch (InvalidOperationException)
+            {
+                // 非浏览器环境（预渲染）时忽略。
+            }
+
+            ResponseSnackService.ShowBasicResponseSnack(Snackbar, result, localizer["card_info"]);
+            return;
+        }
+
+        if (result.Message == "card_already_exists")
+        {
+            Snackbar.Add(localizer["card_already_exists"], Severity.Error);
+            return;
+        }
+
+        ResponseSnackService.ShowBasicResponseSnack(Snackbar, result, localizer["card_info"]);
+    }
+}

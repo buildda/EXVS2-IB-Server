@@ -25,7 +25,22 @@
     </MudDrawer>
     <MudMainContent>
         <MudContainer MaxWidth="MaxWidth.Large" Class="my-16 pt-16">
-            @Body
+            <ErrorBoundary @ref="_errorBoundary">
+                <ChildContent>
+                    @Body
+                </ChildContent>
+                <ErrorContent Context="exception">
+                    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="mb-4">
+                        @localizer["unhandled_error_message"]
+                    </MudAlert>
+                    <MudText Typo="Typo.body2" Class="mb-4" Style="word-break: break-all;">
+                        @exception.Message
+                    </MudText>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="RecoverFromError">
+                        @localizer["unhandled_error_reload"]
+                    </MudButton>
+                </ErrorContent>
+            </ErrorBoundary>
         </MudContainer>
     </MudMainContent>
 </MudLayout>
@@ -33,12 +48,28 @@
 @code {
     bool _drawerOpen = true;
     bool _darkTheme = false;
-    string _darkThemeStr { get; set; }
+    string _darkThemeStr { get; set; } = string.Empty;
+
+    private ErrorBoundary? _errorBoundary;
+
+    private void RecoverFromError()
+    {
+        _errorBoundary?.Recover();
+    }
 
     protected override async Task OnInitializedAsync()
     {
-        var js = (IJSInProcessRuntime)JSRuntime;
-        _darkTheme = Convert.ToBoolean(await js.InvokeAsync<string>("blazorDarkTheme.get"));
+        try
+        {
+            var js = (IJSInProcessRuntime)JSRuntime;
+            var storedTheme = await js.InvokeAsync<string>("blazorDarkTheme.get");
+            _darkTheme = string.Equals(storedTheme, "true", StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception exception)
+        {
+            Logger.LogWarning(exception, "Failed to read dark theme preference, using light theme.");
+            _darkTheme = false;
+        }
 
         if (_darkTheme)
             _darkThemeStr = localizer["lighttheme"];
@@ -60,7 +91,14 @@
         else
             _darkThemeStr = localizer["darktheme"];
 
-        var js = (IJSInProcessRuntime)JSRuntime;
-        js.InvokeVoid("blazorDarkTheme.set", _darkTheme);
+        try
+        {
+            var js = (IJSInProcessRuntime)JSRuntime;
+            js.InvokeVoid("blazorDarkTheme.set", _darkTheme);
+        }
+        catch (Exception exception)
+        {
+            Logger.LogWarning(exception, "Failed to persist dark theme preference.");
+        }
     }
 }

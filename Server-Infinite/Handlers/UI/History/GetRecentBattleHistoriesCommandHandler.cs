@@ -8,7 +8,8 @@ using WebUIInfinite.Shared.Exception;
 
 namespace ServerInfinite.Handlers.UI.History;
 
-public record GetRecentBattleHistoriesCommand(string AccessCode, string ChipId) : IRequest<List<BattleHistorySummary>>;
+public record GetRecentBattleHistoriesCommand(string AccessCode, string ChipId, DateOnly? Date = null,
+    uint? MobileSuitId = null, int? BattleHistoryId = null) : IRequest<List<BattleHistorySummary>>;
 
 public class GetRecentBattleHistoriesCommandHandler : IRequestHandler<GetRecentBattleHistoriesCommand, List<BattleHistorySummary>>
 {
@@ -30,12 +31,54 @@ public class GetRecentBattleHistoriesCommandHandler : IRequestHandler<GetRecentB
             throw new InvalidCardDataException("Card Profile is invalid");
         }
 
-        var battleHistories = _context.BattleHistoryDbSet
-            .Where(x => x.CardId == cardProfile.Id)
+        var query = _context.BattleHistoryDbSet
+            .Where(x => x.CardId == cardProfile.Id);
+
+        (long Start, long End)? dateRange = request.Date is null
+            ? null
+            : GetUnixDateRange(request.Date.Value);
+
+        // SQLite 无法翻译 ulong 比较，先取出该卡的记录再在内存里按日期过滤。
+        var cardBattleHistories = query.ToList();
+
+        if (dateRange is not null)
+        {
+            cardBattleHistories = cardBattleHistories
+                .Where(x => (long) x.PlayedAt >= dateRange.Value.Start && (long) x.PlayedAt < dateRange.Value.End)
+                .ToList();
+        }
+
+        if (request.MobileSuitId is not null)
+        {
+            var historyIds = _context.BattleSelfDbSet
+                .Where(self => self.CardId == cardProfile.Id && self.MobileSuitId == request.MobileSuitId.Value)
+                .Select(self => self.BattleHistoryId)
+                .ToList();
+
+            cardBattleHistories = cardBattleHistories.Where(x => historyIds.Contains(x.Id)).ToList();
+        }
+
+        if (request.BattleHistoryId is not null)
+        {
+            cardBattleHistories = cardBattleHistories
+                .Where(x => x.Id == request.BattleHistoryId.Value)
+                .ToList();
+        }
+
+        var battleHistories = cardBattleHistories
             .OrderByDescending(x => (long) x.PlayedAt)
-            .ThenByDescending(x => x.Id)
-            .Take(100)
             .ToList();
+
+        if (request.MobileSuitId is not null)
+        {
+            var matchingIds = _context.BattleSelfDbSet
+                .Where(x => x.CardId == cardProfile.Id && x.MobileSuitId == request.MobileSuitId.Value)
+                .Select(x => x.BattleHistoryId)
+                .ToList()
+                .ToHashSet();
+
+            battleHistories = battleHistories.Where(x => matchingIds.Contains(x.Id)).ToList();
+        }
 
         var battleHistorySummaries = battleHistories
             .Select(battleHistory =>
@@ -49,7 +92,6 @@ public class GetRecentBattleHistoriesCommandHandler : IRequestHandler<GetRecentB
                 var battleHistorySummary = new BattleHistorySummary()
                 {
                     BattleHistoryId = battleHistory.Id,
-                    BattleMode = battleHistory.BattleMode,
                     PlayedAt = battleHistory.PlayedAt,
                     IsWin = battleHistory.IsWin,
                     ElapsedSeconds = battleHistory.ElapsedSeconds,
@@ -72,10 +114,37 @@ public class GetRecentBattleHistoriesCommandHandler : IRequestHandler<GetRecentB
         return Task.FromResult(battleHistorySummaries);
     }
 
+    private static (long Start, long End) GetUnixDateRange(DateOnly date)
+    {
+        var dayStart = date.ToDateTime(TimeOnly.MinValue);
+        var dayStartOffset = new DateTimeOffset(dayStart, TimeZoneInfo.Local.GetUtcOffset(dayStart));
+
+        return (dayStartOffset.ToUnixTimeSeconds(), dayStartOffset.AddDays(1).ToUnixTimeSeconds());
+    }
+
     private BattleHistoryPlayer CreateSelfPlayer(BattleHistory battleHistory, CardProfile cardProfile)
     {
         var selfPlayerRecord = _context.BattleSelfDbSet
-            .First(x => x.BattleHistoryId == battleHistory.Id && x.CardId == cardProfile.Id);
+            .FirstOrDefault(x => x.BattleHistoryId == battleHistory.Id && x.CardId == cardProfile.Id);
+
+        if (selfPlayerRecord is null)
+        {
+            // 老数据可能缺少 self 记录，返回占位玩家而不是让整个请求 500。
+            return new BattleHistoryPlayer
+            {
+                CardId = (uint) cardProfile.Id,
+                PlayerName = cardProfile.UserName,
+                ClassId = 0,
+                PrestigeId = 0,
+                LevelId = 1,
+                MobileSuitId = 0,
+                SkinId = 0,
+                Mastery = 0,
+                BurstType = battleHistory.BurstType,
+                ConsecutiveWinCount = battleHistory.ConsecutiveWinCount,
+                HasCard = true
+            };
+        }
 
         var selfPlayer = selfPlayerRecord.ToBattleHistoryPlayer();
         selfPlayer.ConsecutiveWinCount = battleHistory.ConsecutiveWinCount;

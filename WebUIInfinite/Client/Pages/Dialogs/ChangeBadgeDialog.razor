@@ -1,0 +1,119 @@
+@using WebUIInfinite.Client.Services.Badge
+@using WebUIInfinite.Shared.Dto.Common
+
+@inject IBadgeDataService BadgeDataService
+
+<style>
+    .selected {
+        background-color: #1E88E5 !important;
+    }
+
+    .selected > td {
+        color: white !important;
+    }
+</style>
+
+<MudDialog>
+    <DialogContent>
+        <MudTable Elevation="5" Items="@_badges" Filter="@Filter" @ref="_table" OnRowClick="@OnRowClick"
+                  RowClassFunc="@SelectedRowClassFunc" T="GeneralPreview" Hover="true" FixedHeader="true">
+            <ToolBarContent>
+                <MudTextField @bind-Value="_searchString" Placeholder="@localizer["search"]" Adornment="Adornment.Start"
+                              Immediate="false" AdornmentIcon="@Icons.Material.Filled.Search"
+                              IconSize="Size.Medium" Class="mt-0">
+                </MudTextField>
+            </ToolBarContent>
+            <HeaderContent>
+                <MudTh>
+                    <MudTableSortLabel SortBy="@(new Func<GeneralPreview, object>(x => x.Id))">
+                        Id
+                    </MudTableSortLabel>
+                </MudTh>
+                <MudTh>
+                    <MudTableSortLabel SortBy="@(new Func<GeneralPreview, object>(x => x.Value))">
+                        Name
+                    </MudTableSortLabel>
+                </MudTh>
+                <MudTh>
+                    <MudTableSortLabel SortBy="@(new Func<GeneralPreview, object>(x => x.Clues))">
+                        Clues
+                    </MudTableSortLabel>
+                </MudTh>
+                <MudTh>
+                    Preview
+                </MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="Id" Class="cursor-pointer">@context.Id</MudTd>
+                <MudTd DataLabel="Name" Class="cursor-pointer">@context.Value</MudTd>
+                <MudTd DataLabel="Clues" Class="cursor-pointer">@context.Clues</MudTd>
+                <MudTd DataLabel="Preview" Class="cursor-pointer">
+                    <img src="@($"images/player_level/badge/{context.Id}.webp")" alt="@context.Value"
+                         style="width: 120px; height: auto;" class="rounded-lg"
+                         onerror="this.style.visibility='hidden'"/>
+                </MudTd>
+            </RowTemplate>
+            <PagerContent>
+                <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@_pageSizeOptions"/>
+            </PagerContent>
+        </MudTable>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">@localizer["dialog_cancel"]</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">@localizer["dialog_ok"]</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = null!;
+
+    /// <summary>Badge id currently equipped on exvs2ob_battle_player_level.</summary>
+    [Parameter]
+    public uint BadgeId { get; set; }
+
+    private readonly int[] _pageSizeOptions = { 10, 25, 50, 100 };
+
+    private IReadOnlyList<GeneralPreview> _badges = Array.Empty<GeneralPreview>();
+    private MudTable<GeneralPreview> _table = null!;
+    private string _searchString = string.Empty;
+    private uint _selectedBadgeId;
+
+    protected override void OnInitialized()
+    {
+        _selectedBadgeId = BadgeId;
+        _badges = BadgeDataService.GetBadges();
+    }
+
+    private bool Filter(GeneralPreview? item)
+    {
+        if (item is null)
+        {
+            return false;
+        }
+
+        var aggregate = $"{item.Id}{item.Value}{item.Clues}";
+        return string.IsNullOrEmpty(_searchString) ||
+               aggregate.Contains(_searchString, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private string SelectedRowClassFunc(GeneralPreview element, int rowNumber)
+    {
+        return element.Id == _selectedBadgeId ? "selected" : string.Empty;
+    }
+
+    private void OnRowClick(TableRowClickEventArgs<GeneralPreview> args)
+    {
+        _selectedBadgeId = args.Item.Id;
+    }
+
+    private void Submit()
+    {
+        MudDialog.Close(DialogResult.Ok(_selectedBadgeId));
+    }
+
+    private void Cancel()
+    {
+        MudDialog.Cancel();
+    }
+}

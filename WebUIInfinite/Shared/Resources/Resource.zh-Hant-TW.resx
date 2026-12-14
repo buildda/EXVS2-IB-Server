@@ -103,7 +103,7 @@
 		<value>自定義信息</value>
 	</data>
     <data name="saveall" xml:space="preserve">
-		<value>全體保存</value>
+		<value>一鍵保存</value>
 	</data>
 
     <!-- Title Domain -->
@@ -228,7 +228,7 @@
 		<value>遊玩記錄顯示選項</value>
 	</data>
     <data name="playerleveldisplay" xml:space="preserve">
-		<value>玩家等級顯示</value>
+		<value>顯示玩家等級</value>
 	</data>
     <data name="bgmlistorder" xml:space="preserve">
 		<value>BGM列表 / 順序</value>
@@ -275,7 +275,7 @@
 		<value>機師服裝信息</value>
 	</data>
     <data name="save_hint_msskin" xml:space="preserve">
-		<value>機體換色信息</value>
+		<value>機體皮膚資訊</value>
 	</data>
     <data name="save_hint_commconfig" xml:space="preserve">
 		<value>自定義通訊信息</value>
@@ -306,7 +306,7 @@
 		<value>領航員設定</value>
 	</data>
     <data name="navisetting_uinavigator" xml:space="preserve">
-		<value>介面領航員</value>
+		<value>領航員</value>
 	</data>
     <data name="navisetting_battlenavigator" xml:space="preserve">
 		<value>戰鬥領航員</value>
@@ -377,7 +377,7 @@
 		<value>不明領航員</value>
 	</data>
     <data name="favmsdialog_bursttype" xml:space="preserve">
-		<value>覺醒種類</value>
+		<value>EX覺醒種類</value>
 	</data>
     <data name="favmsdialog_inbattlenavi" xml:space="preserve">
 		<value>戰鬥領航員</value>
@@ -447,16 +447,16 @@
 		<value>駕駛員</value>
 	</data>
     <data name="msskinsetting" xml:space="preserve">
-		<value>機體換色</value>
+		<value>機體皮膚</value>
 	</data>
     <data name="msskinhint" xml:space="preserve">
-		<value>表中不含無換色機體</value>
+		<value>表中不含無皮膚機體</value>
 	</data>
     <data name="msskinmsheader" xml:space="preserve">
 		<value>機體</value>
 	</data>
     <data name="msskinskinheader" xml:space="preserve">
-		<value>換色</value>
+		<value>皮膚</value>
 	</data>
     <data name="msskinpilotheader" xml:space="preserve">
 		<value>駕駛員</value>
@@ -500,10 +500,10 @@
 		<value>貼紙模式：0=禁用，1=自定義文本，圖片貼紙 ID 為 10001+（與檔名一致）。</value>
 	</data>
     <data name="communication_stamp_disable" xml:space="preserve">
-		<value>Disable</value>
+		<value>禁用通訊</value>
 	</data>
     <data name="communication_message_customize_text" xml:space="preserve">
-		<value>Using Customize Message Text</value>
+		<value>使用自訂通訊文字</value>
 	</data>
     <data name="communicationmessage_verbalmessagedown" xml:space="preserve">
 		<value>自定義通訊 (下)</value>
@@ -539,10 +539,10 @@
 		<value>線上隨機組隊通訊</value>
 	</data>
     <data name="communicationmessage_command_auto_flag" xml:space="preserve">
-		<value>自動指令訊息</value>
+		<value>自動通訊</value>
 	</data>
     <data name="communicationmessage_command_auto_flag_hint" xml:space="preserve">
-		<value>啟用後將略過上、下、左、右四則自定義通訊。</value>
+		<value>啟用此設定後戰鬥中將無法傳送已設定的通訊</value>
 	</data>
     <data name="communicationmessage_verbalmessagestart" xml:space="preserve">
 		<value>自定義通訊（開始）</value>
@@ -566,11 +566,8 @@
 		<value>操作模式</value>
 	</data>
     <data name="gamepad_command_display" xml:space="preserve">
-		<value>指令提示</value>
+		<value>操作指南顯示</value>
 	</data>
-  <data name="gamepad_mapping_hint" xml:space="preserve">
-    <value>鍵位設置僅在Normal Type (Custom)下生效</value>
-  </data>
     <data name="gamepad_style_default" xml:space="preserve">
 		<value>預設</value>
 	</data>
@@ -706,7 +703,7 @@
 		<value>駕駛員圖片顯示</value>
 	</data>
 	<data name="sticker_cutin_image_use_pilot" xml:space="preserve">
-		<value>使用覺醒立繪作為駕駛員圖片</value>
+		<value>使用覺醒插入作為駕駛員圖片顯示</value>
 	</data>
 	<data name="sticker_costume_for_pilot" xml:space="preserve">
 		<value>駕駛員圖片換裝</value>
@@ -741,7 +738,7 @@
 		<value>氣槽</value>
 	</data>
     <data name="triad_bursttype" xml:space="preserve">
-		<value>覺醒種類</value>
+		<value>EX覺醒種類</value>
 	</data>
     <data name="triad_cpums" xml:space="preserve">
 		<value>CPU 隊友機體</value>
@@ -948,7 +945,7 @@
 	</data>
 	<!-- Player Level Rank -->
 	<data name="server_player_level_ranks" xml:space="preserve">
-		<value>玩家等級排名</value>
+		<value>玩家等級排行榜</value>
 	</data>
 	<data name="server_player_level_ranks_note" xml:space="preserve">
 		<value>顯示了以玩家等級和經驗值排名的前100名玩家</value>
@@ -966,7 +963,7 @@
 		<value>經驗值</value>
 	</data>
 	<data name="server_player_level_ranks_leaderboard_total_battles" xml:space="preserve">
-		<value>總對戰場次</value>
+		<value>總對戰場數</value>
 	</data>
 	<data name="server_player_level_ranks_leaderboard_win" xml:space="preserve">
 		<value>勝場</value>
@@ -976,7 +973,7 @@
 	</data>
 	<!-- MS Usage View -->
 	<data name="server_mobile_suit_usages" xml:space="preserve">
-		<value>機體使用率</value>
+		<value>機體數據綜合排行榜</value>
 	</data>
 	<data name="server_mobile_suit_usages_table_ms" xml:space="preserve">
     	<value>機體</value>
@@ -985,7 +982,7 @@
     	<value>Cost</value>
   	</data>
 	<data name="server_mobile_suit_usages_table_total_battles" xml:space="preserve">
-    	<value>總對戰場次</value>
+    	<value>總對戰場數</value>
   	</data>
 	<data name="server_mobile_suit_usages_table_win" xml:space="preserve">
     	<value>勝場</value>
@@ -1003,7 +1000,7 @@
     	<value>勝率</value>
   	</data>
 	<data name="server_mobile_suit_usages_burst_type" xml:space="preserve">
-    	<value>覺醒種類</value>
+    	<value>EX覺醒種類</value>
   	</data>
 	<data name="server_mobile_suit_usages_burst_type_usage_rate" xml:space="preserve">
     	<value>使用率</value>
@@ -1102,7 +1099,7 @@
 		<value>CPU自動格擋</value>
 	</data>
     <data name="training_profile_command_hint" xml:space="preserve">
-		<value>指令提示</value>
+		<value>操作指南顯示</value>
 	</data>
     <data name="save_hint_training_profile" xml:space="preserve">
 		<value>訓練設定</value>
@@ -1116,7 +1113,7 @@
 		<value>登入提示</value>
 	</data>
     <data name="access_code_can_be_found_from" xml:space="preserve">
-		<value>登入碼(Access Code) 可以在以下地方找到</value>
+		<value>存取碼(Access Code) 可以在以下地方找到</value>
 	</data>
     <data name="access_code_source_1" xml:space="preserve">
 		<value>1. 萬代通行證 (Bana Passport)的背面</value>
@@ -1134,194 +1131,367 @@
   <data name="main_title" xml:space="preserve"><value>主稱號</value></data>
   <data name="sub_title_1" xml:space="preserve"><value>副稱號1</value></data>
   <data name="sub_title_2" xml:space="preserve"><value>副稱號2</value></data>
-    <data name="badge_and_level_settings" xml:space="preserve">
-      <value>徽章與等級</value>
-    </data>
-    <data name="player_level_settings" xml:space="preserve">
-      <value>等級設定</value>
-    </data>
-    <data name="player_badge_settings" xml:space="preserve">
-      <value>徽章設定</value>
-    </data>
-    <data name="player_level_input" xml:space="preserve">
-      <value>玩家等級</value>
-    </data>
-    <data name="player_level_range_error" xml:space="preserve">
-      <value>請輸入 1 到 1000 的整數。</value>
-    </data>
-    <data name="dialog_cancel" xml:space="preserve">
-      <value>取消</value>
-    </data>
-    <data name="dialog_ok" xml:space="preserve">
-      <value>確定</value>
-    </data>
-  <data name="replay_settings" xml:space="preserve">
-    <value>重播設定</value>
+  <data name="player_stats_title" xml:space="preserve">
+    <value>玩家戰績</value>
   </data>
-  <data name="replay_view_mode" xml:space="preserve">
-    <value>重播視角</value>
+  <data name="player_stats_mode" xml:space="preserve">
+    <value>類型</value>
   </data>
-  <data name="replay_view_card" xml:space="preserve">
-    <value>無</value>
+  <data name="player_stats_offline_solo" xml:space="preserve">
+    <value>店內單人對戰</value>
   </data>
-  <data name="replay_view_player" xml:space="preserve">
-    <value>玩家視角</value>
+  <data name="player_stats_offline_team" xml:space="preserve">
+    <value>店內組隊對戰</value>
   </data>
-  <data name="replay_view_team" xml:space="preserve">
-    <value>隊伍視角</value>
+  <data name="player_stats_class_solo" xml:space="preserve">
+    <value>排位單人對戰</value>
   </data>
-  <data name="replay_view_play" xml:space="preserve">
-    <value>遊玩視角</value>
+  <data name="player_stats_class_team" xml:space="preserve">
+    <value>排位組隊對戰</value>
   </data>
-  <data name="replay_view_dynamic" xml:space="preserve">
-    <value>動態視角</value>
+  <data name="player_stats_battle_count" xml:space="preserve">
+    <value>場數</value>
   </data>
-  <data name="replay_player_slot" xml:space="preserve">
-    <value>玩家位置</value>
+  <data name="player_stats_win_count" xml:space="preserve">
+    <value>勝場</value>
   </data>
-  <data name="replay_team_slot" xml:space="preserve">
-    <value>隊伍位置</value>
+  <data name="player_stats_win_rate" xml:space="preserve">
+    <value>勝率</value>
   </data>
-  <data name="replay_timeline" xml:space="preserve">
-    <value>顯示時間軸</value>
+  <data name="player_stats_mobile_suit_title" xml:space="preserve">
+    <value>各機體戰績</value>
   </data>
-  <data name="replay_hide_name" xml:space="preserve">
-    <value>隱藏其他玩家名稱</value>
+  <data name="player_stats_load_failed" xml:space="preserve">
+    <value>戰績載入失敗</value>
   </data>
-  <data name="replay_bgm_default" xml:space="preserve">
-    <value>預設 BGM</value>
+  <data name="player_stats_tab" xml:space="preserve">
+    <value>戰績</value>
   </data>
-  <data name="delete_card" xml:space="preserve">
-    <value>刪除此卡片</value>
+  <data name="badge_dialog_title" xml:space="preserve">
+    <value>修改玩家徽章</value>
   </data>
-  <data name="delete_card_warning" xml:space="preserve">
-    <value>此卡片所有資訊將被徹底刪除，確認要刪除嗎？</value>
+  <data name="badge_dialog_hint" xml:space="preserve">
+    <value>選擇要佩戴的徽章。</value>
   </data>
-  <data name="delete_card_irreversible" xml:space="preserve">
-    <value>此操作無法復原</value>
+  <data name="save_hint_badge" xml:space="preserve">
+    <value>玩家徽章</value>
   </data>
-  <data name="delete_card_access_code_prompt" xml:space="preserve">
-    <value>請輸入卡片 Access Code 以確認操作</value>
+  <data name="navigator_battle_show" xml:space="preserve">
+    <value>戰鬥中顯示領航員</value>
   </data>
-  <data name="delete_card_invalid_access_code" xml:space="preserve">
-    <value>Access Code 不正確，或此卡片已不存在。</value>
+  <data name="dialogtitle_changemobilesuit" xml:space="preserve">
+    <value>修改機體</value>
   </data>
-  <data name="delete_card_error" xml:space="preserve">
-    <value>無法刪除此卡片，請再試一次。</value>
+  <data name="gamepad_style_no_gamepad" xml:space="preserve">
+    <value>禁用手柄</value>
   </data>
-  <data name="delete_card_success" xml:space="preserve">
-    <value>已刪除此卡片。</value>
+  <data name="gamepad_style_lite" xml:space="preserve">
+    <value>現代模式</value>
   </data>
-  <!-- Player statistics -->
-  <data name="stats_tab" xml:space="preserve">
-    <value>戰績資訊</value>
+  <data name="gamepad_style_normal_default" xml:space="preserve">
+    <value>預設鍵位</value>
   </data>
-  <data name="stats_battles" xml:space="preserve">
-    <value>場次</value>
+  <data name="gamepad_style_normal_custom" xml:space="preserve">
+    <value>自訂鍵位</value>
   </data>
-  <data name="stats_losses" xml:space="preserve">
-    <value>敗場</value>
+  <data name="gamepad_command_none" xml:space="preserve">
+    <value>不顯示</value>
   </data>
-  <data name="stats_modes" xml:space="preserve">
-    <value>總體戰績</value>
+  <data name="gamepad_command_arcade" xml:space="preserve">
+    <value>街機按鈕</value>
   </data>
-  <data name="stats_mode" xml:space="preserve">
-    <value>模式</value>
+  <data name="gamepad_command_operation" xml:space="preserve">
+    <value>操作名稱</value>
   </data>
-  <data name="stats_performance" xml:space="preserve">
-    <value>戰鬥數據</value>
+  <data name="stats_overall_title" xml:space="preserve">
+    <value>總計數據</value>
   </data>
-  <data name="stats_total" xml:space="preserve">
-    <value>累計</value>
+  <data name="stats_total_damage_dealt" xml:space="preserve">
+    <value>總傷害</value>
   </data>
-  <data name="stats_today" xml:space="preserve">
-    <value>今日</value>
-  </data>
-  <data name="stats_average" xml:space="preserve">
-    <value>場均</value>
-  </data>
-  <data name="stats_dealt" xml:space="preserve">
-    <value>輸出傷害</value>
-  </data>
-  <data name="stats_taken" xml:space="preserve">
-    <value>承受傷害</value>
+  <data name="stats_avg_damage" xml:space="preserve">
+    <value>場均傷害</value>
   </data>
   <data name="stats_kills" xml:space="preserve">
-    <value>擊破數</value>
+    <value>總擊墜</value>
   </data>
-  <data name="stats_burst_damage" xml:space="preserve">
-    <value>覺醒傷害</value>
+  <data name="stats_kills_per_battle" xml:space="preserve">
+    <value>場均擊墜</value>
   </data>
-  <data name="stats_flawless" xml:space="preserve">
-    <value>無傷場次</value>
+  <data name="stats_no_damage_battles" xml:space="preserve">
+    <value>無傷場數</value>
   </data>
-  <data name="stats_streaks" xml:space="preserve">
-    <value>排位十連勝次數</value>
+  <data name="stats_ex_burst_damage" xml:space="preserve">
+    <value>EX覺醒傷害</value>
   </data>
-  <data name="stats_solo" xml:space="preserve">
-    <value>店內隨機</value>
+  <data name="stats_class_10_win_streak" xml:space="preserve">
+    <value>排名10連勝</value>
   </data>
-  <data name="stats_team" xml:space="preserve">
-    <value>店內組隊</value>
+  <data name="stats_last_played" xml:space="preserve">
+    <value>最後遊玩</value>
   </data>
-  <data name="stats_rank_solo" xml:space="preserve">
-    <value>排位隨機</value>
+  <data name="stats_burst_type" xml:space="preserve">
+    <value>EX覺醒種類</value>
   </data>
-  <data name="stats_rank_team" xml:space="preserve">
-    <value>排位組隊</value>
+  <data name="stats_total_damage_taken" xml:space="preserve">
+    <value>總受傷</value>
   </data>
-  <data name="stats_local_total" xml:space="preserve">
-    <value>店內合計</value>
+  <data name="stats_total_burst_count" xml:space="preserve">
+    <value>總覺醒次數</value>
   </data>
-  <data name="stats_rank_total" xml:space="preserve">
-    <value>排位合計</value>
+  <data name="stats_overheat_count" xml:space="preserve">
+    <value>總過熱次數</value>
   </data>
-  <data name="stats_sum" xml:space="preserve">
-    <value>合計</value>
+  <data name="stats_recent_battles" xml:space="preserve">
+    <value>最近對戰</value>
   </data>
-  <data name="stats_suits" xml:space="preserve">
-    <value>機體戰績</value>
+  <data name="stats_date" xml:space="preserve">
+    <value>日期</value>
   </data>
-  <data name="stats_last" xml:space="preserve">
-    <value>最近使用</value>
+  <data name="stats_result" xml:space="preserve">
+    <value>結果</value>
   </data>
-  <data name="stats_other" xml:space="preserve">
-    <value>其他模式場次（估算）</value>
+  <data name="stats_damage_dealt" xml:space="preserve">
+    <value>造成傷害</value>
+  </data>
+  <data name="stats_damage_taken" xml:space="preserve">
+    <value>承受傷害</value>
+  </data>
+  <data name="stats_time" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="stats_cost" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="rows_per_page" xml:space="preserve">
+    <value>每頁最大行數</value>
+  </data>
+  <data name="stats_avg_damage_taken" xml:space="preserve">
+    <value>場均受傷</value>
+  </data>
+  <data name="stats_defeated_count" xml:space="preserve">
+    <value>被擊墜數</value>
+  </data>
+  <data name="stats_ms_rank" xml:space="preserve">
+    <value>場數排名</value>
+  </data>
+  <data name="stats_ms_usage_rate" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="stats_today_solo" xml:space="preserve">
+    <value>今日店內單人對戰</value>
+  </data>
+  <data name="stats_today_team" xml:space="preserve">
+    <value>今日店內組隊對戰</value>
+  </data>
+  <data name="stats_today_total" xml:space="preserve">
+    <value>今日店內總合對戰</value>
+  </data>
+  <data name="card_info" xml:space="preserve">
+    <value>卡片資訊</value>
+  </data>
+  <data name="card_access_code" xml:space="preserve">
+    <value>存取碼</value>
+  </data>
+  <data name="card_chip_id" xml:space="preserve">
+    <value>卡ID</value>
+  </data>
+  <data name="card_created_at" xml:space="preserve">
+    <value>卡片建立時間</value>
+  </data>
+  <data name="card_access_code_required" xml:space="preserve">
+    <value>存取碼不能為空！</value>
+  </data>
+  <data name="card_chip_id_required" xml:space="preserve">
+    <value>卡ID不能為空！</value>
+  </data>
+  <data name="login_access_or_chip" xml:space="preserve">
+    <value>存取碼或卡ID</value>
+  </data>
+  <data name="card_already_exists" xml:space="preserve">
+    <value>已存在該卡片</value>
+  </data>
+  <data name="bgm_order_title" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="No Entries" xml:space="preserve">
+    <value>無列表</value>
+  </data>
+  <data name="player_stats_lose_count" xml:space="preserve">
+    <value>敗場</value>
+  </data>
+  <data name="card_screenshots" xml:space="preserve">
+    <value>截圖</value>
+  </data>
+  <data name="back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="server_mobile_suit_usages_hint" xml:space="preserve">
+    <value>機體場數和使用率排名(可點擊查看玩家排名)</value>
+  </data>
+  <data name="server_mobile_suit_usage_rates" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="server_mobile_suit_usages_tab_battles" xml:space="preserve">
+    <value>場數</value>
   </data>
   <data name="stats_rank" xml:space="preserve">
     <value>排名</value>
   </data>
-  <data name="stats_own" xml:space="preserve">
-    <value>個人機體排名</value>
+  <data name="dialog_ok" xml:space="preserve">
+    <value>確認</value>
   </data>
-  <data name="stats_server" xml:space="preserve">
-    <value>全服同機體排名</value>
+  <data name="dialog_cancel" xml:space="preserve">
+    <value>取消</value>
   </data>
-  <data name="screenshots_tab" xml:space="preserve">
-    <value>遊戲截圖</value>
+  <data name="server_mobile_suit_usages_click_hint" xml:space="preserve">
+    <value>點擊機體即可查看玩家排行榜</value>
   </data>
-  <data name="screenshots_open" xml:space="preserve">
-    <value>開啟圖片儲存路徑</value>
+  <data name="weekly_score_ranking" xml:space="preserve">
+    <value>每週店內得分排行榜</value>
   </data>
-  <data name="screenshots_empty" xml:space="preserve">
-    <value>此卡片暫無遊戲截圖。</value>
+  <data name="weekly_score_ranking_hint" xml:space="preserve">
+    <value>每週一刷新排行榜</value>
   </data>
-  <data name="screenshots_local_only" xml:space="preserve">
-    <value>請在執行伺服器的電腦上開啟儲存路徑。</value>
+  <data name="weekly_score" xml:space="preserve">
+    <value>本週得分</value>
   </data>
-  <data name="screenshots_open_error" xml:space="preserve">
-    <value>無法開啟圖片儲存路徑。</value>
+  <data name="stats_total_score" xml:space="preserve">
+    <value>總得分</value>
   </data>
-  <data name="stats_empty" xml:space="preserve">
-    <value>暫無符合條件的紀錄</value>
+  <data name="change_quick_start_ms" xml:space="preserve">
+    <value>修改快速開始的機體</value>
   </data>
-  <data name="stats_load_error" xml:space="preserve">
-    <value>無法載入玩家資料，請稍後重試。</value>
+  <data name="change_quick_start_stage" xml:space="preserve">
+    <value>修改快速開始的地圖</value>
   </data>
-  <data name="card_save_interrupted" xml:space="preserve">
-    <value>儲存中斷，部分設定可能未儲存。請確認後重試。</value>
+  <data name="quick_start_burst_type" xml:space="preserve">
+    <value>修改快速開始的EX覺醒種類</value>
   </data>
-  <data name="stats_retry" xml:space="preserve">
+  <data name="battle_history_action_log_5" xml:space="preserve">
+    <value>擊墜</value>
+  </data>
+  <data name="battle_history_action_log_6" xml:space="preserve">
+    <value>復活</value>
+  </data>
+  <data name="ms_stats_click_hint" xml:space="preserve">
+    <value>點擊機體即可查看其所有的詳細對戰記錄</value>
+  </data>
+  <data name="recent_battles_click_hint" xml:space="preserve">
+    <value>點擊即可查看詳細對戰記錄</value>
+  </data>
+  <data name="player_usage_ranking" xml:space="preserve">
+    <value>玩家使用率排行榜</value>
+  </data>
+  <data name="player_win_rate_ranking" xml:space="preserve">
+    <value>玩家勝率排行榜</value>
+  </data>
+  <data name="mobile_suit_battle_records" xml:space="preserve">
+    <value>機體對戰記錄</value>
+  </data>
+  <data name="battle_history_click_hint" xml:space="preserve">
+    <value>點擊即可查看當日所有的詳細對戰記錄</value>
+  </data>
+  <data name="unhandled_error_message" xml:space="preserve">
+    <value>頁面渲染時發生錯誤，請重試。</value>
+  </data>
+  <data name="unhandled_error_reload" xml:space="preserve">
     <value>重試</value>
+  </data>
+  <data name="detailed_battle_records" xml:space="preserve">
+    <value>詳細對戰記錄</value>
+  </data>
+  <data name="detailed_battle_records_of" xml:space="preserve">
+    <value>的詳細對戰記錄</value>
+  </data>
+  <data name="stats_today_rank_solo" xml:space="preserve">
+    <value>今日排位單人對戰</value>
+  </data>
+  <data name="stats_today_rank_team" xml:space="preserve">
+    <value>今日排位組隊對戰</value>
+  </data>
+  <data name="stats_today_rank_total" xml:space="preserve">
+    <value>今日排位總合對戰</value>
+  </data>
+  <data name="player_stats_usage_rate_rank" xml:space="preserve">
+    <value>玩家使用率排名</value>
+  </data>
+  <data name="player_stats_battle_count_rank" xml:space="preserve">
+    <value>玩家場數排名</value>
+  </data>
+  <data name="player_stats_win_count_rank" xml:space="preserve">
+    <value>玩家勝場排名</value>
+  </data>
+  <data name="player_stats_win_rate_rank" xml:space="preserve">
+    <value>玩家勝率排名</value>
+  </data>
+  <data name="own_ranking_title" xml:space="preserve">
+    <value>機體使用率和勝率排行榜（自己）</value>
+  </data>
+  <data name="window_player_ranking" xml:space="preserve">
+    <value>玩家排行榜</value>
+  </data>
+  <data name="player_battle_count_ranking" xml:space="preserve">
+    <value>玩家場數排行榜</value>
+  </data>
+  <data name="player_win_count_ranking" xml:space="preserve">
+    <value>玩家勝場排行榜</value>
+  </data>
+  <data name="player_stats_own_usage_rate_rank" xml:space="preserve">
+    <value>使用率排名</value>
+  </data>
+  <data name="player_stats_own_battle_count_rank" xml:space="preserve">
+    <value>場數排名</value>
+  </data>
+  <data name="player_stats_own_win_count_rank" xml:space="preserve">
+    <value>勝場排名</value>
+  </data>
+  <data name="player_stats_own_win_rate_rank" xml:space="preserve">
+    <value>勝率排名</value>
+  </data>
+  <data name="player_stats_global_usage_rate_rank" xml:space="preserve">
+    <value>玩家使用率排名</value>
+  </data>
+  <data name="player_stats_global_battle_count_rank" xml:space="preserve">
+    <value>玩家場數排名</value>
+  </data>
+  <data name="player_stats_global_win_count_rank" xml:space="preserve">
+    <value>玩家勝場排名</value>
+  </data>
+  <data name="player_stats_global_win_rate_rank" xml:space="preserve">
+    <value>玩家勝率排名</value>
+  </data>
+  <data name="server_mobile_suit_usages_tab_wins" xml:space="preserve">
+    <value>勝場</value>
+  </data>
+  <data name="server_mobile_suit_usages_tab_win_rate" xml:space="preserve">
+    <value>勝率</value>
+  </data>
+  <data name="no_screenshots" xml:space="preserve">
+    <value>暫無截圖</value>
+  </data>
+  <data name="stats_other_battle_count" xml:space="preserve">
+    <value>其他場數</value>
+  </data>
+  <data name="stats_avg_kills" xml:space="preserve">
+    <value>場均擊墜</value>
+  </data>
+  <data name="stats_avg_score" xml:space="preserve">
+    <value>場均得分</value>
+  </data>
+  <data name="stats_avg_overheat" xml:space="preserve">
+    <value>場均過熱次數</value>
+  </data>
+  <data name="stats_avg_burst" xml:space="preserve">
+    <value>場均覺醒次數</value>
+  </data>
+  <data name="stats_avg_ex_burst" xml:space="preserve">
+    <value>場均EX覺醒傷害</value>
+  </data>
+  <data name="bgm_drag_remove" xml:space="preserve">
+    <value>拖動到這裡也可以刪除</value>
+  </data>
+  <data name="bgm_list_full" xml:space="preserve">
+    <value>已滿6首BGM不可再添加</value>
   </data>
 </root>

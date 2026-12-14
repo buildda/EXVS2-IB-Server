@@ -18,7 +18,7 @@
                 </CardHeaderContent>
                 <CardHeaderActions>
                     <MudStack Row>
-                        <MudProgressCircular @bind-Class="@ProgressContext.HideMsCostumeProgress" Color="Color.Default" Indeterminate="true" />
+                        <MudProgressLinear @bind-Class="@ProgressContext.HideMsCostumeProgress" Color="Color.Primary" Indeterminate="true" />
                         <MudIconButton Icon="@Icons.Material.Filled.Save" Variant="Variant.Filled" OnClick="@SaveTask"
                                        Color="Color.Primary" Size="Size.Large" aria-label="save"></MudIconButton>
                     </MudStack>

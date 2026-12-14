@@ -17,7 +17,7 @@
                 </CardHeaderContent>
                 <CardHeaderActions>
                     <MudStack Row>
-                        <MudProgressCircular @bind-Class="@ProgressContext.HideTrainingProfileProgress" Color="Color.Default" Indeterminate="true" />
+                        <MudProgressLinear @bind-Class="@ProgressContext.HideTrainingProfileProgress" Color="Color.Primary" Indeterminate="true" />
                         <MudIconButton Icon="@Icons.Material.Filled.Save" Variant="Variant.Filled" OnClick="@SaveTask"
                                        Color="Color.Primary" Size="Size.Large" aria-label="save"></MudIconButton>
                     </MudStack>
@@ -105,7 +105,7 @@
                                            Label="@localizer["training_profile_command_hint"]" Variant="Variant.Outlined">
                                     @foreach (var item in CommandHintOptions)
                                     {
-                                        <MudSelectItem Value="item.Id">@item.Value</MudSelectItem>
+                                        <MudSelectItem Value="item.Id">@localizer[item.Value]</MudSelectItem>
                                     }
                                 </MudSelect>
                             </MudItem>
@@ -257,11 +257,12 @@
     };
 
     // Client-aligned: command_guide_display became a uint enum (0..2).
+    // Values are resource keys so the picker follows the UI language.
     private List<IdValuePair> CommandHintOptions = new()
     {
-        new () { Id = 0, Value = "None" },
-        new () { Id = 1, Value = "Arcade Button" },
-        new () { Id = 2, Value = "Operation Name" },
+        new () { Id = 0, Value = "gamepad_command_none" },
+        new () { Id = 1, Value = "gamepad_command_arcade" },
+        new () { Id = 2, Value = "gamepad_command_operation" },
     };
 
     // Client-aligned: armor level 0..4 maps to remaining HP scaling.

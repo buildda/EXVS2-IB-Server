@@ -5,14 +5,15 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>ServerInfinite</RootNamespace>
     <PublishSingleFile>true</PublishSingleFile>
+    <BlazorEnableDebugging>false</BlazorEnableDebugging>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
     <SelfContained>true</SelfContained>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <UseWindowsForms>true</UseWindowsForms>
     <CetCompat>false</CetCompat>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Player uploads are runtime files. Serve them from disk, never bundle them. -->
-    <Content Remove="wwwroot\uploadimage\**;wwwroot\replay\**" />
     <Compile Remove="Extensions\**" />
     <Compile Remove="Services\**" />
     <Content Remove="Extensions\**" />
@@ -31,7 +32,7 @@
   <ItemGroup>
     <PackageReference Include="ErrorOr" Version="1.2.1" />
     <PackageReference Include="MediatR" Version="12.4.1" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="9.0.23" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="9.0.2" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="9.0.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.2" />

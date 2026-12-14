@@ -41,7 +41,7 @@
                 <col />
             </ColGroup>
             <ToolBarContent>
-                <MudTextField @bind-Value="searchString" Placeholder="Search" Adornment="Adornment.Start" Immediate="false"
+                <MudTextField @bind-Value="searchString" Placeholder="@localizer["search"]" Adornment="Adornment.Start" Immediate="false"
                               AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0">
                 </MudTextField>
             </ToolBarContent>
@@ -119,7 +119,7 @@
                 }
             </RowTemplate>
             <PagerContent>
-                <MudTablePager PageSizeOptions="@pageSizeOptions" />
+                <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@pageSizeOptions" />
             </PagerContent>
         </MudTable>
         <MudText Class="mt-4 d-block" Typo="Typo.caption">
@@ -131,8 +131,8 @@
         </MudText>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Color="Color.Primary" OnClick="Submit">Ok</MudButton>
+        <MudButton OnClick="Cancel">@localizer["dialog_cancel"]</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">@localizer["dialog_ok"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -391,11 +391,6 @@
 
     private string GetDisplayClues(GeneralPreview item)
     {
-        if (Mode == "Gauges")
-        {
-            return "-";
-        }
-
         var clueString = item.Clues ?? string.Empty;
         if (!string.IsNullOrEmpty(clueString) && !string.IsNullOrWhiteSpace(item.Clues2))
         {

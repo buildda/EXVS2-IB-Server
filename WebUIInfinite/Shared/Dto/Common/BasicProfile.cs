@@ -8,7 +8,7 @@ public class BasicProfile
     public string UserName { get; set; } = string.Empty;
     public uint OpenRecord { get; set; } = 0;
     /// <summary>1 = open_player_level true; 0 = false. Legacy multi-option IDs normalized to 0/1 on load/save.</summary>
-    public uint OpenEchelon { get; set; } = 0;
+    public uint OpenEchelon { get; set; } = 1;
     public uint DefaultGaugeDesignId { get; set; } = 0;
     public BgmPlayingMethod DefaultBgmPlayingMethod { get; set; } = BgmPlayingMethod.Random;
     public uint[] DefaultBgmList { get; set; } = Array.Empty<uint>();
@@ -25,4 +25,12 @@ public class BasicProfile
     public uint Gp { get; set; } = 0;
     // Client-aligned new field (LoadCard.MobileUserGroup.CustomizeGroup tag 5).
     public bool BgmSafeMode { get; set; } = false;
+
+    // 快速开始设定（exvs2ob_quick_start_setting）
+    public uint QuickStartMobileSuitId0 { get; set; } = 0;
+    public uint QuickStartBurstType0 { get; set; } = 0;
+    public BurstType QuickStartBurstType { get; set; } = BurstType.Extend;
+    public uint QuickStartMobileSuitId1 { get; set; } = 0;
+    public uint QuickStartBurstType1 { get; set; } = 0;
+    public uint QuickStartStageId { get; set; } = 0;
 }

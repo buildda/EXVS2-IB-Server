@@ -1,0 +1,155 @@
+@using System.Net.Http.Json
+@using System.Text.Json
+
+@inject HttpClient Http
+
+<style>
+    .stage-row.selected {
+        background-color: #1E88E5 !important;
+    }
+
+    .stage-row.selected > td {
+        color: white !important;
+    }
+</style>
+
+<MudDialog>
+    <DialogContent>
+        @if (_loading)
+        {
+            <MudProgressLinear Indeterminate="true" Color="Color.Primary"/>
+        }
+        else
+        {
+            <MudTable T="StageRow" Items="@FilteredStages" Hover="true" FixedHeader="true" Elevation="5"
+                      OnRowClick="OnRowClick" RowClassFunc="SelectedRowClassFunc">
+                <ToolBarContent>
+                    <MudTextField @bind-Value="_searchString" Placeholder="@localizer["search"]" Adornment="Adornment.Start"
+                                  Immediate="false" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0">
+                    </MudTextField>
+                </ToolBarContent>
+                <HeaderContent>
+                    <MudTh>
+                        <MudTableSortLabel SortBy="@(new Func<StageRow, object>(x => x.Id))">Id</MudTableSortLabel>
+                    </MudTh>
+                    <MudTh>
+                        <MudTableSortLabel SortBy="@(new Func<StageRow, object>(x => x.Value))">Name</MudTableSortLabel>
+                    </MudTh>
+                    <MudTh>
+                        <MudTableSortLabel SortBy="@(new Func<StageRow, object>(x => x.Clues))">Clues</MudTableSortLabel>
+                    </MudTh>
+                    <MudTh>Preview</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="Id" Class="cursor-pointer">@context.Id</MudTd>
+                    <MudTd DataLabel="Name" Class="cursor-pointer">@context.Value</MudTd>
+                    <MudTd DataLabel="Clues" Class="cursor-pointer">@context.Clues</MudTd>
+                    <MudTd DataLabel="Preview" Class="cursor-pointer">
+                        <MudImage ObjectPosition="ObjectPosition.Center" Src="@($"images/stages/{context.Id}.webp")"
+                                  Width="296" Height="192" Fluid="true" ObjectFit="ObjectFit.Cover" Class="rounded-lg"/>
+                    </MudTd>
+                </RowTemplate>
+                <PagerContent>
+                    <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="new[] { 10, 25, 50, 100 }" />
+                </PagerContent>
+            </MudTable>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">@localizer["dialog_cancel"]</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">@localizer["dialog_ok"]</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = null!;
+
+    [Parameter]
+    public uint CurrentId { get; set; }
+
+    private readonly List<StageRow> _stages = new();
+    private string _searchString = string.Empty;
+    private bool _loading = true;
+
+    private StageRow? _selectedStage;
+
+    private List<StageRow> FilteredStages
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(_searchString))
+            {
+                return _stages;
+            }
+
+            return _stages
+                .Where(stage => stage.Id.ToString().Contains(_searchString)
+                                || stage.Value.Contains(_searchString, StringComparison.OrdinalIgnoreCase)
+                                || (stage.Clues ?? string.Empty).Contains(_searchString, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var json = await Http.GetStringAsync("data/Stages.json");
+            using var document = JsonDocument.Parse(json);
+
+            foreach (var element in document.RootElement.EnumerateArray())
+            {
+                var id = element.TryGetProperty("Id", out var idProperty) ? idProperty.GetUInt32() : 0u;
+                if (id == 0)
+                {
+                    continue;
+                }
+
+                _stages.Add(new StageRow(
+                    id,
+                    element.TryGetProperty("Value", out var valueProperty) ? valueProperty.GetString() ?? string.Empty : string.Empty,
+                    element.TryGetProperty("Clues", out var cluesProperty) ? cluesProperty.GetString() ?? string.Empty : string.Empty));
+            }
+
+            _selectedStage = _stages.FirstOrDefault(stage => stage.Id == CurrentId);
+        }
+        catch (Exception)
+        {
+            _stages.Clear();
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private string SelectedRowClassFunc(StageRow element, int rowNumber)
+    {
+        return element == _selectedStage ? "stage-row selected" : "stage-row";
+    }
+
+    private void OnRowClick(TableRowClickEventArgs<StageRow> args)
+    {
+        if (args.Item is null)
+        {
+            return;
+        }
+
+        _selectedStage = args.Item;
+    }
+
+    private void Submit()
+    {
+        if (_selectedStage is null)
+        {
+            return;
+        }
+
+        MudDialog.Close(DialogResult.Ok(_selectedStage.Id));
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    public sealed record StageRow(uint Id, string Value, string Clues);
+}

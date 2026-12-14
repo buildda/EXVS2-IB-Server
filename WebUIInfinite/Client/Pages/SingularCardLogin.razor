@@ -12,7 +12,9 @@
 
 <MudGrid Class="my-8">
     <MudItem xs="12" sm="6" Class="my-auto">
-        <MudTextField @bind-Value="AccessCode" Label="Access Code" Variant="Variant.Outlined"/>
+        <MudTextField @bind-Value="AccessCode" Label="@localizer["login_access_or_chip"]" Variant="Variant.Outlined"
+                      Error="@_showAccessCodeError" ErrorText="@localizer["card_access_code_required"]"
+                      Immediate="true"/>
         <br/>
         <MudButton Color="Color.Primary" FullWidth="true" Variant="Variant.Filled"
                    StartIcon="@Icons.Material.Filled.Login"
@@ -39,64 +41,104 @@
     
     private string AccessCode { get; set; } = "";
 
+    private bool _showAccessCodeError;
+
     private BareboneCardProfile _cardProfile = new BareboneCardProfile()
     {
         CardId = 0,
         ChipId = "",
-        UserName = ""
+        UserName = "",
+        AccessCode = ""
     };
     
     protected override async Task OnInitializedAsync()
     {
         AccessCode = "";
+        _showAccessCodeError = false;
         _cardProfile = new BareboneCardProfile()
         {
             CardId = 0,
             ChipId = "",
-            UserName = ""
+            UserName = "",
+            AccessCode = ""
         };
         await _jsRuntime.InvokeVoidAsync("accessCode.set", AccessCode);
     }
 
     private async Task Login()
     {
-        if (AccessCode == "")
+        _showAccessCodeError = string.IsNullOrWhiteSpace(AccessCode);
+
+        if (_showAccessCodeError)
+        {
+            Snackbar.Add(localizer["card_access_code_required"], Severity.Error);
+            return;
+        }
+        
+        // 访问码或卡ID 都可以登录：服务器会把卡ID 解析成对应访问码。
+        try
+        {
+            var cardProfileResponse = await Http.GetFromJsonAsync<BareboneCardProfile>($"ui/card/getBy/{AccessCode}");
+
+            if (cardProfileResponse is null || cardProfileResponse.CardId == 0)
+            {
+                Snackbar.Add(localizer["invalid_user_login"], Severity.Error);
+                return;
+            }
+
+            _cardProfile = cardProfileResponse;
+        }
+        catch (Exception)
         {
             Snackbar.Add(localizer["invalid_user_login"], Severity.Error);
             return;
         }
-        
-        var cardProfileResponse = await Http.GetFromJsonAsync<BareboneCardProfile>($"ui/card/getBy/{AccessCode}");
-        cardProfileResponse.ThrowIfNull();
-
-        _cardProfile = cardProfileResponse;
 
         if (_cardProfile.CardId == 0)
         {
             Snackbar.Add(localizer["invalid_user_login"], Severity.Error);
             return;
         }
+
+        var resolvedAccessCode = string.IsNullOrWhiteSpace(_cardProfile.AccessCode)
+            ? AccessCode
+            : _cardProfile.AccessCode;
         
         var authRequest = new CardAuthorizationRequest
         {
             CardId = _cardProfile.CardId,
             ChipId = _cardProfile.ChipId, 
-            AccessCode = AccessCode
+            AccessCode = resolvedAccessCode
         };
         
-        var response = await Http.PostAsJsonAsync($"ui/card/authorize", authRequest);
-        var result = await response.Content.ReadFromJsonAsync<BasicResponse>();
-        result.ThrowIfNull();
+        BasicResponse? result;
 
-        if (!result.Success)
+        try
+        {
+            var response = await Http.PostAsJsonAsync($"ui/card/authorize", authRequest);
+            result = await response.Content.ReadFromJsonAsync<BasicResponse>();
+        }
+        catch (Exception)
+        {
+            Snackbar.Add(localizer["invalid_user_login"], Severity.Error);
+            return;
+        }
+
+        if (result is null || !result.Success)
         {
             Snackbar.Add(localizer["invalid_user_login"], Severity.Error);
             return;
         }
         
-        await _jsRuntime.InvokeVoidAsync("accessCode.set", AccessCode);
-        
+        try
+        {
+            await _jsRuntime.InvokeVoidAsync("accessCode.set", resolvedAccessCode);
+        }
+        catch (Exception)
+        {
+            // localStorage 不可用时仍然继续跳转。
+        }
+
         NavManager.NavigateTo($"Cards/SingularCardMenu/{_cardProfile.ChipId}"); 
     }
 }
-

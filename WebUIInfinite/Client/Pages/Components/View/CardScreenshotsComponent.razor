@@ -1,0 +1,74 @@
+@using System.Net.Http.Json
+
+@inject HttpClient Http
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" Color="Color.Primary" />
+}
+else if (_images.Count == 0)
+{
+    <MudText Typo="Typo.body2" Class="pa-2">@localizer["no_screenshots"]</MudText>
+}
+else
+{
+    <MudGrid>
+        @foreach (var image in _images)
+        {
+            <MudItem xs="12" sm="6" md="4">
+                <MudImage Src="@($"/uploadimage/{image}")" Alt="@image" Fluid="true" ObjectFit="ObjectFit.Cover"
+                          Class="rounded-lg"/>
+            </MudItem>
+        }
+    </MudGrid>
+}
+
+@code {
+    [Parameter]
+    public string AccessCode { get; set; } = string.Empty;
+
+    [Parameter]
+    public string ChipId { get; set; } = string.Empty;
+
+    private readonly List<string> _images = new();
+    private bool _loading = true;
+    private string _loadedKey = string.Empty;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (string.IsNullOrWhiteSpace(AccessCode) || string.IsNullOrWhiteSpace(ChipId))
+        {
+            _loading = false;
+            return;
+        }
+
+        var key = $"{AccessCode}|{ChipId}";
+        if (key == _loadedKey)
+        {
+            return;
+        }
+
+        _loadedKey = key;
+        _loading = true;
+
+        try
+        {
+            var images = await Http.GetFromJsonAsync<List<string>>(
+                $"/ui/card/images/{AccessCode}/{ChipId}");
+
+            _images.Clear();
+            if (images is not null)
+            {
+                _images.AddRange(images);
+            }
+        }
+        catch (Exception)
+        {
+            _images.Clear();
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

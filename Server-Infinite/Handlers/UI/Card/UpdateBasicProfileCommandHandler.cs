@@ -1,10 +1,8 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using ServerInfinite.Models.Cards.Titles.User;
-using ServerInfinite.Models.Cards.Settings;
 using ServerInfinite.Persistence;
 using WebUIInfinite.Shared.Dto.Common;
-using WebUIInfinite.Shared.Dto.Player;
 using WebUIInfinite.Shared.Dto.Request;
 using WebUIInfinite.Shared.Dto.Response;
 using WebUIInfinite.Shared.Exception;
@@ -51,12 +49,6 @@ public class UpdateBasicProfileCommandHandler : IRequestHandler<UpdateBasicProfi
 
         if (basicProfile.MarkerColorId < 0)
             throw new InvalidRequestDataException("Marker color ID must be non-negative");
-
-        if (updateRequest.BadgeId > PlayerLevelProfile.MaxBadgeId)
-            throw new InvalidRequestDataException("Badge ID is out of range");
-
-        if (updateRequest.PlayerLevelId is < PlayerLevelProfile.MinEditableLevel or > PlayerLevelProfile.MaxEditableLevel)
-            throw new InvalidRequestDataException("Player level is out of range");
         
         var playerProfile = _context.PlayerProfileDbSet
             .First(x => x.CardProfile == cardProfile);
@@ -73,21 +65,7 @@ public class UpdateBasicProfileCommandHandler : IRequestHandler<UpdateBasicProfi
             .First(x => x.CardProfile == cardProfile);
 
         var generalSetting = _context.GeneralSettingDbSet
-            .FirstOrDefault(x => x.CardId == cardProfile.Id);
-        if (generalSetting is null)
-        {
-            generalSetting = new GeneralSetting { CardId = cardProfile.Id };
-            _context.GeneralSettingDbSet.Add(generalSetting);
-        }
-
-        if (updateRequest.BadgeId.HasValue || updateRequest.PlayerLevelId.HasValue)
-        {
-            var playerLevel = _context.PlayerLevelDbSet.First(x => x.CardId == cardProfile.Id);
-            if (updateRequest.BadgeId is uint badgeId)
-                playerLevel.BadgeId = badgeId;
-            if (updateRequest.PlayerLevelId is uint playerLevelId)
-                playerLevel.PlayerLevelId = playerLevelId;
-        }
+            .First(x => x.CardProfile == cardProfile);
 
         cardProfile.UserName = basicProfile.UserName;
         playerProfile.OpenEchelon = basicProfile.OpenEchelon != 0 ? 1u : 0u;
@@ -110,7 +88,19 @@ public class UpdateBasicProfileCommandHandler : IRequestHandler<UpdateBasicProfi
         generalSetting.FixPositionRadar = basicProfile.IsFixedRadar;
         generalSetting.EnableQuickStart = basicProfile.EnableQuickStart;
         generalSetting.MarkerColorId = basicProfile.MarkerColorId;
-        
+
+        var quickStartSetting = _context.QuickStartSettingDbSet
+            .FirstOrDefault(x => x.CardProfile == cardProfile);
+
+        if (quickStartSetting is not null)
+        {
+            quickStartSetting.MstMobileSuitId0 = basicProfile.QuickStartMobileSuitId0;
+            quickStartSetting.BurstType0 = (uint) basicProfile.QuickStartBurstType;
+            quickStartSetting.MstMobileSuitId1 = basicProfile.QuickStartMobileSuitId1;
+            quickStartSetting.BurstType1 = basicProfile.QuickStartBurstType1;
+            quickStartSetting.StageId = basicProfile.QuickStartStageId;
+        }
+
         _context.SaveChanges();
 
         return Task.FromResult(new BasicResponse

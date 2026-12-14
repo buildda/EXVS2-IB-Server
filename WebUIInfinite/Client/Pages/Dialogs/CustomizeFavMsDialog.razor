@@ -9,27 +9,21 @@
 @using WebUIInfinite.Shared.Dto.Common
 @using WebUIOVer.Shared.Dto.Common
 
-<MudDialog Style="min-height: min(760px, calc(100dvh - var(--mud-appbar-height)));">
+<MudDialog>
     <DialogContent>
-        <MudStack Spacing="3" Justify="Justify.SpaceBetween" Style="min-height: 100%;">
+        <MudStack>
             <MudGrid Class="align-center">
                 <MudItem xs="10" sm="11">
                     <MudField Label="@localizer["favmsdialog_mstitle"]" Variant="Variant.Outlined">
                         @{
                             var mobileSuitImagePath = $"images/mobile_suits/{Data.MsId}.webp";
                         }
-                        <div class="d-flex flex-grow-1 gap-4" style="min-height: 76px;">
+                        <div class="d-flex flex-grow-1 gap-4">
                             <div class="d-flex flex-none my-auto">
-                                <MudImage Src="@mobileSuitImagePath" ObjectFit="ObjectFit.Contain" Style="width: min(160px, 26vw);"/>
+                                <MudImage ObjectPosition="ObjectPosition.Center" Src="@mobileSuitImagePath" Fluid="true" ObjectFit="ObjectFit.Cover" Width="120"/>
                             </div>
                             <div class="d-flex my-auto">
-                                <MudText>
-                                    @NameService.GetMobileSuitName(Data.MsId)
-                                    @if (Data.MsId is > 0 and < 50000)
-                                    {
-                                        <span> / @NameService.GetMobileSuitPilotName(Data.MsId)</span>
-                                    }
-                                </MudText>
+                                <MudText>@NameService.GetMobileSuitName(Data.MsId) / @NameService.GetMobileSuitPilotName(Data.MsId)</MudText>
                             </div>
                         </div>
                     </MudField>
@@ -48,13 +42,18 @@
                                     @foreach (var burstType in BurstTypeUi.ChipSelectionOrder)
                                     {
                                         <MudItem xs="12" sm="4">
-                                            <MudChip Text="purple" Variant="Variant.Text" Color="Color.Primary" Value="burstType"
-                                                     Style="width: 100%; height: auto; min-height: 184px; margin-inline: 0; padding-block: 8px;">
-                                                <MudStack AlignItems="AlignItems.Center" Spacing="1" Style="min-width: 0;">
-                                                    <MudImage Src="@($"images/bursts/{(int)burstType}.webp")" Fluid="true"
-                                                              ObjectFit="ObjectFit.Contain" Style="max-height: 148px;"/>
-                                                    <MudText Typo="Typo.caption">@burstType</MudText>
-                                                </MudStack>
+                                            <MudChip Text="purple" Variant="Variant.Text" Color="Color.Primary" Value="burstType" Style="width: 100%; height: 160px;">
+                                                <MudGrid>
+                                                    <MudItem xs="12">
+                                                        @{
+                                                            var naviImagePath = $"images/bursts/{(int)burstType}.webp";
+                                                        }
+                                                        <MudImage ObjectPosition="ObjectPosition.Center" Src="@naviImagePath" Fluid="true" ObjectFit="ObjectFit.Cover"/>
+                                                    </MudItem>
+                                                    <MudItem xs="12" Style="padding-top: 0;">
+                                                        <MudText Typo="Typo.caption" Style="white-space: pre-line;">@burstType</MudText>
+                                                    </MudItem>
+                                                </MudGrid>
                                             </MudChip>
                                         </MudItem>
                                     }
@@ -97,7 +96,7 @@
             <MudGrid Class="align-center">
                 <MudItem xs="10" sm="11">
                     <MudExpansionPanels>
-                        <MudExpansionPanel Text="@localizer["favmsdialog_bgmlistorder"]" Class="py-1">
+                        <MudExpansionPanel Text="@localizer["favmsdialog_bgmlistorder"]">
                             <MudSimpleTable Style="overflow-x: auto;">
                                 <tbody>
                                     @if (Data.BgmList != null && Data.BgmList.Count() > 0)
@@ -113,7 +112,7 @@
                                     {
                                         Data.BgmList = Array.Empty<uint>();
                                         <tr>
-                                            <td>No Entries</td>
+                                            <td>@localizer["No Entries"]</td>
                                         </tr>
                                     }
                                 </tbody>
@@ -129,8 +128,8 @@
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Color="Color.Primary" OnClick="Submit">Ok</MudButton>
+        <MudButton OnClick="Cancel">@localizer["dialog_cancel"]</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">@localizer["dialog_ok"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -170,7 +169,7 @@
             { "Data", Data.MsId },
             { "AggregatedMobileSuits", AggregatedMobileSuits },
         };
-        var dialog = await DialogService.ShowAsync<ChangeMobileSuitDialog>("Change mobile suit", parameters, OPTIONS);
+        var dialog = await DialogService.ShowAsync<ChangeMobileSuitDialog>(localizer["dialogtitle_changemobilesuit"], parameters, OPTIONS);
         var result = await dialog.Result;
 
         if (!result.Canceled && result.Data != null)

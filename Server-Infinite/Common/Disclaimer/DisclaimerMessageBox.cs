@@ -21,10 +21,18 @@ internal static class DisclaimerMessageBox
 
     private static void ShowDialog()
     {
-        Application.EnableVisualStyles();
-        Application.SetCompatibleTextRenderingDefault(false);
+        try
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
 
-        using var form = new DisclaimerDialogForm();
-        form.ShowDialog();
+            using var form = new DisclaimerDialogForm();
+            form.ShowDialog();
+        }
+        catch (Exception exception)
+        {
+            // The disclaimer is cosmetic; never let it take the server down.
+            Serilog.Log.Warning(exception, "Disclaimer dialog failed to show; continuing without it");
+        }
     }
 }

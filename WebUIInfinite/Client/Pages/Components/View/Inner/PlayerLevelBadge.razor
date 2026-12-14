@@ -1,0 +1,36 @@
+@*
+    Level frame + route-battle badge drawn exactly like the "Basic card info" card:
+    the badge is overlaid on the left side of the level frame. All sizes are derived from
+    Width, so the same proportions hold for the big card and the small battle-history cells.
+*@
+
+<div style="position: relative; display: inline-block; width: @($"{Width}px"); height: @($"{Height}px");">
+    <img src="@($"images/player_level/{LevelFolder}/{DisplayLevel}.webp")" alt="level @DisplayLevel"
+         style="width: @($"{Width}px"); height: @($"{Height}px"); object-fit: contain; display: block;"/>
+    <img src="@($"images/player_level/badge/{BadgeId}.webp")" alt="badge @BadgeId"
+         style="position: absolute; left: @($"{BadgeLeft}px"); top: 50%; transform: translateY(-50%); height: @($"{BadgeHeight}px"); width: auto; max-width: 204px; max-height: 144px; object-fit: contain; z-index: 2; display: block;"
+         onerror="this.style.display='none';"/>
+</div>
+
+@code {
+    [Parameter]
+    public uint LevelId { get; set; }
+
+    [Parameter]
+    public uint BadgeId { get; set; }
+
+    /// <summary>Sub folder of images/player_level (round id); battle history stores it as PrestigeId.</summary>
+    [Parameter]
+    public string LevelFolder { get; set; } = "0";
+
+    [Parameter]
+    public int Width { get; set; } = 150;
+
+    private int Height => (int) Math.Round(Width * 48.0 / 150.0);
+
+    private int BadgeLeft => (int) Math.Round(Width * 11.0 / 150.0);
+
+    private int BadgeHeight => (int) Math.Round(Width * 46.0 / 150.0);
+
+    private uint DisplayLevel => Math.Min(LevelId, 1000u);
+}

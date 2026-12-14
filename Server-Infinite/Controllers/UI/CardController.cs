@@ -2,9 +2,10 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using ServerInfinite.Dtos.Request;
 using ServerInfinite.Handlers.UI.Card;
-using WebUIInfinite.Shared.Dto.Common;
+using WebUIInfinite.Shared.Dto.Card;
 using WebUIInfinite.Shared.Dto.Request;
 using WebUIInfinite.Shared.Dto.Response;
+using WebUIInfinite.Shared.Dto.Statistics;
 
 namespace ServerInfinite.Controllers.UI;
 
@@ -42,13 +43,6 @@ public class CardController : BaseController<CardController>
         var response = await _mediator.Send(new PostCardAuthorizationCommand(request));
         return response;
     }
-
-    [HttpPost("delete")]
-    [Produces("application/json")]
-    public async Task<ActionResult<BasicResponse>> Delete([FromBody] CardAuthorizationRequest request, CancellationToken cancellationToken)
-    {
-        return await _mediator.Send(new DeleteCardCommand(request), cancellationToken);
-    }
     
     [HttpGet("getBasicDisplayProfile/{accessCode}/{chipId}")]
     [Produces("application/json")]
@@ -66,17 +60,38 @@ public class CardController : BaseController<CardController>
         return response;
     }
 
-    [HttpGet("getReplaySettings/{accessCode}/{chipId}")]
+    /// <summary>Card statistics (win rate per mode + per mobile suit) shown on the view-card page.</summary>
+    [HttpGet("statistics/{accessCode}/{chipId}")]
     [Produces("application/json")]
-    public async Task<ActionResult<ReplaySettings>> GetReplaySettings(string accessCode, string chipId, CancellationToken cancellationToken)
+    public async Task<ActionResult<PlayerStatisticsDto>> GetStatistics(String accessCode, String chipId)
     {
-        return await _mediator.Send(new GetReplaySettingsQuery(accessCode, chipId), cancellationToken);
+        var response = await _mediator.Send(new GetPlayerStatisticsCommand(accessCode, chipId));
+        return response;
     }
 
-    [HttpPost("updateReplaySettings")]
+    /// <summary>Card credentials (access code / chip id / created time) for the "Card information" tab.</summary>
+    [HttpGet("getCredentials/{accessCode}/{chipId}")]
     [Produces("application/json")]
-    public async Task<ActionResult<BasicResponse>> UpdateReplaySettings([FromBody] UpdateReplaySettingsRequest request, CancellationToken cancellationToken)
+    public async Task<ActionResult<CardCredentialsDto>> GetCredentials(String accessCode, String chipId)
     {
-        return await _mediator.Send(new UpdateReplaySettingsCommand(request), cancellationToken);
+        var response = await _mediator.Send(new GetCardCredentialsCommand(accessCode, chipId));
+        return response;
+    }
+
+    [HttpPost("updateCredentials")]
+    [Produces("application/json")]
+    public async Task<ActionResult<BasicResponse>> UpdateCredentials([FromBody] UpdateCardCredentialsRequest request)
+    {
+        var response = await _mediator.Send(new UpdateCardCredentialsCommand(request));
+        return response;
+    }
+
+    /// <summary>Screenshots uploaded by the player (files under wwwroot/uploadimage).</summary>
+    [HttpGet("images/{accessCode}/{chipId}")]
+    [Produces("application/json")]
+    public async Task<ActionResult<List<string>>> GetCardImages(String accessCode, String chipId)
+    {
+        var response = await _mediator.Send(new GetCardImagesCommand(accessCode, chipId));
+        return response;
     }
 }

@@ -1,0 +1,122 @@
+@using System.Globalization
+@using System.Net.Http.Json
+@using WebUIInfinite.Shared.Dto.History
+
+@inject HttpClient Http
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" Color="Color.Primary" />
+}
+else if (_summaries.Count == 0)
+{
+    <MudText Class="pa-2"></MudText>
+}
+else
+{
+    <MudTable T="BattleHistorySummary" Items="_summaries" Hover="true" Elevation="5" FixedHeader="true">
+        <RowTemplate>
+            <MudTd>
+                <MudGrid>
+                    <MudItem xs="12" sm="2" Style="text-align:center">
+                        @DateTimeOffset.FromUnixTimeSeconds((long) context.PlayedAt).ToLocalTime().ToString("yyyy/M/d HH:mm")
+                    </MudItem>
+                    <MudItem xs="12" sm="5">
+                        <MudGrid>
+                            @if (context.Teammate is not null)
+                            {
+                                <WebUIInfinite.Client.Pages.Components.View.Inner.SelfTeammateGrid BattleHistoryPlayer="@context.Teammate"/>
+                            }
+                            <WebUIInfinite.Client.Pages.Components.View.Inner.SelfTeammateGrid BattleHistoryPlayer="@context.SelfPlayer"/>
+                        </MudGrid>
+                    </MudItem>
+                    <MudItem xs="12" sm="2" Style="text-align:center">
+                        @if (context.IsWin)
+                        {
+                            <MudText Color="Color.Info">WIN</MudText>
+                        }
+                        else
+                        {
+                            <MudText Color="Color.Error">LOSE</MudText>
+                        }
+                        <MudText Typo="Typo.body2">@FormatDuration(context.ElapsedSeconds)</MudText>
+                    </MudItem>
+                    <MudItem xs="12" sm="3">
+                        <MudGrid>
+                            @if (context.Opponents.Count == 2)
+                            {
+                                <WebUIInfinite.Client.Pages.Components.View.Inner.OpponentGrid BattleHistoryPlayer="@context.Opponents[1]"/>
+                            }
+                            <WebUIInfinite.Client.Pages.Components.View.Inner.OpponentGrid BattleHistoryPlayer="@context.Opponents[0]"/>
+                        </MudGrid>
+                    </MudItem>
+                    <MudItem xs="12">
+                        <WebUIInfinite.Client.Pages.Components.View.Inner.BattleDetailComponent BattleHistorySummary="context"/>
+                    </MudItem>
+                </MudGrid>
+            </MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@_pageSizeOptions" />
+        </PagerContent>
+    </MudTable>
+}
+
+@code {
+    private static readonly int[] _pageSizeOptions = { 5, 25, 50, 100 };
+
+    [Parameter]
+    public string AccessCode { get; set; } = string.Empty;
+
+    [Parameter]
+    public string ChipId { get; set; } = string.Empty;
+
+    [Parameter]
+    public uint? MobileSuitId { get; set; }
+
+    [Parameter]
+    public int? BattleHistoryId { get; set; }
+
+    private readonly List<BattleHistorySummary> _summaries = new();
+    private bool _loading = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (string.IsNullOrWhiteSpace(AccessCode) || string.IsNullOrWhiteSpace(ChipId))
+        {
+            _loading = false;
+            return;
+        }
+
+        _loading = true;
+
+        try
+        {
+            var url = BattleHistoryId is not null
+                ? $"/ui/battle-history/get-by-battle-id/{AccessCode}/{ChipId}/{BattleHistoryId}"
+                : $"/ui/battle-history/get-by-mobile-suit/{AccessCode}/{ChipId}/{MobileSuitId}";
+
+            var summaries = await Http.GetFromJsonAsync<List<BattleHistorySummary>>(url);
+
+            _summaries.Clear();
+            if (summaries is not null)
+            {
+                _summaries.AddRange(summaries);
+            }
+        }
+        catch (Exception)
+        {
+            _summaries.Clear();
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private static string FormatDuration(uint elapsedSeconds)
+    {
+        var span = TimeSpan.FromSeconds(elapsedSeconds);
+        return $"{(int) span.TotalMinutes}:{span.Seconds:00}";
+    }
+}

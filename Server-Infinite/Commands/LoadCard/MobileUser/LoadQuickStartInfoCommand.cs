@@ -17,9 +17,9 @@ public class LoadQuickStartInfoCommand : ILoadCardMobileUserCommand
     public void Fill(CardProfile cardProfile, Response.LoadCard.MobileUserGroup mobileUserGroup)
     {
         var generalSetting = _context.GeneralSettingDbSet
-            .FirstOrDefault(x => x.CardProfile == cardProfile);
+            .First(x => x.CardProfile == cardProfile);
 
-        if (generalSetting?.EnableQuickStart != true)
+        if (!generalSetting.EnableQuickStart)
             return;
 
         var setting = _context.QuickStartSettingDbSet

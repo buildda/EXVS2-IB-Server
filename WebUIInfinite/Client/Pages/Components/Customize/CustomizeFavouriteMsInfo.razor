@@ -2,6 +2,7 @@
 @using WebUIInfinite.Shared.Dto.Enum
 @using WebUIInfinite.Client.Pages.Dialogs
 @using WebUIInfinite.Client.Services.Name
+@using WebUIInfinite.Client.Services.Mastery
 @using WebUIOVer.Shared.Dto.Common
 @using WebUIInfinite.Shared.Constants
 @inherits BasicCustomizeComponent
@@ -10,6 +11,7 @@
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 @inject INameService NameService
+@inject IFamiliarityDataService FamiliarityDataService
 
 <MudGrid xs="12">
     <MudItem xs="12">
@@ -20,7 +22,7 @@
                 </CardHeaderContent>
                 <CardHeaderActions>
                     <MudStack Row>
-                        <MudProgressCircular @bind-Class="@ProgressContext.HideFavMsProgress" Color="Color.Default" Indeterminate="true" />
+                        <MudProgressLinear @bind-Class="@ProgressContext.HideFavMsProgress" Color="Color.Primary" Indeterminate="true" />
                         <MudIconButton Icon="@Icons.Material.Filled.Save" Variant="Variant.Filled" OnClick="@SaveTask"
                                        Color="Color.Primary" Size="Size.Large" aria-label="save"></MudIconButton>
                     </MudStack>
@@ -48,7 +50,7 @@
                                     }
                                     <div class="d-flex flex-grow-1 gap-4">
                                         <div class="d-flex flex-none my-auto">
-                                            <MudImage ObjectPosition="ObjectPosition.Center" Src="@mobileSuitImagePath" Fluid="true" ObjectFit="ObjectFit.Cover" Width="120"/>
+                                            <MudImage ObjectPosition="ObjectPosition.Center" Src="@mobileSuitImagePath" Fluid="true" ObjectFit="ObjectFit.Cover" Width="119" Height="80" Style="max-width: 100%;"/>
                                         </div>
                                         <div class="d-flex my-auto">
                                             @NameService.GetMobileSuitName(context.Item.MsId)
@@ -58,7 +60,7 @@
                             </PropertyColumn>
                             <PropertyColumn Property="x => x.MsId" Title="@localizer["favmsdialog_pilottitle"]">
                                 <CellTemplate>
-                                    <div style="width: 100%; text-align: center;">
+                                    <div style="display: inline-block; text-align: center;">
                                         @{
                                             var pilotImagePath = $"images/pilots/{context.Item.MsId}_0.webp";
                                             var pilotName = NameService.GetMobileSuitPilotName(context.Item.MsId);
@@ -70,22 +72,91 @@
                                             else
                                             {
                                                 <MudImage ObjectPosition="ObjectPosition.Center" Src="@pilotImagePath" Fluid="true" ObjectFit="ObjectFit.Cover" Width="180"/>
-                                                <br/>
-                                                <MudText Typo="Typo.body2">@pilotName</MudText>
+                                                <MudText Typo="Typo.body2" Class="mt-1">@pilotName</MudText>
                                             }
+                                        }
+                                    </div>
+                                </CellTemplate>
+                            </PropertyColumn>
+                            <PropertyColumn Property="x => x.MsId" Title="@localizer["msdialog_series"]">
+                                <CellTemplate>
+                                    @NameService.GetMobileSuitSeriesName(context.Item.MsId)
+                                </CellTemplate>
+                            </PropertyColumn>
+                            <PropertyColumn Property="x => x.MsId" Title="Cost">
+                                <CellTemplate>
+                                    @{
+                                        var costMobileSuit = CustomizeCardContext.AggregetedMobileSuits
+                                            .FirstOrDefault(ms => ms.Id == context.Item.MsId);
+                                        var costText = "N/A";
+                                        var costStyle = "";
+                                        if (costMobileSuit is not null && costMobileSuit.Id > 0)
+                                        {
+                                            costText = costMobileSuit.Cost.ToString();
+
+                                            if (costMobileSuit.Cost == 1500)
+                                            {
+                                                costStyle = "font-style: italic; font-weight: bold; color: rgb(153, 255, 0);";
+                                            }
+                                            else if (costMobileSuit.Cost == 2000)
+                                            {
+                                                costStyle = "font-style: italic; font-weight: bold; color: rgb(255, 241, 29);";
+                                            }
+                                            else if (costMobileSuit.Cost == 2500)
+                                            {
+                                                costStyle = "font-style: italic; font-weight: bold; color: rgb(255, 137, 0);";
+                                            }
+                                            else if (costMobileSuit.Cost == 3000)
+                                            {
+                                                costStyle = "font-style: italic; font-weight: bold; color: rgb(247, 0, 58);";
+                                            }
+                                            else if (costMobileSuit.Cost == 0)
+                                            {
+                                                costText = "ALL";
+                                                costStyle = "font-style: italic;";
+                                            }
+                                        }
+                                    }
+                                    <span style="@costStyle">@costText</span>
+                                </CellTemplate>
+                            </PropertyColumn>
+                            <PropertyColumn Property="x => x.MsId" Title="@localizer["msdialog_mastery"]">
+                                <CellTemplate>
+                                    <div>
+                                        @{
+                                            var masteryPoint = CustomizeCardContext.AggregetedMobileSuits
+                                                .FirstOrDefault(ms => ms.Id == context.Item.MsId)?.MasteryPoint ?? 0;
+                                            var familiarity = FamiliarityDataService.GetMsFamiliaritySortedById()
+                                                .Reverse()
+                                                .FirstOrDefault(msFamiliarity => masteryPoint >= msFamiliarity.MinimumPoint);
+                                        }
+                                        @if (familiarity is null)
+                                        {
+                                            <MudText Typo="Typo.body2">N/A</MudText>
+                                        }
+                                        else if (familiarity.UseDescription)
+                                        {
+                                            <div style="font-style: italic; font-weight: bold; color: #fe0;">@familiarity.Description</div>
+                                        }
+                                        else
+                                        {
+                                            <MudImage ObjectPosition="ObjectPosition.Center"
+                                                      Src="@($"images/mastery/mobile_suit/{familiarity.Id}.webp")"
+                                                      Width="100" Fluid="true" ObjectFit="ObjectFit.Cover"/>
                                         }
                                     </div>
                                 </CellTemplate>
                             </PropertyColumn>
                             <PropertyColumn Property="x => x.BurstType" Title="@localizer["favmsdialog_bursttype"]">
                                 <CellTemplate>
-                                    <div style="width: 100%; text-align: center;">
+                                    <div style="display: inline-block;">
                                         @{
                                             var burstImagePath = $"images/bursts/{(int) context.Item.BurstType}.webp";
                                         }
                                         <MudImage ObjectPosition="ObjectPosition.Center" Src="@burstImagePath" Fluid="true" ObjectFit="ObjectFit.Cover" Width="55"/>
-                                        <br/>
-                                        <MudText Typo="Typo.body2">@context.Item.BurstType</MudText>
+                                        <div class="mt-1">
+                                            <MudText Typo="Typo.body2">@context.Item.BurstType</MudText>
+                                        </div>
                                     </div>
                                 </CellTemplate>
                             </PropertyColumn>

@@ -29,11 +29,17 @@ public class NaviProfileSaver : ICustomizeCardContentSaver
         progressContext.HideNaviProgress = "visible";
         stateHasChanged.Invoke();
 
+        // "Show navigator in battle" writes the UI navigator id into the legacy battle navigator
+        // field; switching it off writes 0 so the server clears the battle-navi flag.
+        var defaultBattleNaviId = customizeCardContext.NaviProfile.ShowNaviInBattle
+            ? customizeCardContext.NaviProfile.DefaultUiNaviId
+            : 0u;
+
         var dto = new UpsertNaviProfileRequest()
         {
             AccessCode = customizeCardContext.AccessCode,
             ChipId = customizeCardContext.ChipId,
-            DefaultBattleNaviId = customizeCardContext.NaviProfile.DefaultBattleNaviId,
+            DefaultBattleNaviId = defaultBattleNaviId,
             DefaultUiNaviId = customizeCardContext.NaviProfile.DefaultUiNaviId,
             BattleNavAdviseFlag = customizeCardContext.NaviProfile.BattleNavAdviseFlag,
             BattleNavNotifyFlag = customizeCardContext.NaviProfile.BattleNavNotifyFlag

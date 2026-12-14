@@ -50,6 +50,9 @@ public class GetBasicDisplayProfileCommandHandler : IRequestHandler<GetBasicDisp
             .First(x => x.CardProfile == cardProfile);
 
         var generalSetting = _context.GeneralSettingDbSet
+            .First(x => x.CardProfile == cardProfile);
+
+        var quickStartSetting = _context.QuickStartSettingDbSet
             .FirstOrDefault(x => x.CardProfile == cardProfile);
 
         var stageRandoms = Array.ConvertAll(ArrayUtil.FromString(customizeProfile.StageRandoms), Convert.ToUInt32).ToList();
@@ -74,11 +77,17 @@ public class GetBasicDisplayProfileCommandHandler : IRequestHandler<GetBasicDisp
             SubTitle2 = userTitleSetting.UserSubTitle2.ToTitle(),
             TriadTitle = userTitleSetting.UserTriadTitle.ToTitle(),
             ClassMatchTitle = userTitleSetting.UserClassMatchTitle.ToTitle(),
-            IsFixedRadar = generalSetting?.FixPositionRadar ?? false,
-            EnableQuickStart = generalSetting?.EnableQuickStart ?? false,
-            MarkerColorId = generalSetting?.MarkerColorId ?? 0,
+            IsFixedRadar = generalSetting.FixPositionRadar,
+            EnableQuickStart = generalSetting.EnableQuickStart,
+            MarkerColorId = generalSetting.MarkerColorId,
             Gp = cardProfile.Gp,
             BgmSafeMode = customizeProfile.BgmSafeMode,
+            QuickStartMobileSuitId0 = quickStartSetting?.MstMobileSuitId0 ?? 0,
+            QuickStartBurstType0 = quickStartSetting?.BurstType0 ?? 0,
+            QuickStartBurstType = (BurstType) (quickStartSetting?.BurstType0 ?? 0),
+            QuickStartMobileSuitId1 = quickStartSetting?.MstMobileSuitId1 ?? 0,
+            QuickStartBurstType1 = quickStartSetting?.BurstType1 ?? 0,
+            QuickStartStageId = quickStartSetting?.StageId ?? 0,
         };
 
         return Task.FromResult(basicDisplayProfile);

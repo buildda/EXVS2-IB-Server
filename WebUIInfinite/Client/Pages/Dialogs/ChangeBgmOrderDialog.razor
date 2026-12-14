@@ -5,6 +5,49 @@
 @using WebUIInfinite.Shared.Dto.Common;
 
 <style>
+    .bgm-order-item {
+        background-color: var(--mud-palette-surface);
+        border: 1px solid var(--mud-palette-divider);
+        border-radius: 8px;
+        cursor: grab;
+        user-select: none;
+    }
+
+    .bgm-order-item.bgm-dragging {
+        opacity: 0.35;
+    }
+
+    .bgm-gap-zone {
+        height: 10px;
+        margin: 0;
+        border-radius: 4px;
+    }
+
+    .bgm-gap-zone.bgm-gap-active {
+        height: 22px;
+        border: 2px dashed #594AE2;
+        background-color: rgba(89, 74, 226, 0.08);
+    }
+
+    .bgm-order-item.bgm-drop-target {
+        border: 2px dashed #594AE2;
+        background-color: rgba(89, 74, 226, 0.06);
+    }
+
+    .bgm-drop-placeholder {
+        height: 44px;
+        margin: 4px 0;
+        border: 2px dashed #594AE2;
+        border-radius: 8px;
+        background-color: rgba(89, 74, 226, 0.06);
+    }
+
+    .bgm-remove-zone {
+        padding: 10px;
+        border: 2px dashed var(--mud-palette-divider);
+        border-radius: 8px;
+        color: var(--mud-palette-text-secondary);
+    }
     /* Order list is fixed-height so the swap slide distance is predictable. */
     .bgm-order-item {
         --bgm-slot-h: 56px;
@@ -46,7 +89,7 @@
                         <col style="width: 60px;"/>
                     </ColGroup>
                     <ToolBarContent>
-                        <MudTextField @bind-Value="searchString" Placeholder="Search" Adornment="Adornment.Start" Immediate="false"
+                        <MudTextField @bind-Value="searchString" Placeholder="@localizer["search"]" Adornment="Adornment.Start" Immediate="false"
                                       AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0">
                         </MudTextField>
                     </ToolBarContent>
@@ -137,14 +180,23 @@
                         }
                     </RowTemplate>
                     <PagerContent>
-                        <MudTablePager PageSizeOptions="@pageSizeOptions"/>
+                        <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@pageSizeOptions"/>
                     </PagerContent>
                 </MudTable>
             </MudItem>
 
             <MudItem xs="4" Style="position: sticky; top: 8px; align-self: flex-start;">
                 <MudPaper Elevation="5" Class="pa-2">
-                    <MudText Typo="Typo.h6" Class="pa-2">Order</MudText>
+                    <div class="d-flex align-center justify-space-between" style="gap: 8px;">
+                        <MudText Typo="Typo.h6" Class="pa-2">@localizer["bgm_order_title"]</MudText>
+                        <div class="bgm-remove-zone d-flex align-center justify-center"
+                             @ondragover:preventDefault="true"
+                             @ondrop:preventDefault="true"
+                             @ondrop="RemoveDragged">
+                            <MudIcon Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Class="mr-2"/>
+                            <span>@localizer["bgm_drag_remove"]</span>
+                        </div>
+                    </div>
                     @if (items.Count == 0)
                     {
                         <MudText Typo="Typo.body2" Class="pa-2 mud-text-secondary">—</MudText>
@@ -158,8 +210,21 @@
                             : _animFromBottom.Contains(item.Id)
                                 ? "bgm-anim-from-bottom"
                                 : string.Empty;
-                        <MudPaper @key="item.Id" Outlined="true"
-                                  Class="@($"bgm-order-item d-flex align-center justify-space-between pa-2 my-1 {animClass}")">
+
+                        <div class="bgm-gap-zone @(_dragIndex >= 0 && _dragOverGap == index ? "bgm-gap-active" : string.Empty)"
+                             @ondragover:preventDefault="true"
+                             @ondragover="() => OnGapEnter(index)"
+                             @ondrop:preventDefault="true"
+                             @ondrop="() => OnDropAt(index)"></div>
+
+                        <div @key="item.Id" draggable="true"
+                             class="bgm-order-item d-flex align-center justify-space-between pa-2 @animClass @(_dragIndex == index ? "bgm-dragging" : string.Empty) @(_dragIndex >= 0 && _dragOverIndex == index && _dragIndex != index ? "bgm-drop-target" : string.Empty)"
+                             @ondragstart="e => StartDrag(e, index)"
+                             @ondragover:preventDefault="true"
+                             @ondragover="() => OnDragEnter(index)"
+                             @ondrop:preventDefault="true"
+                             @ondrop="() => OnDropOnCard(index)"
+                             @ondragend="EndDrag">
                             <MudText>@item.ValueJP</MudText>
                             <div class="d-flex">
                                 <MudIconButton Icon="@Icons.Material.Filled.ArrowUpward" Size="Size.Small" Color="Color.Primary"
@@ -172,15 +237,24 @@
                                                aria-label="remove"
                                                OnClick="@(() => RemoveItem(item))"/>
                             </div>
-                        </MudPaper>
+                        </div>
+
+                        @if (index == items.Count - 1)
+                        {
+                            <div class="bgm-gap-zone @(_dragIndex >= 0 && _dragOverGap == items.Count ? "bgm-gap-active" : string.Empty)"
+                                 @ondragover:preventDefault="true"
+                                 @ondragover="() => OnGapEnter(items.Count)"
+                                 @ondrop:preventDefault="true"
+                                 @ondrop="() => OnDropAt(items.Count)"></div>
+                        }
                     }
                 </MudPaper>
             </MudItem>
         </MudGrid>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Color="Color.Primary" OnClick="Submit">Ok</MudButton>
+        <MudButton OnClick="Cancel">@localizer["dialog_cancel"]</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">@localizer["dialog_ok"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -236,6 +310,125 @@
     private void RemoveItem(DropItem item)
     {
         items.Remove(item);
+        StateHasChanged();
+    }
+
+    // Drag & drop reorder state.
+    private int _dragIndex = -1;
+    private int _dragOverIndex = -1;
+
+    private void StartDrag(DragEventArgs args, int index)
+    {
+        _dragIndex = index;
+        _dragOverIndex = index;
+
+        if (args.DataTransfer is not null)
+        {
+            args.DataTransfer.EffectAllowed = "move";
+        }
+    }
+
+    private void OnDragEnter(int index)
+    {
+        if (_dragIndex >= 0)
+        {
+            _dragOverIndex = index;
+            _dragOverGap = -1;
+        }
+    }
+
+    private int _dragOverGap = -1;
+
+    private void OnGapEnter(int gapIndex)
+    {
+        if (_dragIndex >= 0)
+        {
+            _dragOverGap = gapIndex;
+            _dragOverIndex = -1;
+        }
+    }
+
+    // Dropping on top of another card swaps the two cards.
+    private void OnDropOnCard(int targetIndex)
+    {
+        if (_dragIndex < 0 || _dragIndex >= items.Count)
+        {
+            EndDrag();
+            return;
+        }
+
+        if (targetIndex >= 0 && targetIndex < items.Count && targetIndex != _dragIndex)
+        {
+            (items[_dragIndex], items[targetIndex]) = (items[targetIndex], items[_dragIndex]);
+        }
+
+        EndDrag();
+    }
+
+    // Dropping into a gap between cards inserts the dragged card there.
+    private void OnDropAt(int insertIndex)
+    {
+        if (_dragIndex < 0 || _dragIndex >= items.Count)
+        {
+            EndDrag();
+            return;
+        }
+
+        var moved = items[_dragIndex];
+        var target = insertIndex;
+
+        items.RemoveAt(_dragIndex);
+
+        if (target > _dragIndex)
+        {
+            target--;
+        }
+
+        target = Math.Clamp(target, 0, items.Count);
+        items.Insert(target, moved);
+
+        EndDrag();
+    }
+
+    private void OnDrop(int targetIndex)
+    {
+        if (_dragIndex < 0 || _dragIndex >= items.Count)
+        {
+            EndDrag();
+            return;
+        }
+
+        var moved = items[_dragIndex];
+        var insertIndex = targetIndex;
+
+        items.RemoveAt(_dragIndex);
+
+        if (insertIndex > _dragIndex)
+        {
+            insertIndex--;
+        }
+
+        insertIndex = Math.Clamp(insertIndex, 0, items.Count);
+        items.Insert(insertIndex, moved);
+
+        EndDrag();
+    }
+
+    private void RemoveDragged()
+    {
+        if (_dragIndex >= 0 && _dragIndex < items.Count)
+        {
+            items.RemoveAt(_dragIndex);
+        }
+
+        EndDrag();
+    }
+
+    private void EndDrag()
+    {
+        _dragIndex = -1;
+        _dragOverIndex = -1;
+        _dragOverGap = -1;
         StateHasChanged();
     }
 
@@ -302,7 +495,7 @@
     {
         if (items.Count >= 6)
         {
-            Snackbar.Add("Cannot add more than 6 Bgm(s)", Severity.Error);
+            Snackbar.Add(localizer["bgm_list_full"], Severity.Error);
             return;
         }
 

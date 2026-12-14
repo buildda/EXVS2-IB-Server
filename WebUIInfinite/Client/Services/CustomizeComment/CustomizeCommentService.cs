@@ -1,5 +1,4 @@
 using System.Net.Http.Json;
-using Throw;
 using WebUIInfinite.Shared.Dto.Common;
 
 namespace WebUIInfinite.Client.Services.CustomizeComment;
@@ -20,17 +19,11 @@ public class CustomizeCommentService : ICustomizeCommentService
         _logger = logger;
     }
 
-    public async Task InitializeAsync()
+    public Task InitializeAsync()
     {
-        var customizeCommentSentencesList = await _client.GetFromJsonAsync<List<IdValuePair>>("data/comment/CustomizeComment.json");
-        customizeCommentSentencesList.ThrowIfNull();
-        _customizeCommentSentences = customizeCommentSentencesList.ToDictionary(ms => ms.Id);
-        _customizeCommentSentenceList = customizeCommentSentencesList.OrderBy(title => title.Id).ToList();
-        
-        var customizeCommentPhrasesList = await _client.GetFromJsonAsync<List<IdValuePair>>("data/comment/CustomizeCommentPhrase.json");
-        customizeCommentPhrasesList.ThrowIfNull();
-        _customizeCommentPhrases = customizeCommentPhrasesList.ToDictionary(ms => ms.Id);
-        _customizeCommentPhraseList = customizeCommentPhrasesList.OrderBy(title => title.Id).ToList();
+        // data/comment 已不再随包发布：这里不再发起请求，避免 404 噪音。
+        // 如需恢复选项数据，把 JSON 放回 wwwroot/data/comment 并在此重新加载即可。
+        return Task.CompletedTask;
     }
 
     public IdValuePair? GetCustomizeCommentSentenceById(uint id)

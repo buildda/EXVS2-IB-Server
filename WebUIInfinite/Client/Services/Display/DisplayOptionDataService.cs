@@ -1,5 +1,4 @@
 using System.Net.Http.Json;
-using Throw;
 using WebUIInfinite.Shared.Dto.Common;
 
 namespace WebUIInfinite.Client.Services.Display;
@@ -19,12 +18,10 @@ public class DisplayOptionDataService : IDisplayOptionDataService
         _logger = logger;
     }
 
-    public async Task InitializeAsync()
+    public Task InitializeAsync()
     {
-        var displayOptionList = await _client.GetFromJsonAsync<List<IdValuePair>>("data/display/DisplayOptions.json");
-        displayOptionList.ThrowIfNull();
-        _displayOptions = displayOptionList.ToDictionary(pair => pair.Id);
-        _sortedDisplayOptionList = displayOptionList.OrderBy(title => title.Id).ToList();
+        // data/display 已不再随包发布：这里不再发起请求，避免 404 噪音。
+        return Task.CompletedTask;
     }
 
     public IReadOnlyList<IdValuePair> GetDisplayOptionsSortedById()

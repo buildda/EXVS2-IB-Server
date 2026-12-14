@@ -14,6 +14,8 @@
 @inject INameValidator NameValidator
 @inject ICommonDataService CommonDataService
 @inject INameService NameService
+@inject IMobileSuitDataService MobileSuitDataService
+@using WebUIInfinite.Client.Services.MS
 
 <style>
     .lock-on-marker-options .mud-chip-content {
@@ -39,7 +41,7 @@
                 </CardHeaderContent>
                 <CardHeaderActions>
                     <MudStack Row>
-                        <MudProgressCircular @bind-Class="@ProgressContext.HideProfileProgress" Color="Color.Default" Indeterminate="true" />
+                        <MudProgressLinear @bind-Class="@ProgressContext.HideProfileProgress" Color="Color.Primary" Indeterminate="true" />
                         <MudIconButton Icon="@Icons.Material.Filled.Save" Variant="Variant.Filled" OnClick="@SaveTask"
                                        Color="Color.Primary" Size="Size.Large" aria-label="save"></MudIconButton>
                     </MudStack>
@@ -73,7 +75,7 @@
                     <MudItem xs="12">
                         <WebUIInfinite.Client.Pages.Components.Customize.Inner.PlayerLevelComponent
                             CustomizeCardContext="@CustomizeCardContext"
-                            Disabled="@(!OpenPlayerLevelDisplay)"
+                            EnableImagePreview="@EnableImagePreview"
                             OnChanged="@(() => StateHasChanged())" />
                     </MudItem>
                     <MudItem xs="12">
@@ -124,14 +126,58 @@
                             </MudItem>
                         </MudGrid>
                     </MudItem>
-                    
-                    <MudItem xs="12">
-                        <WebUIInfinite.Client.Pages.Components.Customize.Inner.GaugeComponent
-                            Type="Basic"
-                            BasicProfile="@CustomizeCardContext.BasicProfile"
-                            DisplayLabel="@localizer["gauge"]"
-                            EnableImagePreview="@EnableImagePreview" />
-                    </MudItem>
+
+                    @if (CustomizeCardContext.BasicProfile.EnableQuickStart)
+                    {
+                        <MudItem xs="12">
+                            <MudPaper Class="pa-4 my-2" Elevation="2">
+                                <MudText Typo="Typo.subtitle1">@localizer["change_quick_start_ms"]</MudText>
+                                <div class="d-flex gap-4 align-center mt-2">
+                                    <MudImage ObjectPosition="ObjectPosition.Center"
+                                              Src="@($"images/mobile_suits/{CustomizeCardContext.BasicProfile.QuickStartMobileSuitId0}.webp")"
+                                              Width="119" Height="80" Fluid="true" ObjectFit="ObjectFit.Cover"/>
+                                    <MudText>@GetQuickStartMobileSuitName()</MudText>
+                                    <MudSpacer/>
+                                    <MudIconButton Icon="@Icons.Material.Filled.Edit" Variant="Variant.Filled" Size="Size.Small"
+                                                   OnClick="OpenQuickStartMobileSuitDialog"/>
+                                </div>
+
+                                <MudDivider Class="my-3"/>
+
+                                <MudText Typo="Typo.subtitle1">@localizer["quick_start_burst_type"]</MudText>
+                                <div class="d-flex gap-4 mt-2" style="flex-wrap: wrap;">
+                                    @foreach (var burstType in BurstTypeUi.ChipSelectionOrder)
+                                    {
+                                        var currentBurstType = burstType;
+                                        var isSelected = CustomizeCardContext.BasicProfile.QuickStartBurstType == currentBurstType;
+                                        var borderStyle = isSelected
+                                            ? "border: 3px solid #594AE2;"
+                                            : "border: 3px solid transparent;";
+
+                                        <div role="button" @onclick="() => SelectQuickStartBurstType(currentBurstType)"
+                                             style="width: 301px; height: 189px; border-radius: 12px; overflow: hidden; padding: 0; @borderStyle">
+                                            <MudImage ObjectPosition="ObjectPosition.Center" Src="@($"images/bursts/{(int) currentBurstType}.webp")"
+                                                      Width="301" Height="189" Fluid="true" ObjectFit="ObjectFit.Cover"/>
+                                        </div>
+                                    }
+                                </div>
+                            </MudPaper>
+                        </MudItem>
+                        <MudItem xs="12">
+                            <MudPaper Class="pa-4 my-2" Elevation="2">
+                                <MudText Typo="Typo.subtitle1">@localizer["change_quick_start_stage"]</MudText>
+                                <div class="d-flex gap-4 align-center mt-2">
+                                    <MudImage ObjectPosition="ObjectPosition.Center"
+                                              Src="@($"images/stages/mini/{CustomizeCardContext.BasicProfile.QuickStartStageId}.webp")"
+                                              Width="120" Fluid="true" ObjectFit="ObjectFit.Cover"/>
+                                    <MudText>@GetQuickStartStageName()</MudText>
+                                    <MudSpacer/>
+                                    <MudIconButton Icon="@Icons.Material.Filled.Edit" Variant="Variant.Filled" Size="Size.Small"
+                                                   OnClick="OpenQuickStartStageDialog"/>
+                                </div>
+                            </MudPaper>
+                        </MudItem>
+                    }
 
                     @* Game Commentary Mode toggle (CustomizeGroup tag 5). *@
                     <MudItem xs="12">
@@ -151,10 +197,10 @@
                             {
                                 <MudDivider Class="my-3"/>
                                 <MudSelect @bind-Value="CustomizeCardContext.BasicProfile.DefaultBgmPlayingMethod" T="BgmPlayingMethod"
-                                           Label="@localizer["bgmplaytype"]" Variant="Variant.Outlined" ToStringFunc="@converter">
+                                           Label="@localizer["bgmplaytype"]" Variant="Variant.Outlined">
                                     @foreach (var item in Enum.GetValues<BgmPlayingMethod>())
                                     {
-                                        <MudSelectItem Value="@(item)" />
+                                        <MudSelectItem Value="@(item)">@localizer["bgmtype_" + item]</MudSelectItem>
                                     }
                                 </MudSelect>
 
@@ -177,7 +223,7 @@
                                                     {
                                                         CustomizeCardContext.BasicProfile.DefaultBgmList = Array.Empty<uint>();
                                                         <tr>
-                                                            <td>No Entries</td>
+                                                            <td>@localizer["No Entries"]</td>
                                                         </tr>
                                                     }
                                                     </tbody>
@@ -192,6 +238,14 @@
                                 </MudGrid>
                             }
                         </MudPaper>
+                    </MudItem>
+                    
+                    <MudItem xs="12">
+                        <WebUIInfinite.Client.Pages.Components.Customize.Inner.GaugeComponent
+                            Type="Basic"
+                            BasicProfile="@CustomizeCardContext.BasicProfile"
+                            DisplayLabel="@localizer["gauge"]"
+                            EnableImagePreview="@EnableImagePreview" />
                     </MudItem>
                     
                     <MudExpansionPanels>
@@ -226,8 +280,6 @@
 @code{
     [Parameter]
     public bool EnableImagePreview { get; set; } = false;
-    
-    Func<BgmPlayingMethod, string> converter = p => p.ToString();
 
     private Title SubTitle1 => CustomizeCardContext.BasicProfile.SubTitle1 ??= new();
     private Title SubTitle2 => CustomizeCardContext.BasicProfile.SubTitle2 ??= new();
@@ -253,5 +305,103 @@
     {
         get => CustomizeCardContext.BasicProfile.OpenEchelon != 0;
         set => CustomizeCardContext.BasicProfile.OpenEchelon = value ? 1u : 0u;
+    }
+}
+
+@code {
+    private readonly Dictionary<uint, string> _stageNames = new();
+
+    private void SelectQuickStartBurstType(BurstType burstType)
+    {
+        CustomizeCardContext.BasicProfile.QuickStartBurstType = burstType;
+    }
+
+    private async Task OpenQuickStartMobileSuitDialog()
+    {
+        var parameters = new DialogParameters
+        {
+            { nameof(ChangeMobileSuitDialog.Data), CustomizeCardContext.BasicProfile.QuickStartMobileSuitId0 },
+            {
+                nameof(ChangeMobileSuitDialog.AggregatedMobileSuits),
+                MobileSuitDataService.GetWritableMobileSuitSortedById().ToList()
+            }
+        };
+
+        var dialog = await DialogService.ShowAsync<ChangeMobileSuitDialog>(
+            localizer["change_quick_start_ms"], parameters,
+            new DialogOptions { MaxWidth = MaxWidth.ExtraExtraLarge, FullWidth = true, CloseOnEscapeKey = true });
+
+        var result = await dialog.Result;
+
+        if (!result.Canceled && result.Data is uint mobileSuitId)
+        {
+            CustomizeCardContext.BasicProfile.QuickStartMobileSuitId0 = mobileSuitId;
+        }
+    }
+
+    private async Task OpenQuickStartStageDialog()
+    {
+        var parameters = new DialogParameters
+        {
+            { nameof(ChangeQuickStartStageDialog.CurrentId), CustomizeCardContext.BasicProfile.QuickStartStageId }
+        };
+
+        var dialog = await DialogService.ShowAsync<ChangeQuickStartStageDialog>(
+            localizer["change_quick_start_stage"], parameters,
+            new DialogOptions { MaxWidth = MaxWidth.ExtraExtraLarge, FullWidth = true, CloseOnEscapeKey = true });
+
+        var result = await dialog.Result;
+
+        if (!result.Canceled && result.Data is uint stageId)
+        {
+            CustomizeCardContext.BasicProfile.QuickStartStageId = stageId;
+            await LoadStageNamesAsync();
+        }
+    }
+
+    private string GetQuickStartMobileSuitName()
+    {
+        var mobileSuitId = CustomizeCardContext.BasicProfile.QuickStartMobileSuitId0;
+        var mobileSuit = MobileSuitDataService.GetMobileSuitById(mobileSuitId);
+
+        return mobileSuit is null ? string.Empty : NameService.GetLocalizedName(mobileSuit) ?? string.Empty;
+    }
+
+    private string GetQuickStartStageName()
+    {
+        var stageId = CustomizeCardContext.BasicProfile.QuickStartStageId;
+        return _stageNames.TryGetValue(stageId, out var name) ? name : stageId.ToString();
+    }
+
+    private async Task LoadStageNamesAsync()
+    {
+        if (_stageNames.Count > 0)
+        {
+            return;
+        }
+
+        try
+        {
+            var stages = await Http.GetFromJsonAsync<List<WebUIInfinite.Shared.Dto.Common.IdValuePair>>("data/Stages.json");
+            if (stages is null)
+            {
+                return;
+            }
+
+            foreach (var stage in stages)
+            {
+                _stageNames[stage.Id] = stage.Value;
+            }
+        }
+        catch (Exception)
+        {
+            // 地图数据缺失时只显示 Id。
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await base.OnParametersSetAsync();
+        await LoadStageNamesAsync();
     }
 }

@@ -1,114 +1,386 @@
+@using System.Globalization
+@using System.Net.Http.Json
 @using Blazorise.Icons.FontAwesome
 @using WebUIInfinite.Shared.Dto.History
 
-<MudGrid xs="12">
-    <MudItem xs="12">
-        <MudTable Elevation="5" Items="@BattleHistorySummaries"
-                  LoadingProgressColor="Color.Info" T="BattleHistorySummary" Loading="@_loading" Hover="true" FixedHeader="true">
-            <RowTemplate>
-                <MudTd>
-                    <MudGrid>
-                        <MudItem xs="2" Style="text-align: center"></MudItem>
-                        <MudItem xs="8" Style="text-align: center">
-                            @{
-                                var utcMatchDateTime = DateTimeOffset.FromUnixTimeSeconds((long)context.PlayedAt);
-                                var convertedMatchDateTime = utcMatchDateTime.ToLocalTime();
-                            }
-                            <MudText>@convertedMatchDateTime.ToString("G")</MudText>
-                        </MudItem>
-                        <MudItem xs="2" Style="text-align: right">
-                            @{
-                                var currentWin = context.IsWin ? 1 : 0;
-                                var totalConsecutiveWins = context.SelfPlayer.ConsecutiveWinCount + currentWin;
+@inject HttpClient Http
+@inject IJSRuntime JsRuntime
+@inject NavigationManager NavManager
+@inject WebUIInfinite.Client.Services.MS.IMobileSuitDataService MobileSuitDataService
+@inject WebUIInfinite.Client.Services.Name.INameService NameService
 
-                                if (context.IsWin)
-                                {
-                                    if (totalConsecutiveWins >= 10)
-                                    {
-                                        var winLabel = $"{totalConsecutiveWins} WINS";
-                                        <MudText Color="Color.Info"><MudIcon Icon="@FontAwesomeIcons.WebAwesome"/> @winLabel</MudText>
-                                    }
-                                    else if (totalConsecutiveWins > 1 && totalConsecutiveWins < 10)
-                                    {
-                                        <MudText Color="Color.Info">@totalConsecutiveWins WINS</MudText>
-                                    }
-                                    else if (totalConsecutiveWins == 1)
-                                    {
-                                        <MudText Color="Color.Info">@totalConsecutiveWins WIN</MudText>
-                                    }
-                                }
-                            }
-                        </MudItem>
-                        <MudItem xs="12" sm="5">
-                            <MudGrid>
-                                @if (context.Teammate is not null)
-                                {
-                                    <WebUIInfinite.Client.Pages.Components.View.Inner.SelfTeammateGrid BattleHistoryPlayer="@context.Teammate"/>
-                                }
+@if (_selectedDate is null && !_showSingleBattle && !_showMobileSuitRecords)
+{
+    <MudText Typo="Typo.h6" Class="mb-2">@localizer["battle_histories"]</MudText>
+    <MudText Typo="Typo.body2" Style="font-weight: bold;" Class="mb-4">@localizer["battle_history_click_hint"]</MudText>
 
-                                <WebUIInfinite.Client.Pages.Components.View.Inner.SelfTeammateGrid BattleHistoryPlayer="@context.SelfPlayer"/>
-                            </MudGrid>
-                        </MudItem>
-                        <MudItem sm="2" Style="text-align: center;" Class="my-auto d-none d-sm-inline-block">
-                            <MudImage ObjectPosition="ObjectPosition.Center" Src="images/history/vs.webp" Fluid="true" ObjectFit="ObjectFit.Cover"/>
-                            @if (context.IsWin)
+    <MudTable Elevation="5" Items="@_dailySummaries" T="BattleHistoryDailySummaryDto" Hover="true" FixedHeader="true"
+              LoadingProgressColor="Color.Info" Loading="@_loading" OnRowClick="OnDailyRowClick"
+              @bind-CurrentPage="_currentPage">
+        <HeaderContent>
+            <MudTh>@localizer["stats_date"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["player_stats_battle_count"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["player_stats_win_count"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["player_stats_lose_count"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["player_stats_win_rate"]</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="@localizer["stats_date"]">@FormatDate(context.Date)</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_battle_count"]" Style="text-align:center">@context.BattleCount</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_win_count"]" Style="text-align:center">@context.WinCount</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_lose_count"]" Style="text-align:center">@context.LoseCount</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_win_rate"]" Style="text-align:center">@FormatRate(context.WinRate)</MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@_pageSizeOptions" />
+        </PagerContent>
+        <NoRecordsContent>
+            
+        </NoRecordsContent>
+    </MudTable>
+}
+else
+{
+    <div>
+        <MudStack Row Class="align-center">
+            <MudButton Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Filled.ArrowBack"
+                       OnClick="BackToDaily">
+                @localizer["back"]
+            </MudButton>
+            @if (_showMobileSuitRecords)
+            {
+                <MudImage ObjectPosition="ObjectPosition.Center" Src="@($"images/mobile_suits/{MobileSuitId}.webp")"
+                          Width="90" Height="60" Fluid="true" ObjectFit="ObjectFit.Cover"/>
+                <MudText Typo="Typo.h6">@GetMobileSuitName() @localizer["detailed_battle_records_of"]</MudText>
+            }
+            else if (_showSingleBattle)
+            {
+                <MudText Typo="Typo.h6">@localizer["detailed_battle_records"]</MudText>
+            }
+            else
+            {
+                <MudText Typo="Typo.h6">@FormatDate(_selectedDate)</MudText>
+            }
+        </MudStack>
+    </div>
+
+    @if (_dayError is not null)
+    {
+        <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true" Class="mb-4">@_dayError</MudAlert>
+    }
+
+    <MudTable Elevation="5" Items="@_daySummaries"
+              LoadingProgressColor="Color.Info" T="BattleHistorySummary" Loading="@_dayLoading" Hover="true" FixedHeader="true"
+              @bind-CurrentPage="_currentPage">
+        <RowTemplate>
+            <MudTd>
+                <MudGrid>
+                    <MudItem xs="2" Style="text-align: center"></MudItem>
+                    <MudItem xs="8" Style="text-align: center">
+                        @{
+                            var utcMatchDateTime = DateTimeOffset.FromUnixTimeSeconds((long)context.PlayedAt);
+                            var convertedMatchDateTime = utcMatchDateTime.ToLocalTime();
+                        }
+                        <MudText>@convertedMatchDateTime.ToString("G")</MudText>
+                    </MudItem>
+                    <MudItem xs="2" Style="text-align: right">
+                        @{
+                            var currentWin = context.IsWin ? 1 : 0;
+                            var totalConsecutiveWins = context.SelfPlayer.ConsecutiveWinCount + currentWin;
+
+                            if (context.IsWin)
                             {
-                                <MudText Color="Color.Info">WIN</MudText>
-                            }
-                            else
-                            {
-                                <MudText Color="Color.Error">LOSE</MudText>
-                            }
-                            <br/>
-                            @{
-                                var stageImagePath = $"images/stages/mini/{context.StageId}.webp";
-                            }
-                            <MudImage ObjectPosition="ObjectPosition.Center" Src="@stageImagePath" Fluid="true"
-                                      ObjectFit="ObjectFit.Cover" Class="rounded-lg"/>
-                        </MudItem>
-                        <MudItem xs="12" sm="5">
-                            <MudGrid>
-                                @foreach (var opponent in context.Opponents.AsEnumerable().Reverse())
+                                if (totalConsecutiveWins >= 10)
                                 {
-                                    <WebUIInfinite.Client.Pages.Components.View.Inner.OpponentGrid BattleHistoryPlayer="@opponent"/>
+                                    var winLabel = $"{totalConsecutiveWins} WINS";
+                                    <MudText Color="Color.Info"><MudIcon Icon="@FontAwesomeIcons.WebAwesome"/> @winLabel</MudText>
                                 }
-                            </MudGrid>
-                        </MudItem>
-                        <MudItem xs="12">
-                            <WebUIInfinite.Client.Pages.Components.View.Inner.BattleDetailComponent BattleHistorySummary="context"/>
-                        </MudItem>
-                    </MudGrid>
-                </MudTd>
-            </RowTemplate>
-            <NoRecordsContent>
-                <MudText Class="pa-4">@localizer["stats_empty"]</MudText>
-            </NoRecordsContent>
-            <PagerContent>
-                <MudTablePager PageSizeOptions="@(new []{ 10 })" />
-            </PagerContent>
-        </MudTable>
-    </MudItem>
-</MudGrid>
+                                else if (totalConsecutiveWins > 1 && totalConsecutiveWins < 10)
+                                {
+                                    <MudText Color="Color.Info">@totalConsecutiveWins WINS</MudText>
+                                }
+                                else if (totalConsecutiveWins == 1)
+                                {
+                                    <MudText Color="Color.Info">@totalConsecutiveWins WIN</MudText>
+                                }
+                            }
+                        }
+                    </MudItem>
+                    <MudItem xs="12" sm="5">
+                        <MudGrid>
+                            @if (context.Teammate is not null)
+                            {
+                                <WebUIInfinite.Client.Pages.Components.View.Inner.SelfTeammateGrid BattleHistoryPlayer="@context.Teammate"/>
+                            }
+
+                            <WebUIInfinite.Client.Pages.Components.View.Inner.SelfTeammateGrid BattleHistoryPlayer="@context.SelfPlayer"/>
+                        </MudGrid>
+                    </MudItem>
+                    <MudItem sm="2" Style="text-align: center;" Class="my-auto d-none d-sm-inline-block">
+                        <MudImage ObjectPosition="ObjectPosition.Center" Src="images/history/vs.webp" Fluid="true" ObjectFit="ObjectFit.Cover"/>
+                        @if (context.IsWin)
+                        {
+                            <MudText Color="Color.Info">WIN</MudText>
+                        }
+                        else
+                        {
+                            <MudText Color="Color.Error">LOSE</MudText>
+                        }
+                        <br/>
+                        @{
+                            var stageImagePath = $"images/stages/mini/{context.StageId}.webp";
+                        }
+                        <MudImage ObjectPosition="ObjectPosition.Center" Src="@stageImagePath" Fluid="true"
+                                  ObjectFit="ObjectFit.Cover" Class="rounded-lg"/>
+                    </MudItem>
+                    <MudItem xs="12" sm="5">
+                        <MudGrid>
+                            @if (context.Opponents.Count == 2)
+                            {
+                                <WebUIInfinite.Client.Pages.Components.View.Inner.OpponentGrid BattleHistoryPlayer="@context.Opponents[1]"/>
+                            }
+                            <WebUIInfinite.Client.Pages.Components.View.Inner.OpponentGrid BattleHistoryPlayer="@context.Opponents[0]"/>
+                        </MudGrid>
+                    </MudItem>
+                    <MudItem xs="12">
+                        <WebUIInfinite.Client.Pages.Components.View.Inner.BattleDetailComponent BattleHistorySummary="context"/>
+                    </MudItem>
+                </MudGrid>
+            </MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@_pageSizeOptions" />
+        </PagerContent>
+        <NoRecordsContent>
+            
+        </NoRecordsContent>
+    </MudTable>
+}
 
 @code {
-    [Parameter]
-    public List<BattleHistorySummary> BattleHistorySummaries { get; set; } = new ();
-    
-    private bool _loading = true;
+    private static readonly int[] _pageSizeOptions = { 5, 25, 50, 100 };
 
-    protected override void OnInitialized()
+    [Parameter]
+    public string AccessCode { get; set; } = string.Empty;
+
+    [Parameter]
+    public string ChipId { get; set; } = string.Empty;
+
+    /// <summary>閸欘亝妯夌粈楦款嚉閺堣桨缍嬮惃鍕嚠閹存顔囪ぐ鏇礄娴犲骸鎮囬張杞扮秼閹存鍝楃悰銊ㄧ儲鏉烆剨绱氶妴?/summary>
+    [Parameter]
+    public uint? MobileSuitId { get; set; }
+
+    /// <summary>閸欘亝妯夌粈楦跨箹娑撯偓閺夆€愁嚠閹存顔囪ぐ鏇礄娴犲孩娓舵潻鎴炲灛閺傛銆冪捄瀹犳祮閿涘鈧?/summary>
+    [Parameter]
+    public int? BattleHistoryId { get; set; }
+
+    private bool _showSingleBattle;
+
+    private bool _showMobileSuitRecords;
+
+    private int _currentPage;
+
+    private readonly List<BattleHistoryDailySummaryDto> _dailySummaries = new();
+    private List<BattleHistorySummary> _daySummaries = new();
+
+    private bool _loading = true;
+    private bool _dayLoading;
+    private string? _selectedDate;
+    private string? _dayError;
+    private string _loadedKey = string.Empty;
+
+    protected override async Task OnParametersSetAsync()
     {
-        _loading = true;
-    }
-    
-    protected override void OnParametersSet()
-    {
-        if (BattleHistorySummaries == default)
+        if (string.IsNullOrWhiteSpace(AccessCode) || string.IsNullOrWhiteSpace(ChipId))
         {
-            _loading = true;
+            _loading = false;
             return;
         }
 
-        _loading = false;
+        var key = $"{AccessCode}|{ChipId}|{MobileSuitId}|{BattleHistoryId}";
+        if (key == _loadedKey)
+        {
+            return;
+        }
+
+        _loadedKey = key;
+        _currentPage = 0;
+        _showMobileSuitRecords = MobileSuitId is not null;
+        _showSingleBattle = BattleHistoryId is not null;
+
+        if (MobileSuitId is not null)
+        {
+            _showMobileSuitRecords = true;
+            _loading = false;
+            _dayLoading = true;
+
+            try
+            {
+                var summaries = await Http.GetFromJsonAsync<List<BattleHistorySummary>>(
+                    $"/ui/battle-history/get-by-mobile-suit/{AccessCode}/{ChipId}/{MobileSuitId.Value}");
+
+                _daySummaries = summaries ?? new List<BattleHistorySummary>();
+            }
+            catch (Exception exception)
+            {
+                _daySummaries = new List<BattleHistorySummary>();
+                _dayError = exception.Message;
+            }
+            finally
+            {
+                _dayLoading = false;
+            }
+
+            return;
+        }
+
+        if (BattleHistoryId is not null)
+        {
+            _showSingleBattle = true;
+            _loading = false;
+            _dayLoading = true;
+
+            try
+            {
+                var summaries = await Http.GetFromJsonAsync<List<BattleHistorySummary>>(
+                    $"/ui/battle-history/get-by-battle-id/{AccessCode}/{ChipId}/{BattleHistoryId}");
+
+                _daySummaries = summaries ?? new List<BattleHistorySummary>();
+            }
+            catch (Exception exception)
+            {
+                _daySummaries = new List<BattleHistorySummary>();
+                _dayError = exception.Message;
+            }
+            finally
+            {
+                _dayLoading = false;
+            }
+
+            return;
+        }
+
+        await LoadDailySummariesAsync();
+    }
+
+    private async Task LoadDailySummariesAsync()
+    {
+        _loading = true;
+
+        try
+        {
+            var url = $"/ui/battle-history/get-daily-summaries/{AccessCode}/{ChipId}";
+            if (MobileSuitId is not null)
+            {
+                url += $"?mobileSuitId={MobileSuitId.Value}";
+            }
+
+            var summaries = await Http.GetFromJsonAsync<List<BattleHistoryDailySummaryDto>>(url);
+
+            _dailySummaries.Clear();
+            if (summaries is not null)
+            {
+                _dailySummaries.AddRange(summaries);
+            }
+        }
+        catch (Exception)
+        {
+            _dailySummaries.Clear();
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task OnDailyRowClick(TableRowClickEventArgs<BattleHistoryDailySummaryDto> args)
+    {
+        if (args.Item is null)
+        {
+            return;
+        }
+
+        _selectedDate = args.Item.Date;
+        _dayError = null;
+        _dayLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            var url = $"/ui/battle-history/get-by-date/{AccessCode}/{ChipId}/{_selectedDate}";
+            if (MobileSuitId is not null)
+            {
+                url += $"?mobileSuitId={MobileSuitId.Value}";
+            }
+
+            var summaries = await Http.GetFromJsonAsync<List<BattleHistorySummary>>(url);
+
+            _daySummaries = summaries ?? new List<BattleHistorySummary>();
+
+            if (_daySummaries.Count == 0)
+            {
+                _dayError = localizer["player_stats_load_failed"];
+            }
+        }
+        catch (Exception exception)
+        {
+            _daySummaries = new List<BattleHistorySummary>();
+            _dayError = exception.Message;
+        }
+        finally
+        {
+            _dayLoading = false;
+        }
+    }
+
+    private async Task BackToDaily()
+    {
+        // Records opened from the stats page: go back to the stats page.
+        if (_showSingleBattle || _showMobileSuitRecords)
+        {
+            NavManager.NavigateTo($"/Cards/ViewDetail/{ChipId}");
+            return;
+        }
+
+        _selectedDate = null;
+        _dayError = null;
+        _daySummaries = new List<BattleHistorySummary>();
+        await LoadDailySummariesAsync();
+    }
+
+    private string GetMobileSuitName()
+    {
+        if (MobileSuitId is null)
+        {
+            return string.Empty;
+        }
+
+        var mobileSuit = MobileSuitDataService.GetMobileSuitById(MobileSuitId.Value);
+        return mobileSuit is null ? MobileSuitId.Value.ToString() : NameService.GetLocalizedName(mobileSuit) ?? string.Empty;
+    }
+
+    private string GetDetailTitle()
+    {
+        if (_showMobileSuitRecords || _showSingleBattle)
+        {
+            return localizer["battle_histories"];
+        }
+
+        return FormatDate(_selectedDate);
+    }
+
+    private static string FormatDate(string? date)
+    {
+        if (!DateTime.TryParse(date, CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed))
+        {
+            return date ?? string.Empty;
+        }
+
+        return parsed.ToString("yyyy/M/d", CultureInfo.InvariantCulture);
+    }
+
+    private static string FormatRate(double winRate)
+    {
+        return winRate.ToString("0.00", CultureInfo.InvariantCulture) + "%";
     }
 }

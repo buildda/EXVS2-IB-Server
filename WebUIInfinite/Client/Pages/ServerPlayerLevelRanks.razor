@@ -1,10 +1,10 @@
 @page "/ServerPlayerLevelRanks"
 @using WebUIInfinite.Shared.Dto.Rank
+@using WebUIInfinite.Client.Pages.Components.View.Inner
 @using Blazorise.Icons.FontAwesome
 
 @inject HttpClient Http
 
-<MudBreadcrumbs Items="breadcrumbs" Class="px-0"></MudBreadcrumbs>
 
 <PageTitle>@localizer["server_player_level_ranks"]</PageTitle>
 <MudStack Row Class="flex-column">
@@ -18,9 +18,7 @@
 }
 @if (_loading)
 {
-    <MudOverlay Visible="true" DarkBackground="true" ZIndex="9999">
-        <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
-    </MudOverlay>
+    <MudProgressLinear Indeterminate="true" Color="Color.Primary" Class="mb-4" />
 }
 else
 {
@@ -76,14 +74,16 @@ else
                         <MudTd DataLabel="@localizer["server_player_level_ranks_leaderboard_name"]" Class="cursor-pointer">@context.UserName</MudTd>
                         <MudTd DataLabel="@localizer["server_player_level_ranks_leaderboard_level"]" Class="cursor-pointer" Style="text-align:center; min-width:80px">
                             <MudItem xs="12" Class="my-auto">
-                                @{
-                                    var levelImage = $"images/player_level/level/{context.PlayerLevelId}.webp";
-                                }
-                                @if (context.PlayerLevelId is >= 1 and <= 1000)
+                                @if (context.PlayerLevelId >= 1)
                                 {
-                                    <MudImage ObjectPosition="ObjectPosition.Center" Src="@levelImage" Width="90" Fluid="true" ObjectFit="ObjectFit.Cover"/>
+                                    <PlayerLevelBadge LevelId="@context.PlayerLevelId"
+                                                      BadgeId="@context.PrestigeId"
+                                                      Width="90"/>
                                 }
-                                <MudText Align="Align.Center">Lv. @context.PlayerLevelId</MudText>
+                                else
+                                {
+                                    <MudText Align="Align.Center">N/A</MudText>
+                                }
                             </MudItem>
                         </MudTd>
                         <MudTd DataLabel="@localizer["server_player_level_ranks_leaderboard_level"]" Class="cursor-pointer" Style="text-align:center">

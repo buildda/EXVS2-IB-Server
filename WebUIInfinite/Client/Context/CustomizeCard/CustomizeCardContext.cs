@@ -16,8 +16,6 @@ public class CustomizeCardContext
     public string ChipId { get; set; } = string.Empty;
     public BasicProfile BasicProfile { get; set; } = new();
     public PlayerLevelProfile PlayerLevelProfile { get; set; } = new();
-    public uint? PendingBadgeId { get; set; }
-    public uint? PendingPlayerLevelId { get; set; }
     public NaviProfile NaviProfile { get; set; } = new();
     public ObservableCollection<NaviWithNavigatorGroup> NaviObservableCollection { get; set; } = new();
     public List<MsSkillGroup> MsSkillGroups { get; set; } = new();
@@ -33,6 +31,5 @@ public class CustomizeCardContext
     public CpuTriadPartner CpuTriadPartner { get; set; } = new ();
     public TeamResponse TeamResponse { get; set; } = new ();
     public GamepadConfig GamepadConfig { get; set; } = new ();
-    public ReplaySettings ReplaySettings { get; set; } = new();
     public TrainingProfile TrainingProfile { get; set; } = new ();
 }

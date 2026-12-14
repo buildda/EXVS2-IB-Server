@@ -1,0 +1,100 @@
+@page "/ServerWeeklyScoreRanks"
+@using System.Globalization
+@using System.Net.Http.Json
+@using Blazorise.Icons.FontAwesome
+@using WebUIInfinite.Client.Pages.Components.View.Inner
+@using WebUIInfinite.Shared.Dto.Rank
+
+@inject HttpClient Http
+
+
+<PageTitle>@localizer["weekly_score_ranking"]</PageTitle>
+<MudStack Row Class="flex-column">
+    <h1>@localizer["weekly_score_ranking"]</h1>
+</MudStack>
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" Color="Color.Primary" />
+}
+else
+{
+    <MudStack Class="mt-2">
+    <MudGrid>
+        <MudItem xs="12" Style="font-weight: bold;">
+            @localizer["weekly_score_ranking_hint"]
+        </MudItem>
+        <MudItem xs="12">
+    <MudTable Elevation="5" Items="_ranks" T="WeeklyScoreRankDto" Hover="true" FixedHeader="true">
+        <HeaderContent>
+            <MudTh>@localizer["stats_rank"]</MudTh>
+            <MudTh>@localizer["server_player_level_ranks_leaderboard_name"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["server_player_level_ranks_leaderboard_level"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["weekly_score"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["server_player_level_ranks_leaderboard_total_battles"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["server_player_level_ranks_leaderboard_win"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["server_player_level_ranks_leaderboard_win_rate"]</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="@localizer["stats_rank"]">
+                @if (context.Rank == 1)
+                {
+                    <Icon Name="FontAwesomeIcons.Crown" Style="color: #cb0;"/>@((MarkupString) " 1")
+                }
+                else if (context.Rank == 2)
+                {
+                    <Icon Name="FontAwesomeIcons.Crown" Style="color: #bbc;"/>@((MarkupString) " 2")
+                }
+                else if (context.Rank == 3)
+                {
+                    <Icon Name="FontAwesomeIcons.Crown" Style="color: #d63;"/>@((MarkupString) " 3")
+                }
+                else
+                {
+                    @context.Rank
+                }
+            </MudTd>
+            <MudTd DataLabel="@localizer["server_player_level_ranks_leaderboard_name"]">@context.UserName</MudTd>
+            <MudTd DataLabel="@localizer["server_player_level_ranks_leaderboard_level"]" Style="text-align:center">
+                <PlayerLevelBadge LevelId="@context.PlayerLevelId" BadgeId="@context.BadgeId" Width="90"/>
+            </MudTd>
+            <MudTd DataLabel="@localizer["weekly_score"]" Style="text-align:center">@context.WeeklyScore</MudTd>
+            <MudTd DataLabel="@localizer["server_player_level_ranks_leaderboard_total_battles"]" Style="text-align:center">@context.TotalBattleCount</MudTd>
+            <MudTd DataLabel="@localizer["server_player_level_ranks_leaderboard_win"]" Style="text-align:center">@context.TotalWinCount</MudTd>
+            <MudTd DataLabel="@localizer["server_player_level_ranks_leaderboard_win_rate"]" Style="text-align:center">
+                @(context.WinRate.ToString("0.00", CultureInfo.InvariantCulture))%
+            </MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="new[] { 10, 25, 50, 100 }" />
+        </PagerContent>
+    </MudTable>
+        </MudItem>
+    </MudGrid>
+    </MudStack>
+}
+
+@code {
+    private readonly List<BreadcrumbItem> _breadcrumbs = new();
+    private List<WeeklyScoreRankDto> _ranks = new();
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _breadcrumbs.Add(new BreadcrumbItem(localizer["weekly_score_ranking"], href: "/ServerWeeklyScoreRanks", disabled: false));
+
+        try
+        {
+            var ranks = await Http.GetFromJsonAsync<List<WeeklyScoreRankDto>>("/ui/rank/weekly-score-rank/getWeeklyScoreRanks");
+            _ranks = ranks ?? new List<WeeklyScoreRankDto>();
+        }
+        catch (Exception)
+        {
+            _ranks = new List<WeeklyScoreRankDto>();
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

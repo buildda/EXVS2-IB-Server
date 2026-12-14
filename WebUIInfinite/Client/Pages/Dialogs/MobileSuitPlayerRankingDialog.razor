@@ -1,0 +1,163 @@
+@using System.Globalization
+@using System.Net.Http.Json
+@using Blazorise.Icons.FontAwesome
+@using WebUIInfinite.Client.Pages.Components.View.Inner
+@using WebUIInfinite.Client.Services.MS
+@using WebUIInfinite.Client.Services.Name
+@using WebUIInfinite.Shared.Dto.Usage
+
+@inject HttpClient Http
+@inject IMobileSuitDataService MobileSuitDataService
+@inject INameService NameService
+
+<MudDialog>
+    <TitleContent>
+        <div class="d-flex align-center gap-4">
+            <MudImage ObjectPosition="ObjectPosition.Center" Src="@($"images/mobile_suits/{MstMobileSuitId}.webp")"
+                      Width="90" Fluid="true" ObjectFit="ObjectFit.Cover"/>
+            <MudText Typo="Typo.h6">@MobileSuitName @TitlePrefix</MudText>
+        </div>
+    </TitleContent>
+    <DialogContent>
+        @if (_loading)
+        {
+            <MudProgressLinear Indeterminate="true" Color="Color.Primary" />
+        }
+        else
+        {
+            <MudTable T="MobileSuitPlayerRankingDto" Items="_ranking" Dense="true" Hover="true" Elevation="1" FixedHeader="true">
+                <HeaderContent>
+                    <MudTh>@localizer["stats_rank"]</MudTh>
+                    <MudTh>@localizer["server_player_level_ranks_leaderboard_name"]</MudTh>
+                    <MudTh Style="text-align:center">@localizer["server_player_level_ranks_leaderboard_level"]</MudTh>
+                    <MudTh Style="text-align:center">@localizer["player_stats_battle_count"]</MudTh>
+                    <MudTh Style="text-align:center">@localizer["player_stats_win_count"]</MudTh>
+                    <MudTh Style="text-align:center">@localizer["player_stats_lose_count"]</MudTh>
+                    <MudTh Style="text-align:center">@localizer["player_stats_win_rate"]</MudTh>
+                    <MudTh Style="text-align:center">@localizer["stats_ms_usage_rate"]</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="@localizer["stats_rank"]">
+                        @if (context.Rank == 1)
+                        {
+                            <Icon Name="FontAwesomeIcons.Crown" Style="color: #cb0;"/>@((MarkupString) " 1")
+                        }
+                        else if (context.Rank == 2)
+                        {
+                            <Icon Name="FontAwesomeIcons.Crown" Style="color: #bbc;"/>@((MarkupString) " 2")
+                        }
+                        else if (context.Rank == 3)
+                        {
+                            <Icon Name="FontAwesomeIcons.Crown" Style="color: #d63;"/>@((MarkupString) " 3")
+                        }
+                        else
+                        {
+                            @context.Rank
+                        }
+                    </MudTd>
+                    <MudTd DataLabel="@localizer["server_player_level_ranks_leaderboard_name"]">@context.UserName</MudTd>
+                    <MudTd DataLabel="@localizer["server_player_level_ranks_leaderboard_level"]" Style="text-align:center">
+                        <PlayerLevelBadge LevelId="@context.PlayerLevelId" BadgeId="@context.BadgeId" Width="90"/>
+                    </MudTd>
+                    <MudTd DataLabel="@localizer["player_stats_battle_count"]" Style="text-align:center">@context.TotalBattleCount</MudTd>
+                    <MudTd DataLabel="@localizer["player_stats_win_count"]" Style="text-align:center">@context.TotalWinCount</MudTd>
+                    <MudTd DataLabel="@localizer["player_stats_lose_count"]" Style="text-align:center">@context.TotalLoseCount</MudTd>
+                    <MudTd DataLabel="@localizer["player_stats_win_rate"]" Style="text-align:center">@FormatRate(context.WinRate)</MudTd>
+                    <MudTd DataLabel="@localizer["stats_ms_usage_rate"]" Style="text-align:center">@FormatRate(context.UsageRate)</MudTd>
+                </RowTemplate>
+                <PagerContent>
+                    <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@_pageSizeOptions" />
+                </PagerContent>
+            </MudTable>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" OnClick="Close">@localizer["dialog_ok"]</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    private static readonly int[] _pageSizeOptions = { 10, 25, 50, 100 };
+
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = null!;
+
+    [Parameter]
+    public uint MstMobileSuitId { get; set; }
+
+    /// <summary>"battles" = 按场数排名，"usage" = 按使用率排名。</summary>
+    [Parameter]
+    public string Mode { get; set; } = "battles";
+
+    private List<MobileSuitPlayerRankingDto> _ranking = new();
+    private bool _loading = true;
+
+    private string TitlePrefix => Mode switch
+    {
+        "usage" => localizer["player_usage_ranking"].Value,
+        "winrate" => localizer["player_win_rate_ranking"].Value,
+        "wins" => localizer["player_win_count_ranking"].Value,
+        _ => localizer["player_battle_count_ranking"].Value
+    };
+
+    private string MobileSuitName
+    {
+        get
+        {
+            var mobileSuit = MobileSuitDataService.GetMobileSuitById(MstMobileSuitId);
+            return mobileSuit is null
+                ? MstMobileSuitId.ToString(CultureInfo.InvariantCulture)
+                : NameService.GetLocalizedName(mobileSuit) ?? MstMobileSuitId.ToString(CultureInfo.InvariantCulture);
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var ranking = await Http.GetFromJsonAsync<List<MobileSuitPlayerRankingDto>>(
+                $"/ui/usage/mobile-suit-stats/getPlayerRanking/{MstMobileSuitId}");
+
+            var list = ranking ?? new List<MobileSuitPlayerRankingDto>();
+
+            if (Mode == "usage")
+            {
+                // 使用率页进入时以使用率排名为准。
+                list = list
+                    .OrderByDescending(entry => entry.UsageRate)
+                    .ThenByDescending(entry => entry.TotalBattleCount)
+                    .ToList();
+            }
+            else if (Mode == "winrate")
+            {
+                // 胜率页进入时以胜率排名为准。
+                list = list
+                    .OrderByDescending(entry => entry.WinRate)
+                    .ThenByDescending(entry => entry.TotalBattleCount)
+                    .ToList();
+            }
+
+            for (var index = 0; index < list.Count; index++)
+            {
+                list[index].Rank = (uint) (index + 1);
+            }
+
+            _ranking = list;
+        }
+        catch (Exception)
+        {
+            _ranking = new List<MobileSuitPlayerRankingDto>();
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private static string FormatRate(double value)
+    {
+        return value.ToString("0.00", CultureInfo.InvariantCulture) + "%";
+    }
+
+    private void Close() => MudDialog.Close();
+}

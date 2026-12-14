@@ -27,6 +27,26 @@ public class GetPlayerLevelRankCommandHandler
             .Select(view => view.ToPlayerLevelRankDto())
             .ToList();
 
+        // The rank view still exposes the legacy PrestigeId column; reuse it to carry the
+        // route-battle badge id so the leaderboard can draw the badge on top of the level frame.
+        var badgeByPlayerName = _context.CardProfiles
+            .Select(cardProfile => new
+            {
+                cardProfile.UserName,
+                BadgeId = cardProfile.PlayerLevel.BadgeId
+            })
+            .ToList()
+            .GroupBy(entry => entry.UserName)
+            .ToDictionary(group => group.Key, group => group.First().BadgeId);
+
+        foreach (var rankDto in playerLevelRankDtos)
+        {
+            if (badgeByPlayerName.TryGetValue(rankDto.UserName, out var badgeId))
+            {
+                rankDto.PrestigeId = badgeId;
+            }
+        }
+
         var expRequirement = new ExpRequirement()
         {
             Round1Exp = PlayerLevelExp.Round1Exp,

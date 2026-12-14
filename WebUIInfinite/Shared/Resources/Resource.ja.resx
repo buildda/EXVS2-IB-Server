@@ -98,7 +98,7 @@
     <value>カスタマイズ設定</value>
   </data>
   <data name="saveall" xml:space="preserve">
-    <value>全て保存</value>
+    <value>一括保存</value>
   </data>
 
   <!-- Title Domain -->
@@ -223,7 +223,7 @@
     <value>戦績表示設定</value>
   </data>
   <data name="playerleveldisplay" xml:space="preserve">
-    <value>プレイヤーレベル表示</value>
+    <value>プレイヤーレベルを表示</value>
   </data>
   <data name="bgmlistorder" xml:space="preserve">
     <value>対戦BGM設定</value>
@@ -270,7 +270,7 @@
     <value>mobile suit costume</value>
   </data>
   <data name="save_hint_msskin" xml:space="preserve">
-    <value>mobile suit skin</value>
+    <value>機体スキン</value>
   </data>
   <data name="save_hint_commconfig" xml:space="preserve">
     <value>communication message config</value>
@@ -301,7 +301,7 @@
     <value>サポートナビ</value>
   </data>
   <data name="navisetting_uinavigator" xml:space="preserve">
-    <value>プレイヤーナビ</value>
+    <value>ナビ</value>
   </data>
   <data name="navisetting_battlenavigator" xml:space="preserve">
     <value>バトルナビ</value>
@@ -445,7 +445,7 @@
     <value>機体スキン</value>
   </data>
   <data name="msskinhint" xml:space="preserve">
-    <value>Mobile Suits without alternate skins are not in the list.</value>
+    <value>代替スキンのない機体は一覧に表示されません</value>
   </data>
   <data name="msskinmsheader" xml:space="preserve">
     <value>機体</value>
@@ -495,10 +495,10 @@
     <value>スタンプ: 0=無効、1=カスタム文、画像スタンプは ID 10001+（ファイル名と一致）。</value>
   </data>
   <data name="communication_stamp_disable" xml:space="preserve">
-    <value>Disable</value>
+    <value>通信を無効化</value>
   </data>
   <data name="communication_message_customize_text" xml:space="preserve">
-    <value>Using Customize Message Text</value>
+    <value>カスタム通信テキストを使用</value>
   </data>
   <data name="communicationmessage_verbalmessagedown" xml:space="preserve">
     <value>↓ メッセージ</value>
@@ -534,10 +534,10 @@
     <value>インスタントチーム メッセージ</value>
   </data>
   <data name="communicationmessage_command_auto_flag" xml:space="preserve">
-    <value>自動コマンドメッセージ</value>
+    <value>自動通信</value>
   </data>
   <data name="communicationmessage_command_auto_flag_hint" xml:space="preserve">
-    <value>有効にすると、上下左右の4つのカスタムメッセージが無効になります。</value>
+    <value>この設定を有効にすると、バトル中に設定済みの通信を送信できなくなります</value>
   </data>
   <data name="communicationmessage_verbalmessagestart" xml:space="preserve">
     <value>カスタムメッセージ (開始)</value>
@@ -561,10 +561,7 @@
     <value>Operation Mode</value>
   </data>
   <data name="gamepad_command_display" xml:space="preserve">
-    <value>Command Display</value>
-  </data>
-  <data name="gamepad_mapping_hint" xml:space="preserve">
-    <value>ボタン設定は「Normal Type (Custom)」でのみ有効です。</value>
+    <value>操作ガイド表示</value>
   </data>
   <data name="gamepad_style_default" xml:space="preserve">
     <value>デフォルト</value>
@@ -701,7 +698,7 @@
     <value>パイロット画像の表示</value>
   </data>
   <data name="sticker_cutin_image_use_pilot" xml:space="preserve">
-    <value>カットインをパイロット画像に使用</value>
+    <value>覚醒カットインをパイロット画像として表示</value>
   </data>
   <data name="sticker_costume_for_pilot" xml:space="preserve">
     <value>パイロット画像のコスチューム</value>
@@ -943,7 +940,7 @@
   </data>
   <!-- Player Level Rank -->
   <data name="server_player_level_ranks" xml:space="preserve">
-    <value>プレイヤーランキング</value>
+    <value>プレイヤーレベルランキング</value>
   </data>
   <data name="server_player_level_ranks_note" xml:space="preserve">
     <value>レベル・経験値順のトップ100プレイヤー一覧</value>
@@ -971,7 +968,7 @@
   </data>
   <!-- MS Usage View -->
   <data name="server_mobile_suit_usages" xml:space="preserve">
-    <value>機体使用率</value>
+    <value>機体データ総合ランキング</value>
   </data>
   <data name="server_mobile_suit_usages_table_ms" xml:space="preserve">
     <value>機体</value>
@@ -1058,7 +1055,7 @@
     <value>オートガード</value>
   </data>
   <data name="training_profile_command_hint" xml:space="preserve">
-    <value>コマンドヒント</value>
+    <value>操作ガイド表示</value>
   </data>
   <data name="save_hint_training_profile" xml:space="preserve">
     <value>training settings</value>
@@ -1072,7 +1069,7 @@
     <value>ログイン方法</value>
   </data>
   <data name="access_code_can_be_found_from" xml:space="preserve">
-    <value>アクセスコードの確認方法</value>
+    <value>アクセスコードは以下の場所で確認できます</value>
   </data>
   <data name="access_code_source_1" xml:space="preserve">
     <value>1. バナパスポートの裏面</value>
@@ -1090,194 +1087,367 @@
   <data name="main_title" xml:space="preserve"><value>メイン称号</value></data>
   <data name="sub_title_1" xml:space="preserve"><value>サブ称号1</value></data>
   <data name="sub_title_2" xml:space="preserve"><value>サブ称号2</value></data>
-  <data name="badge_and_level_settings" xml:space="preserve">
-    <value>バッジとレベル</value>
+  <data name="player_stats_title" xml:space="preserve">
+    <value>プレイヤー戦績</value>
   </data>
-  <data name="player_level_settings" xml:space="preserve">
-    <value>レベル設定</value>
+  <data name="player_stats_mode" xml:space="preserve">
+    <value>タイプ</value>
   </data>
-  <data name="player_badge_settings" xml:space="preserve">
-    <value>バッジ設定</value>
+  <data name="player_stats_offline_solo" xml:space="preserve">
+    <value>店内シングル戦</value>
   </data>
-  <data name="player_level_input" xml:space="preserve">
-    <value>プレイヤーレベル</value>
+  <data name="player_stats_offline_team" xml:space="preserve">
+    <value>店内チーム戦</value>
   </data>
-  <data name="player_level_range_error" xml:space="preserve">
-    <value>1～1000の整数を入力してください。</value>
+  <data name="player_stats_class_solo" xml:space="preserve">
+    <value>ランクマッチ シングル</value>
   </data>
-  <data name="dialog_cancel" xml:space="preserve">
-    <value>キャンセル</value>
+  <data name="player_stats_class_team" xml:space="preserve">
+    <value>ランクマッチ チーム</value>
   </data>
-  <data name="dialog_ok" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="replay_settings" xml:space="preserve">
-    <value>リプレイ設定</value>
-  </data>
-  <data name="replay_view_mode" xml:space="preserve">
-    <value>リプレイ視点</value>
-  </data>
-  <data name="replay_view_card" xml:space="preserve">
-    <value>なし</value>
-  </data>
-  <data name="replay_view_player" xml:space="preserve">
-    <value>プレイヤー視点</value>
-  </data>
-  <data name="replay_view_team" xml:space="preserve">
-    <value>チーム視点</value>
-  </data>
-  <data name="replay_view_play" xml:space="preserve">
-    <value>プレイ視点</value>
-  </data>
-  <data name="replay_view_dynamic" xml:space="preserve">
-    <value>ダイナミック視点</value>
-  </data>
-  <data name="replay_player_slot" xml:space="preserve">
-    <value>プレイヤー枠</value>
-  </data>
-  <data name="replay_team_slot" xml:space="preserve">
-    <value>チーム枠</value>
-  </data>
-  <data name="replay_timeline" xml:space="preserve">
-    <value>タイムラインを表示</value>
-  </data>
-  <data name="replay_hide_name" xml:space="preserve">
-    <value>他のプレイヤー名を隠す</value>
-  </data>
-  <data name="replay_bgm_default" xml:space="preserve">
-    <value>既定のBGM</value>
-  </data>
-  <data name="delete_card" xml:space="preserve">
-    <value>このカードを削除</value>
-  </data>
-  <data name="delete_card_warning" xml:space="preserve">
-    <value>このカードのすべての情報が完全に削除されます。削除しますか？</value>
-  </data>
-  <data name="delete_card_irreversible" xml:space="preserve">
-    <value>この操作は取り消せません。</value>
-  </data>
-  <data name="delete_card_access_code_prompt" xml:space="preserve">
-    <value>確認のため、カードの Access Code を入力してください。</value>
-  </data>
-  <data name="delete_card_invalid_access_code" xml:space="preserve">
-    <value>Access Code が正しくないか、カードが既に削除されています。</value>
-  </data>
-  <data name="delete_card_error" xml:space="preserve">
-    <value>カードを削除できませんでした。もう一度お試しください。</value>
-  </data>
-  <data name="delete_card_success" xml:space="preserve">
-    <value>カードを削除しました。</value>
-  </data>
-  <!-- Player statistics -->
-  <data name="stats_tab" xml:space="preserve">
-    <value>戦績情報</value>
-  </data>
-  <data name="stats_battles" xml:space="preserve">
+  <data name="player_stats_battle_count" xml:space="preserve">
     <value>対戦数</value>
   </data>
-  <data name="stats_losses" xml:space="preserve">
-    <value>敗北数</value>
+  <data name="player_stats_win_count" xml:space="preserve">
+    <value>勝利数</value>
   </data>
-  <data name="stats_modes" xml:space="preserve">
-    <value>総合戦績</value>
+  <data name="player_stats_win_rate" xml:space="preserve">
+    <value>勝率</value>
   </data>
-  <data name="stats_mode" xml:space="preserve">
-    <value>モード</value>
+  <data name="player_stats_mobile_suit_title" xml:space="preserve">
+    <value>機体戦績</value>
   </data>
-  <data name="stats_performance" xml:space="preserve">
-    <value>戦闘データ</value>
+  <data name="player_stats_load_failed" xml:space="preserve">
+    <value>戦績の読み込みに失敗しました</value>
   </data>
-  <data name="stats_total" xml:space="preserve">
-    <value>累計</value>
+  <data name="player_stats_tab" xml:space="preserve">
+    <value>戦績</value>
   </data>
-  <data name="stats_today" xml:space="preserve">
-    <value>本日</value>
+  <data name="badge_dialog_title" xml:space="preserve">
+    <value>プレイヤーバッジ変更</value>
   </data>
-  <data name="stats_average" xml:space="preserve">
-    <value>平均</value>
+  <data name="badge_dialog_hint" xml:space="preserve">
+    <value>装着するバッジを選択してください。</value>
   </data>
-  <data name="stats_dealt" xml:space="preserve">
-    <value>与ダメージ</value>
+  <data name="save_hint_badge" xml:space="preserve">
+    <value>プレイヤーバッジ</value>
   </data>
-  <data name="stats_taken" xml:space="preserve">
-    <value>被ダメージ</value>
+  <data name="navigator_battle_show" xml:space="preserve">
+    <value>バトル中にナビを表示</value>
+  </data>
+  <data name="dialogtitle_changemobilesuit" xml:space="preserve">
+    <value>機体変更</value>
+  </data>
+  <data name="gamepad_style_no_gamepad" xml:space="preserve">
+    <value>ゲームパッドなし</value>
+  </data>
+  <data name="gamepad_style_lite" xml:space="preserve">
+    <value>ライトタイプ</value>
+  </data>
+  <data name="gamepad_style_normal_default" xml:space="preserve">
+    <value>ノーマルタイプ（デフォルト）</value>
+  </data>
+  <data name="gamepad_style_normal_custom" xml:space="preserve">
+    <value>ノーマルタイプ（カスタム）</value>
+  </data>
+  <data name="gamepad_command_none" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="gamepad_command_arcade" xml:space="preserve">
+    <value>アーケードボタン</value>
+  </data>
+  <data name="gamepad_command_operation" xml:space="preserve">
+    <value>操作名</value>
+  </data>
+  <data name="stats_overall_title" xml:space="preserve">
+    <value>総合データ</value>
+  </data>
+  <data name="stats_total_damage_dealt" xml:space="preserve">
+    <value>総与ダメージ</value>
+  </data>
+  <data name="stats_avg_damage" xml:space="preserve">
+    <value>平均与ダメージ</value>
   </data>
   <data name="stats_kills" xml:space="preserve">
-    <value>撃破数</value>
+    <value>総撃墜数</value>
   </data>
-  <data name="stats_burst_damage" xml:space="preserve">
-    <value>覚醒中の与ダメージ</value>
+  <data name="stats_kills_per_battle" xml:space="preserve">
+    <value>1戦あたり撃墜</value>
   </data>
-  <data name="stats_flawless" xml:space="preserve">
-    <value>ノーダメージ戦数</value>
+  <data name="stats_no_damage_battles" xml:space="preserve">
+    <value>ノーダメージ回数</value>
   </data>
-  <data name="stats_streaks" xml:space="preserve">
-    <value>ランクマッチ10連勝回数</value>
+  <data name="stats_ex_burst_damage" xml:space="preserve">
+    <value>EXバースト与ダメージ</value>
   </data>
-  <data name="stats_solo" xml:space="preserve">
-    <value>店内シャッフル</value>
+  <data name="stats_class_10_win_streak" xml:space="preserve">
+    <value>ランク10連勝回数</value>
   </data>
-  <data name="stats_team" xml:space="preserve">
-    <value>店内固定</value>
+  <data name="stats_last_played" xml:space="preserve">
+    <value>最終プレイ</value>
   </data>
-  <data name="stats_rank_solo" xml:space="preserve">
-    <value>ランクマッチ・シャッフル</value>
+  <data name="stats_burst_type" xml:space="preserve">
+    <value>覚醒タイプ</value>
   </data>
-  <data name="stats_rank_team" xml:space="preserve">
-    <value>ランクマッチ・固定</value>
+  <data name="stats_total_damage_taken" xml:space="preserve">
+    <value>総被ダメージ</value>
   </data>
-  <data name="stats_local_total" xml:space="preserve">
-    <value>店内合計</value>
+  <data name="stats_total_burst_count" xml:space="preserve">
+    <value>総覚醒回数</value>
   </data>
-  <data name="stats_rank_total" xml:space="preserve">
-    <value>ランクマッチ合計</value>
+  <data name="stats_overheat_count" xml:space="preserve">
+    <value>総オーバーヒート回数</value>
   </data>
-  <data name="stats_sum" xml:space="preserve">
-    <value>合計</value>
+  <data name="stats_recent_battles" xml:space="preserve">
+    <value>最近のバトル</value>
   </data>
-  <data name="stats_suits" xml:space="preserve">
-    <value>機体別戦績</value>
+  <data name="stats_date" xml:space="preserve">
+    <value>日付</value>
   </data>
-  <data name="stats_last" xml:space="preserve">
-    <value>最終使用日時</value>
+  <data name="stats_result" xml:space="preserve">
+    <value>結果</value>
   </data>
-  <data name="stats_other" xml:space="preserve">
-    <value>その他の対戦数（推定）</value>
+  <data name="stats_damage_dealt" xml:space="preserve">
+    <value>与ダメージ</value>
+  </data>
+  <data name="stats_damage_taken" xml:space="preserve">
+    <value>被ダメージ</value>
+  </data>
+  <data name="stats_time" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="stats_cost" xml:space="preserve">
+    <value>コスト</value>
+  </data>
+  <data name="rows_per_page" xml:space="preserve">
+    <value>1ページの最大行数</value>
+  </data>
+  <data name="stats_avg_damage_taken" xml:space="preserve">
+    <value>平均被ダメージ</value>
+  </data>
+  <data name="stats_defeated_count" xml:space="preserve">
+    <value>被撃墜数</value>
+  </data>
+  <data name="stats_ms_rank" xml:space="preserve">
+    <value>対戦数ランキング</value>
+  </data>
+  <data name="stats_ms_usage_rate" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="stats_today_solo" xml:space="preserve">
+    <value>本日店内ソロ</value>
+  </data>
+  <data name="stats_today_team" xml:space="preserve">
+    <value>本日店内チーム</value>
+  </data>
+  <data name="stats_today_total" xml:space="preserve">
+    <value>本日店内合計</value>
+  </data>
+  <data name="card_info" xml:space="preserve">
+    <value>カード情報</value>
+  </data>
+  <data name="card_access_code" xml:space="preserve">
+    <value>アクセスコード</value>
+  </data>
+  <data name="card_chip_id" xml:space="preserve">
+    <value>カードID</value>
+  </data>
+  <data name="card_created_at" xml:space="preserve">
+    <value>カード作成日時</value>
+  </data>
+  <data name="card_access_code_required" xml:space="preserve">
+    <value>アクセスコードは必須です！</value>
+  </data>
+  <data name="card_chip_id_required" xml:space="preserve">
+    <value>カードIDは必須です！</value>
+  </data>
+  <data name="login_access_or_chip" xml:space="preserve">
+    <value>アクセスコードまたはカードID</value>
+  </data>
+  <data name="card_already_exists" xml:space="preserve">
+    <value>このカードは既に存在します</value>
+  </data>
+  <data name="bgm_order_title" xml:space="preserve">
+    <value>リスト</value>
+  </data>
+  <data name="No Entries" xml:space="preserve">
+    <value>リストなし</value>
+  </data>
+  <data name="player_stats_lose_count" xml:space="preserve">
+    <value>敗北数</value>
+  </data>
+  <data name="card_screenshots" xml:space="preserve">
+    <value>スクリーンショット</value>
+  </data>
+  <data name="back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="server_mobile_suit_usages_hint" xml:space="preserve">
+    <value>機体別対戦数・使用率ランキング（クリックでプレイヤー順位）</value>
+  </data>
+  <data name="server_mobile_suit_usage_rates" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="server_mobile_suit_usages_tab_battles" xml:space="preserve">
+    <value>対戦数</value>
   </data>
   <data name="stats_rank" xml:space="preserve">
     <value>順位</value>
   </data>
-  <data name="stats_own" xml:space="preserve">
-    <value>所持機体内</value>
+  <data name="dialog_ok" xml:space="preserve">
+    <value>確認</value>
   </data>
-  <data name="stats_server" xml:space="preserve">
-    <value>サーバー内（同一機体）</value>
+  <data name="dialog_cancel" xml:space="preserve">
+    <value>キャンセル</value>
   </data>
-  <data name="screenshots_tab" xml:space="preserve">
-    <value>ゲームスクリーンショット</value>
+  <data name="server_mobile_suit_usages_click_hint" xml:space="preserve">
+    <value>機体をクリックするとプレイヤーランキングを表示</value>
   </data>
-  <data name="screenshots_open" xml:space="preserve">
-    <value>画像の保存先を開く</value>
+  <data name="weekly_score_ranking" xml:space="preserve">
+    <value>週間店内スコアランキング</value>
   </data>
-  <data name="screenshots_empty" xml:space="preserve">
-    <value>このカードのスクリーンショットはまだありません。</value>
+  <data name="weekly_score_ranking_hint" xml:space="preserve">
+    <value>毎週月曜日にランキングを更新</value>
   </data>
-  <data name="screenshots_local_only" xml:space="preserve">
-    <value>保存先はサーバーを実行している PC で開いてください。</value>
+  <data name="weekly_score" xml:space="preserve">
+    <value>週間スコア</value>
   </data>
-  <data name="screenshots_open_error" xml:space="preserve">
-    <value>画像の保存先を開けませんでした。</value>
+  <data name="stats_total_score" xml:space="preserve">
+    <value>総スコア</value>
   </data>
-  <data name="stats_empty" xml:space="preserve">
-    <value>該当する記録がありません</value>
+  <data name="change_quick_start_ms" xml:space="preserve">
+    <value>クイックスタート機体を変更</value>
   </data>
-  <data name="stats_load_error" xml:space="preserve">
-    <value>プレイヤー情報を読み込めませんでした。もう一度お試しください。</value>
+  <data name="change_quick_start_stage" xml:space="preserve">
+    <value>クイックスタートステージを変更</value>
   </data>
-  <data name="card_save_interrupted" xml:space="preserve">
-    <value>保存が中断されました。一部の設定が保存されていない可能性があります。確認してから再試行してください。</value>
+  <data name="quick_start_burst_type" xml:space="preserve">
+    <value>クイックスタート覚醒</value>
   </data>
-  <data name="stats_retry" xml:space="preserve">
+  <data name="battle_history_action_log_5" xml:space="preserve">
+    <value>撃墜</value>
+  </data>
+  <data name="battle_history_action_log_6" xml:space="preserve">
+    <value>復活</value>
+  </data>
+  <data name="ms_stats_click_hint" xml:space="preserve">
+    <value>機体をクリックすると詳細対戦記録を表示</value>
+  </data>
+  <data name="recent_battles_click_hint" xml:space="preserve">
+    <value>クリックで詳細対戦記録を表示</value>
+  </data>
+  <data name="player_usage_ranking" xml:space="preserve">
+    <value>プレイヤー使用率ランキング</value>
+  </data>
+  <data name="player_win_rate_ranking" xml:space="preserve">
+    <value>プレイヤー勝率ランキング</value>
+  </data>
+  <data name="mobile_suit_battle_records" xml:space="preserve">
+    <value>機体別対戦記録</value>
+  </data>
+  <data name="battle_history_click_hint" xml:space="preserve">
+    <value>クリックでその日の全詳細対戦記録を表示</value>
+  </data>
+  <data name="unhandled_error_message" xml:space="preserve">
+    <value>このページの表示中にエラーが発生しました。</value>
+  </data>
+  <data name="unhandled_error_reload" xml:space="preserve">
     <value>再試行</value>
+  </data>
+  <data name="detailed_battle_records" xml:space="preserve">
+    <value>対戦詳細記録</value>
+  </data>
+  <data name="detailed_battle_records_of" xml:space="preserve">
+    <value>の対戦詳細記録</value>
+  </data>
+  <data name="stats_today_rank_solo" xml:space="preserve">
+    <value>本日ランクソロ</value>
+  </data>
+  <data name="stats_today_rank_team" xml:space="preserve">
+    <value>本日ランクチーム</value>
+  </data>
+  <data name="stats_today_rank_total" xml:space="preserve">
+    <value>本日ランク合計</value>
+  </data>
+  <data name="player_stats_usage_rate_rank" xml:space="preserve">
+    <value>使用率順位</value>
+  </data>
+  <data name="player_stats_battle_count_rank" xml:space="preserve">
+    <value>対戦数順位</value>
+  </data>
+  <data name="player_stats_win_count_rank" xml:space="preserve">
+    <value>勝利数順位</value>
+  </data>
+  <data name="player_stats_win_rate_rank" xml:space="preserve">
+    <value>勝率順位</value>
+  </data>
+  <data name="own_ranking_title" xml:space="preserve">
+    <value>自分の機体使用率・勝率</value>
+  </data>
+  <data name="window_player_ranking" xml:space="preserve">
+    <value>プレイヤーランキング</value>
+  </data>
+  <data name="player_battle_count_ranking" xml:space="preserve">
+    <value>プレイヤー対戦数ランキング</value>
+  </data>
+  <data name="player_win_count_ranking" xml:space="preserve">
+    <value>プレイヤー勝利数ランキング</value>
+  </data>
+  <data name="player_stats_own_usage_rate_rank" xml:space="preserve">
+    <value>使用率順位</value>
+  </data>
+  <data name="player_stats_own_battle_count_rank" xml:space="preserve">
+    <value>対戦数順位</value>
+  </data>
+  <data name="player_stats_own_win_count_rank" xml:space="preserve">
+    <value>勝利数順位</value>
+  </data>
+  <data name="player_stats_own_win_rate_rank" xml:space="preserve">
+    <value>勝率順位</value>
+  </data>
+  <data name="player_stats_global_usage_rate_rank" xml:space="preserve">
+    <value>プレイヤー使用率順位</value>
+  </data>
+  <data name="player_stats_global_battle_count_rank" xml:space="preserve">
+    <value>プレイヤー対戦数順位</value>
+  </data>
+  <data name="player_stats_global_win_count_rank" xml:space="preserve">
+    <value>プレイヤー勝利数順位</value>
+  </data>
+  <data name="player_stats_global_win_rate_rank" xml:space="preserve">
+    <value>プレイヤー勝率順位</value>
+  </data>
+  <data name="server_mobile_suit_usages_tab_wins" xml:space="preserve">
+    <value>勝利数</value>
+  </data>
+  <data name="server_mobile_suit_usages_tab_win_rate" xml:space="preserve">
+    <value>勝率</value>
+  </data>
+  <data name="no_screenshots" xml:space="preserve">
+    <value>スクリーンショットはありません</value>
+  </data>
+  <data name="stats_other_battle_count" xml:space="preserve">
+    <value>その他対戦数</value>
+  </data>
+  <data name="stats_avg_kills" xml:space="preserve">
+    <value>平均撃墜</value>
+  </data>
+  <data name="stats_avg_score" xml:space="preserve">
+    <value>平均スコア</value>
+  </data>
+  <data name="stats_avg_overheat" xml:space="preserve">
+    <value>平均OH回数</value>
+  </data>
+  <data name="stats_avg_burst" xml:space="preserve">
+    <value>平均覚醒回数</value>
+  </data>
+  <data name="stats_avg_ex_burst" xml:space="preserve">
+    <value>平均EX覚醒ダメージ</value>
+  </data>
+  <data name="bgm_drag_remove" xml:space="preserve">
+    <value>ここにドラッグで削除</value>
+  </data>
+  <data name="bgm_list_full" xml:space="preserve">
+    <value>BGMは6曲までです。これ以上追加できません</value>
   </data>
 </root>

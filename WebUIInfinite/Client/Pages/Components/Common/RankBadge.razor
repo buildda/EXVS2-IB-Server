@@ -1,0 +1,23 @@
+@using Blazorise.Icons.FontAwesome
+
+@if (Rank == 1)
+{
+    <span><Icon Name="FontAwesomeIcons.Crown" Style="color: #cb0;"/> @Rank</span>
+}
+else if (Rank == 2)
+{
+    <span><Icon Name="FontAwesomeIcons.Crown" Style="color: #bbc;"/> @Rank</span>
+}
+else if (Rank == 3)
+{
+    <span><Icon Name="FontAwesomeIcons.Crown" Style="color: #d63;"/> @Rank</span>
+}
+else
+{
+    <span>@Rank</span>
+}
+
+@code {
+    [Parameter]
+    public uint Rank { get; set; }
+}

@@ -1,0 +1,195 @@
+@using System.Globalization
+@using System.Net.Http.Json
+@using WebUIInfinite.Client.Pages.Dialogs
+@using WebUIInfinite.Client.Services.MS
+@using WebUIInfinite.Client.Services.Name
+@using WebUIInfinite.Shared.Dto.Statistics
+@using WebUIInfinite.Client.Pages.Components.Common
+
+@inject HttpClient Http
+@inject IDialogService DialogService
+@inject IMobileSuitDataService MobileSuitDataService
+@inject INameService NameService
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" Color="Color.Primary" Class="mb-4"/>
+}
+else if (_errorMessage is not null)
+{
+    <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true">@_errorMessage</MudAlert>
+}
+else
+{
+    <MudText Typo="Typo.h6" Class="mb-2">@Title</MudText>
+    <MudText Typo="Typo.body2" Style="font-weight: bold;" Class="mb-4">@localizer["server_mobile_suit_usages_click_hint"]</MudText>
+
+    <MudChipSet T="uint?" SelectionMode="SelectionMode.SingleSelection" @bind-SelectedValue="_selectedCost" Class="mb-4">
+        <MudChip T="uint?" Value="@((uint?)null)" Color="Color.Primary" Variant="Variant.Outlined">ALL</MudChip>
+        @foreach (var costOption in new uint?[] { 3000, 2500, 2000, 1500 })
+        {
+            <MudChip T="uint?" Value="@costOption" Color="Color.Primary" Variant="Variant.Outlined">@costOption</MudChip>
+        }
+    </MudChipSet>
+
+    <MudTable T="OwnRankingRow" Items="Rows" Hover="true" Elevation="5" OnRowClick="OnRowClick">
+        <HeaderContent>
+            <MudTh>@localizer["stats_rank"]</MudTh>
+            <MudTh>@localizer["server_mobile_suit_usages_table_ms"]</MudTh>
+            <MudTh Style="text-align:center">Cost</MudTh>
+            <MudTh Style="text-align:center">@localizer["stats_ms_usage_rate"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["player_stats_battle_count"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["player_stats_win_count"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["player_stats_win_rate"]</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="@localizer["stats_rank"]" Style="text-align:center"><RankBadge Rank="@context.Rank"/></MudTd>
+            <MudTd DataLabel="@localizer["server_mobile_suit_usages_table_ms"]">
+                <div class="d-flex gap-4 align-center">
+                    <MudImage ObjectPosition="ObjectPosition.Center" Src="@($"images/mobile_suits/{context.MobileSuit.MstMobileSuitId}.webp")"
+                              Width="120" Fluid="true" ObjectFit="ObjectFit.Cover"/>
+                    <div style="max-width: 220px; white-space: normal; word-break: break-word;">@context.Name</div>
+                </div>
+            </MudTd>
+            <MudTd DataLabel="Cost" Style="text-align:center">
+                @if (context.Cost > 0)
+                {
+                    <div class="d-flex justify-center">
+                        <MudImage ObjectPosition="ObjectPosition.Center" Src="@($"images/cost/{context.Cost}.webp")"
+                                  Fluid="true" Width="85" ObjectFit="ObjectFit.Cover"/>
+                    </div>
+                }
+            </MudTd>
+            <MudTd DataLabel="@localizer["stats_ms_usage_rate"]" Style="text-align:center">@FormatRate(context.MobileSuit.UsageRate)</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_battle_count"]" Style="text-align:center">@context.MobileSuit.BattleCount</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_win_count"]" Style="text-align:center">@context.MobileSuit.WinCount</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_win_rate"]" Style="text-align:center">@FormatRate(context.MobileSuit.WinRate)</MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@(new[] { 25, 50, 100 })" />
+        </PagerContent>
+        <NoRecordsContent>
+        </NoRecordsContent>
+    </MudTable>
+}
+
+@code {
+    [Parameter]
+    public string AccessCode { get; set; } = string.Empty;
+
+    [Parameter]
+    public string ChipId { get; set; } = string.Empty;
+
+    /// <summary>usage | battles | wins | winrate</summary>
+    [Parameter]
+    public string Metric { get; set; } = "usage";
+
+    private readonly List<OwnRankingRow> _allRows = new();
+    private uint? _selectedCost;
+    private bool _loading = true;
+    private string? _errorMessage;
+
+    private string Title => Metric switch
+    {
+        "battles" => localizer["player_stats_battle_count"],
+        "wins" => localizer["player_stats_win_count"],
+        "winrate" => localizer["player_stats_win_rate"],
+        _ => localizer["stats_ms_usage_rate"]
+    };
+
+    private List<OwnRankingRow> Rows
+    {
+        get
+        {
+            IEnumerable<OwnRankingRow> rows = _allRows
+                .Where(row => _selectedCost is null || row.Cost == _selectedCost);
+
+            rows = Metric switch
+            {
+                "battles" => rows.OrderByDescending(row => row.MobileSuit.BattleCount).ThenByDescending(row => row.MobileSuit.WinCount),
+                "wins" => rows.OrderByDescending(row => row.MobileSuit.WinCount).ThenByDescending(row => row.MobileSuit.BattleCount),
+                "winrate" => rows.OrderByDescending(row => row.MobileSuit.WinRate).ThenByDescending(row => row.MobileSuit.BattleCount),
+                _ => rows.OrderByDescending(row => row.MobileSuit.UsageRate).ThenByDescending(row => row.MobileSuit.BattleCount)
+            };
+
+            var result = new List<OwnRankingRow>();
+            var rank = 0u;
+
+            foreach (var row in rows)
+            {
+                result.Add(row with { Rank = ++rank });
+            }
+
+            return result;
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (string.IsNullOrWhiteSpace(AccessCode) || string.IsNullOrWhiteSpace(ChipId))
+        {
+            _loading = false;
+            return;
+        }
+
+        try
+        {
+            var statistics = await Http.GetFromJsonAsync<PlayerStatisticsDto>(
+                $"/ui/card/statistics/{AccessCode}/{ChipId}");
+
+            var mobileSuits = statistics?.MobileSuits
+                .Where(mobileSuit => mobileSuit.BattleCount > 0)
+                .ToList() ?? new List<MobileSuitStatisticsDto>();
+
+            foreach (var mobileSuit in mobileSuits)
+            {
+                var data = MobileSuitDataService.GetMobileSuitById(mobileSuit.MstMobileSuitId);
+                var name = data is null
+                    ? mobileSuit.MstMobileSuitId.ToString()
+                    : NameService.GetLocalizedName(data) ?? mobileSuit.MstMobileSuitId.ToString();
+
+                _allRows.Add(new OwnRankingRow(0, mobileSuit, name, data?.Cost ?? 0));
+            }
+        }
+        catch (Exception exception)
+        {
+            _errorMessage = exception.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task OnRowClick(TableRowClickEventArgs<OwnRankingRow> args)
+    {
+        if (args.Item is null)
+        {
+            return;
+        }
+
+        var mode = Metric switch
+        {
+            "usage" => "usage",
+            "winrate" => "winrate",
+            "wins" => "wins",
+            _ => "battles"
+        };
+
+        var parameters = new DialogParameters
+        {
+            { nameof(MobileSuitPlayerRankingDialog.MstMobileSuitId), args.Item.MobileSuit.MstMobileSuitId },
+            { nameof(MobileSuitPlayerRankingDialog.Mode), mode }
+        };
+
+        await DialogService.ShowAsync<MobileSuitPlayerRankingDialog>(localizer["window_player_ranking"], parameters,
+            new DialogOptions { MaxWidth = MaxWidth.ExtraExtraLarge, FullWidth = true, CloseOnEscapeKey = true });
+    }
+
+    private static string FormatRate(double value)
+    {
+        return value.ToString("0.00", CultureInfo.InvariantCulture) + "%";
+    }
+
+    public sealed record OwnRankingRow(uint Rank, MobileSuitStatisticsDto MobileSuit, string Name, uint Cost);
+}

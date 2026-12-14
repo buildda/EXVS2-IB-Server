@@ -6,6 +6,10 @@ namespace ServerInfinite.Handlers.UI.Card;
 
 public record GetByAccessCodeCommand(String AccessCode) : IRequest<BareboneCardProfile>;
 
+/// <summary>
+/// 登录查询：既可以用访问码，也可以用卡ID（ChipId）登录，
+/// 返回真实的 AccessCode 供后续授权与 localStorage 使用。
+/// </summary>
 public class GetByAccessCodeCommandHandler : IRequestHandler<GetByAccessCodeCommand, BareboneCardProfile>
 {
     private readonly ILogger<GetByAccessCodeCommandHandler> _logger;
@@ -19,8 +23,10 @@ public class GetByAccessCodeCommandHandler : IRequestHandler<GetByAccessCodeComm
 
     public Task<BareboneCardProfile> Handle(GetByAccessCodeCommand request, CancellationToken cancellationToken)
     {
+        var key = request.AccessCode;
+
         var cardProfile = _context.CardProfiles
-            .FirstOrDefault(x => !x.IsNewCard && x.AccessCode == request.AccessCode);
+            .FirstOrDefault(x => !x.IsNewCard && (x.AccessCode == key || x.ChipId == key));
 
         if (cardProfile == null)
         {
@@ -28,7 +34,8 @@ public class GetByAccessCodeCommandHandler : IRequestHandler<GetByAccessCodeComm
             {
                 CardId = 0,
                 ChipId = "",
-                UserName = ""
+                UserName = "",
+                AccessCode = ""
             };
             
             return Task.FromResult(stubCardProfile);
@@ -38,7 +45,8 @@ public class GetByAccessCodeCommandHandler : IRequestHandler<GetByAccessCodeComm
         {
             CardId = cardProfile.Id,
             ChipId = cardProfile.ChipId,
-            UserName = cardProfile.UserName
+            UserName = cardProfile.UserName,
+            AccessCode = cardProfile.AccessCode
         };
         
         return Task.FromResult(bareboneCardProfile);

@@ -55,7 +55,8 @@ public class GetNaviProfileCommandHandler : IRequestHandler<GetNaviProfileComman
             DefaultBattleNaviId = defaultBattleNaviId,
             UserNavis = userNavis,
             BattleNavAdviseFlag = naviSetting.BattleNavAdviseFlag,
-            BattleNavNotifyFlag = naviSetting.BattleNavNotifyFlag
+            BattleNavNotifyFlag = naviSetting.BattleNavNotifyFlag,
+            ShowNaviInBattle = defaultBattleNaviId != 0
         };
 
         return Task.FromResult(naviProfile);

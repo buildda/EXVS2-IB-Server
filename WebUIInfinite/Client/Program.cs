@@ -11,6 +11,7 @@ using WebUIInfinite.Client.Command.CustomizeCard.Save;
 using WebUIInfinite.Client.Command.ViewCard.Filler;
 using WebUIInfinite.Client.Extensions;
 using WebUIInfinite.Client.Services;
+using WebUIInfinite.Client.Services.Badge;
 using WebUIInfinite.Client.Services.Common;
 using WebUIInfinite.Client.Services.CustomizeComment;
 using WebUIInfinite.Client.Services.CustomMessage;
@@ -46,6 +47,7 @@ builder.Services.AddSingleton<IGeneralPreviewService, GeneralPreviewService>();
 
 builder.Services.AddSingleton<IResponseSnackService, ResponseSnackService>();
 
+builder.Services.AddSingleton<IBadgeDataService, BadgeDataService>();
 builder.Services.AddSingleton<ICommonDataService, CommonDataService>();
 builder.Services.AddSingleton<IFamiliarityDataService, FamiliarityDataService>();
 builder.Services.AddSingleton<IDisplayOptionDataService, DisplayOptionDataService>();
@@ -76,10 +78,10 @@ builder.Services.AddSingleton<MobileSuitStickersSettingFiller, MobileSuitSticker
 builder.Services.AddSingleton<CpuTriadPartnerFiller, CpuTriadPartnerFiller>();
 builder.Services.AddSingleton<TeamResponseFiller, TeamResponseFiller>();
 builder.Services.AddSingleton<GamepadConfigFiller, GamepadConfigFiller>();
-builder.Services.AddSingleton<ReplaySettingsFiller>();
 builder.Services.AddSingleton<TrainingProfileFiller, TrainingProfileFiller>();
 
 builder.Services.AddSingleton<BasicProfileSaver, BasicProfileSaver>();
+builder.Services.AddSingleton<BadgeSaver, BadgeSaver>();
 builder.Services.AddSingleton<NaviProfileSaver, NaviProfileSaver>();
 builder.Services.AddSingleton<NaviCostumeSaver, NaviCostumeSaver>();
 builder.Services.AddSingleton<FavouriteMobileSuitSaver, FavouriteMobileSuitSaver>();
@@ -91,12 +93,10 @@ builder.Services.AddSingleton<MobileSuitStickerSettingsSaver, MobileSuitStickerS
 builder.Services.AddSingleton<CpuTriadPartnerSaver, CpuTriadPartnerSaver>();
 builder.Services.AddSingleton<TeamSaver, TeamSaver>();
 builder.Services.AddSingleton<GamepadConfigSaver, GamepadConfigSaver>();
-builder.Services.AddSingleton<ReplaySettingsSaver>();
 builder.Services.AddSingleton<TrainingProfileSaver, TrainingProfileSaver>();
 
 builder.Services.AddSingleton<TriadCourseOverallResultFiller, TriadCourseOverallResultFiller>();
 builder.Services.AddSingleton<BattleHistoriesFiller, BattleHistoriesFiller>();
-builder.Services.AddSingleton<PlayerStatisticsFiller>();
 
 builder.Services.AddSingleton<ISelectorService, SelectorService>();
 
@@ -105,47 +105,50 @@ builder.Services.AddTransient<MudLocalizer, ResXMudLocalizer>();
 
 var host = builder.Build();
 
+var badgeDataService = host.Services.GetRequiredService<IBadgeDataService>();
+try { await badgeDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (badgeDataService): " + ex.Message); }
+
 var commonDataService = host.Services.GetRequiredService<ICommonDataService>();
-await commonDataService.InitializeAsync();
+try { await commonDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (commonDataService): " + ex.Message); }
 
 var familiarityDataService = host.Services.GetRequiredService<IFamiliarityDataService>();
-await familiarityDataService.InitializeAsync();
+try { await familiarityDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (familiarityDataService): " + ex.Message); }
 
 var displayOptionDataService = host.Services.GetRequiredService<IDisplayOptionDataService>();
-await displayOptionDataService.InitializeAsync();
+try { await displayOptionDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (displayOptionDataService): " + ex.Message); }
 
 var titleDataService = host.Services.GetRequiredService<ITitleDataService>();
-await titleDataService.InitializeAsync();
+try { await titleDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (titleDataService): " + ex.Message); }
 
 var naviDataService = host.Services.GetRequiredService<INaviDataService>();
-await naviDataService.InitializeAsync();
+try { await naviDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (naviDataService): " + ex.Message); }
 
 var mobileSuitDataService = host.Services.GetRequiredService<IMobileSuitDataService>();
-await mobileSuitDataService.InitializeAsync();
+try { await mobileSuitDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (mobileSuitDataService): " + ex.Message); }
 
 var stampDataService = host.Services.GetRequiredService<IStampDataService>();
-await stampDataService.InitializeAsync();
+try { await stampDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (stampDataService): " + ex.Message); }
 
 var customMessageTemplateService = host.Services.GetRequiredService<ICustomMessageTemplateService>();
-await customMessageTemplateService.InitializeAsync();
+try { await customMessageTemplateService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (customMessageTemplateService): " + ex.Message); }
 
 var customizeCommentService = host.Services.GetRequiredService<ICustomizeCommentService>();
-await customizeCommentService.InitializeAsync();
+try { await customizeCommentService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (customizeCommentService): " + ex.Message); }
 
 var stickerService = host.Services.GetRequiredService<IStickerService>();
-await stickerService.InitializeAsync();
+try { await stickerService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (stickerService): " + ex.Message); }
 
 var triadDataService = host.Services.GetRequiredService<ITriadDataService>();
-await triadDataService.InitializeAsync();
+try { await triadDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (triadDataService): " + ex.Message); }
 
 var teamDataService = host.Services.GetRequiredService<ITeamDataService>();
-await teamDataService.InitializeAsync();
+try { await teamDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (teamDataService): " + ex.Message); }
 
 var gamepadDataService = host.Services.GetRequiredService<IGamepadDataService>();
-await gamepadDataService.InitializeAsync();
+try { await gamepadDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (gamepadDataService): " + ex.Message); }
 
 var triadStageDataService = host.Services.GetRequiredService<ITriadStageDataService>();
-await triadStageDataService.InitializeAsync();
+try { await triadStageDataService.InitializeAsync(); } catch (Exception ex) { Console.WriteLine("Startup initialization failed (triadStageDataService): " + ex.Message); }
 
 await host.SetDefaultCulture();
 

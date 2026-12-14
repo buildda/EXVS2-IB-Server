@@ -114,15 +114,10 @@ namespace WebUIInfinite.Client.Services.Name
         public string GetMobileSuitName(uint id)
         {
             var mobilesuit = _mobileSuitDataService.GetMobileSuitById(id);
-            var name = GetLocalizedName(mobilesuit) ?? "Unknown Mobile Suit";
-            return id switch
-            {
-                >= 50000 and < 60000 => $"{name} · {GetMobileSuitSeriesName(id)} (#{id})",
-                >= 65530 => $"{name} (#{id})",
-                _ => name
-            };
+            var localizedName = GetLocalizedName(mobilesuit);
+            return localizedName ?? "Unknown Mobile Suit";
         }
-
+        
         public string GetMobileSuitPilotName(uint id)
         {
             var mobilesuit = _mobileSuitDataService.GetMobileSuitById(id);

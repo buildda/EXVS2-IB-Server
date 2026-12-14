@@ -98,7 +98,7 @@
     <value>Customization Options</value>
   </data>
   <data name="saveall" xml:space="preserve">
-    <value>Save All</value>
+    <value>Save all</value>
   </data>
 
   <!-- Title Domain -->
@@ -223,7 +223,7 @@
     <value>Player Record Display</value>
   </data>
   <data name="playerleveldisplay" xml:space="preserve">
-    <value>Player Level Display</value>
+    <value>Show Player Level</value>
   </data>
   <data name="bgmlistorder" xml:space="preserve">
     <value>BGM Play List / Order</value>
@@ -301,7 +301,7 @@
     <value>Navigator</value>
   </data>
   <data name="navisetting_uinavigator" xml:space="preserve">
-    <value>UI Navigator</value>
+    <value>Navigator</value>
   </data>
   <data name="navisetting_battlenavigator" xml:space="preserve">
     <value>In Battle Navigator</value>
@@ -442,16 +442,16 @@
     <value>Pilot</value>
   </data>
   <data name="msskinsetting" xml:space="preserve">
-    <value>MS Alternative Skins</value>
+    <value>Mobile Suit Skin</value>
   </data>
   <data name="msskinhint" xml:space="preserve">
-    <value>Mobile Suits without alternate skins are not in the list.</value>
+    <value>Rows without alternative skins are hidden</value>
   </data>
   <data name="msskinmsheader" xml:space="preserve">
     <value>Mobile Suit</value>
   </data>
   <data name="msskinskinheader" xml:space="preserve">
-    <value>Costume</value>
+    <value>Skin</value>
   </data>
   <data name="msskinpilotheader" xml:space="preserve">
     <value>Pilot</value>
@@ -495,10 +495,10 @@
     <value>Stamp mode: 0 = Disable, 1 = Custom text, image stamps use ID 10001+ (filename on disk).</value>
   </data>
   <data name="communication_stamp_disable" xml:space="preserve">
-    <value>Disable</value>
+    <value>Disable Communication</value>
   </data>
   <data name="communication_message_customize_text" xml:space="preserve">
-    <value>Using Customize Message Text</value>
+    <value>Using Customize Communication Text</value>
   </data>
   <data name="communicationmessage_verbalmessagedown" xml:space="preserve">
     <value>Down Verbal Message</value>
@@ -534,10 +534,10 @@
     <value>Instant Team Mode Message</value>
   </data>
   <data name="communicationmessage_command_auto_flag" xml:space="preserve">
-    <value>Auto Command Message</value>
+    <value>Auto Communication</value>
   </data>
   <data name="communicationmessage_command_auto_flag_hint" xml:space="preserve">
-    <value>Enabling this setting skips the four directional custom messages (up, down, left, and right).</value>
+    <value>Enabling this setting will prevent sending your configured communications during battle</value>
   </data>
   <data name="communicationmessage_verbalmessagestart" xml:space="preserve">
     <value>Custom Message (Start)</value>
@@ -561,10 +561,7 @@
     <value>Operation Mode</value>
   </data>
   <data name="gamepad_command_display" xml:space="preserve">
-    <value>Command Display</value>
-  </data>
-  <data name="gamepad_mapping_hint" xml:space="preserve">
-    <value>Button settings only apply in Normal Type (Custom) mode.</value>
+    <value>Operation Guide</value>
   </data>
   <data name="gamepad_style_default" xml:space="preserve">
     <value>Default</value>
@@ -701,7 +698,7 @@
     <value>Pilot Image Display</value>
   </data>
   <data name="sticker_cutin_image_use_pilot" xml:space="preserve">
-    <value>Use Cutin as Pilot Image</value>
+    <value>Use Awakening Insert as Pilot Image</value>
   </data>
   <data name="sticker_costume_for_pilot" xml:space="preserve">
     <value>Costume for Pilot Image</value>
@@ -943,7 +940,7 @@
   </data>
   <!-- Player Level Rank -->
   <data name="server_player_level_ranks" xml:space="preserve">
-    <value>Player Level Ranking</value>
+    <value>Player level leaderboard</value>
   </data>
   <data name="server_player_level_ranks_note" xml:space="preserve">
     <value>Shows Top 100 players in terms of Player Level and EXP</value>
@@ -971,7 +968,7 @@
   </data>
   <!-- MS Usage View -->
   <data name="server_mobile_suit_usages" xml:space="preserve">
-    <value>Mobile Suit Usage</value>
+    <value>Combined mobile suit data leaderboard</value>
   </data>
   <data name="server_mobile_suit_usages_table_ms" xml:space="preserve">
     <value>Mobile Suit</value>
@@ -1097,7 +1094,7 @@
     <value>CPU Auto Guard</value>
   </data>
   <data name="training_profile_command_hint" xml:space="preserve">
-    <value>Command Hint</value>
+    <value>Operation Guide</value>
   </data>
   <data name="save_hint_training_profile" xml:space="preserve">
     <value>training settings</value>
@@ -1111,7 +1108,7 @@
     <value>Hints for Login</value>
   </data>
   <data name="access_code_can_be_found_from" xml:space="preserve">
-    <value>Access Code for Login can be found from</value>
+    <value>The access code can be found here</value>
   </data>
   <data name="access_code_source_1" xml:space="preserve">
     <value>1. Back of your Banapass</value>
@@ -1129,194 +1126,367 @@
   <data name="main_title" xml:space="preserve"><value>Main Title</value></data>
   <data name="sub_title_1" xml:space="preserve"><value>Sub Title 1</value></data>
   <data name="sub_title_2" xml:space="preserve"><value>Sub Title 2</value></data>
-  <data name="badge_and_level_settings" xml:space="preserve">
-    <value>Badge and level</value>
+  <data name="player_stats_title" xml:space="preserve">
+    <value>Player Statistics</value>
   </data>
-  <data name="player_level_settings" xml:space="preserve">
-    <value>Level settings</value>
+  <data name="player_stats_mode" xml:space="preserve">
+    <value>Type</value>
   </data>
-  <data name="player_badge_settings" xml:space="preserve">
-    <value>Badge settings</value>
+  <data name="player_stats_offline_solo" xml:space="preserve">
+    <value>In-store Solo</value>
   </data>
-  <data name="player_level_input" xml:space="preserve">
-    <value>Player level</value>
+  <data name="player_stats_offline_team" xml:space="preserve">
+    <value>In-store Team</value>
   </data>
-  <data name="player_level_range_error" xml:space="preserve">
-    <value>Enter a whole number from 1 to 1000.</value>
+  <data name="player_stats_class_solo" xml:space="preserve">
+    <value>Class Solo</value>
   </data>
-  <data name="dialog_cancel" xml:space="preserve">
-    <value>Cancel</value>
+  <data name="player_stats_class_team" xml:space="preserve">
+    <value>Class Team</value>
+  </data>
+  <data name="player_stats_battle_count" xml:space="preserve">
+    <value>Battles</value>
+  </data>
+  <data name="player_stats_win_count" xml:space="preserve">
+    <value>Wins</value>
+  </data>
+  <data name="player_stats_win_rate" xml:space="preserve">
+    <value>Win Rate</value>
+  </data>
+  <data name="player_stats_mobile_suit_title" xml:space="preserve">
+    <value>Mobile Suit Records</value>
+  </data>
+  <data name="player_stats_load_failed" xml:space="preserve">
+    <value>Failed to load statistics</value>
+  </data>
+  <data name="player_stats_tab" xml:space="preserve">
+    <value>Stats</value>
+  </data>
+  <data name="badge_dialog_title" xml:space="preserve">
+    <value>Change Player Badge</value>
+  </data>
+  <data name="badge_dialog_hint" xml:space="preserve">
+    <value>Select the badge to equip.</value>
+  </data>
+  <data name="save_hint_badge" xml:space="preserve">
+    <value>player badge</value>
+  </data>
+  <data name="navigator_battle_show" xml:space="preserve">
+    <value>Show Navigator in Battle</value>
+  </data>
+  <data name="dialogtitle_changemobilesuit" xml:space="preserve">
+    <value>Change Mobile Suit</value>
+  </data>
+  <data name="gamepad_style_no_gamepad" xml:space="preserve">
+    <value>No Gamepad</value>
+  </data>
+  <data name="gamepad_style_lite" xml:space="preserve">
+    <value>Lite Type</value>
+  </data>
+  <data name="gamepad_style_normal_default" xml:space="preserve">
+    <value>Normal Type (Default)</value>
+  </data>
+  <data name="gamepad_style_normal_custom" xml:space="preserve">
+    <value>Normal Type (Custom)</value>
+  </data>
+  <data name="gamepad_command_none" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="gamepad_command_arcade" xml:space="preserve">
+    <value>Arcade Button</value>
+  </data>
+  <data name="gamepad_command_operation" xml:space="preserve">
+    <value>Operation Name</value>
+  </data>
+  <data name="stats_overall_title" xml:space="preserve">
+    <value>Overall Statistics</value>
+  </data>
+  <data name="stats_total_damage_dealt" xml:space="preserve">
+    <value>Total damage dealt</value>
+  </data>
+  <data name="stats_avg_damage" xml:space="preserve">
+    <value>Avg damage</value>
+  </data>
+  <data name="stats_kills" xml:space="preserve">
+    <value>Total kills</value>
+  </data>
+  <data name="stats_kills_per_battle" xml:space="preserve">
+    <value>Kills / battle</value>
+  </data>
+  <data name="stats_no_damage_battles" xml:space="preserve">
+    <value>No-damage battles</value>
+  </data>
+  <data name="stats_ex_burst_damage" xml:space="preserve">
+    <value>EX burst damage</value>
+  </data>
+  <data name="stats_class_10_win_streak" xml:space="preserve">
+    <value>Class 10-win streaks</value>
+  </data>
+  <data name="stats_last_played" xml:space="preserve">
+    <value>Last played</value>
+  </data>
+  <data name="stats_burst_type" xml:space="preserve">
+    <value>Burst type</value>
+  </data>
+  <data name="stats_total_damage_taken" xml:space="preserve">
+    <value>Total damage taken</value>
+  </data>
+  <data name="stats_total_burst_count" xml:space="preserve">
+    <value>Total bursts</value>
+  </data>
+  <data name="stats_overheat_count" xml:space="preserve">
+    <value>Total overheat count</value>
+  </data>
+  <data name="stats_recent_battles" xml:space="preserve">
+    <value>Recent battles</value>
+  </data>
+  <data name="stats_date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="stats_result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="stats_damage_dealt" xml:space="preserve">
+    <value>Damage dealt</value>
+  </data>
+  <data name="stats_damage_taken" xml:space="preserve">
+    <value>Damage taken</value>
+  </data>
+  <data name="stats_time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="stats_cost" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="rows_per_page" xml:space="preserve">
+    <value>Rows per page</value>
+  </data>
+  <data name="stats_avg_damage_taken" xml:space="preserve">
+    <value>Avg damage taken</value>
+  </data>
+  <data name="stats_defeated_count" xml:space="preserve">
+    <value>Times shot down</value>
+  </data>
+  <data name="stats_ms_rank" xml:space="preserve">
+    <value>Battles rank</value>
+  </data>
+  <data name="stats_ms_usage_rate" xml:space="preserve">
+    <value>Usage rate</value>
+  </data>
+  <data name="stats_today_solo" xml:space="preserve">
+    <value>Today in-store solo</value>
+  </data>
+  <data name="stats_today_team" xml:space="preserve">
+    <value>Today in-store team</value>
+  </data>
+  <data name="stats_today_total" xml:space="preserve">
+    <value>Today in-store total</value>
+  </data>
+  <data name="card_info" xml:space="preserve">
+    <value>Card Information</value>
+  </data>
+  <data name="card_access_code" xml:space="preserve">
+    <value>Access code</value>
+  </data>
+  <data name="card_chip_id" xml:space="preserve">
+    <value>ChipId</value>
+  </data>
+  <data name="card_created_at" xml:space="preserve">
+    <value>Card created at</value>
+  </data>
+  <data name="card_access_code_required" xml:space="preserve">
+    <value>Access code cannot be empty!</value>
+  </data>
+  <data name="card_chip_id_required" xml:space="preserve">
+    <value>Card ID cannot be empty!</value>
+  </data>
+  <data name="login_access_or_chip" xml:space="preserve">
+    <value>Access code or ChipId</value>
+  </data>
+  <data name="card_already_exists" xml:space="preserve">
+    <value>This card already exists</value>
+  </data>
+  <data name="bgm_order_title" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="No Entries" xml:space="preserve">
+    <value>No Entries</value>
+  </data>
+  <data name="player_stats_lose_count" xml:space="preserve">
+    <value>Losses</value>
+  </data>
+  <data name="card_screenshots" xml:space="preserve">
+    <value>Screenshots</value>
+  </data>
+  <data name="back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="server_mobile_suit_usages_hint" xml:space="preserve">
+    <value>Mobile suit battle count and usage ranking (clickable)</value>
+  </data>
+  <data name="server_mobile_suit_usage_rates" xml:space="preserve">
+    <value>Usage rate</value>
+  </data>
+  <data name="server_mobile_suit_usages_tab_battles" xml:space="preserve">
+    <value>Battles</value>
+  </data>
+  <data name="stats_rank" xml:space="preserve">
+    <value>Rank</value>
   </data>
   <data name="dialog_ok" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="replay_settings" xml:space="preserve">
-    <value>Replay Settings</value>
+  <data name="dialog_cancel" xml:space="preserve">
+    <value>Cancel</value>
   </data>
-  <data name="replay_view_mode" xml:space="preserve">
-    <value>Replay View</value>
+  <data name="server_mobile_suit_usages_click_hint" xml:space="preserve">
+    <value>Click a mobile suit to view the player leaderboard</value>
   </data>
-  <data name="replay_view_card" xml:space="preserve">
-    <value>None</value>
+  <data name="weekly_score_ranking" xml:space="preserve">
+    <value>Weekly in-store score ranking</value>
   </data>
-  <data name="replay_view_player" xml:space="preserve">
-    <value>Player View</value>
+  <data name="weekly_score_ranking_hint" xml:space="preserve">
+    <value>Ranking refreshes every Monday</value>
   </data>
-  <data name="replay_view_team" xml:space="preserve">
-    <value>Team View</value>
+  <data name="weekly_score" xml:space="preserve">
+    <value>Weekly score</value>
   </data>
-  <data name="replay_view_play" xml:space="preserve">
-    <value>Play View</value>
+  <data name="stats_total_score" xml:space="preserve">
+    <value>Total score</value>
   </data>
-  <data name="replay_view_dynamic" xml:space="preserve">
-    <value>Dynamic View</value>
+  <data name="change_quick_start_ms" xml:space="preserve">
+    <value>Change quick start mobile suit</value>
   </data>
-  <data name="replay_player_slot" xml:space="preserve">
-    <value>Player Slot</value>
+  <data name="change_quick_start_stage" xml:space="preserve">
+    <value>Change quick start stage</value>
   </data>
-  <data name="replay_team_slot" xml:space="preserve">
-    <value>Team Slot</value>
+  <data name="quick_start_burst_type" xml:space="preserve">
+    <value>Quick start burst type</value>
   </data>
-  <data name="replay_timeline" xml:space="preserve">
-    <value>Show Timeline</value>
+  <data name="battle_history_action_log_5" xml:space="preserve">
+    <value>Down / shot down</value>
   </data>
-  <data name="replay_hide_name" xml:space="preserve">
-    <value>Hide Other Players’ Names</value>
+  <data name="battle_history_action_log_6" xml:space="preserve">
+    <value>Revive</value>
   </data>
-  <data name="replay_bgm_default" xml:space="preserve">
-    <value>Default BGM</value>
+  <data name="ms_stats_click_hint" xml:space="preserve">
+    <value>Click a mobile suit to view its detailed battle records</value>
   </data>
-  <data name="delete_card" xml:space="preserve">
-    <value>Delete This Card</value>
+  <data name="recent_battles_click_hint" xml:space="preserve">
+    <value>Click to view detailed battle records</value>
   </data>
-  <data name="delete_card_warning" xml:space="preserve">
-    <value>All information for this card will be permanently deleted. Are you sure you want to delete it?</value>
+  <data name="player_usage_ranking" xml:space="preserve">
+    <value>Player usage rate leaderboard</value>
   </data>
-  <data name="delete_card_irreversible" xml:space="preserve">
-    <value>This action cannot be undone.</value>
+  <data name="player_win_rate_ranking" xml:space="preserve">
+    <value>Player win rate leaderboard</value>
   </data>
-  <data name="delete_card_access_code_prompt" xml:space="preserve">
-    <value>Enter the card’s Access Code to confirm.</value>
+  <data name="mobile_suit_battle_records" xml:space="preserve">
+    <value>Mobile suit battle records</value>
   </data>
-  <data name="delete_card_invalid_access_code" xml:space="preserve">
-    <value>The Access Code is incorrect or the card no longer exists.</value>
+  <data name="battle_history_click_hint" xml:space="preserve">
+    <value>Click to view all detailed battle records of the day</value>
   </data>
-  <data name="delete_card_error" xml:space="preserve">
-    <value>Could not delete the card. Please try again.</value>
+  <data name="unhandled_error_message" xml:space="preserve">
+    <value>Something went wrong while rendering this page.</value>
   </data>
-  <data name="delete_card_success" xml:space="preserve">
-    <value>The card was deleted.</value>
-  </data>
-  <!-- Player statistics -->
-  <data name="stats_tab" xml:space="preserve">
-    <value>Battle Record</value>
-  </data>
-  <data name="stats_battles" xml:space="preserve">
-    <value>Battles</value>
-  </data>
-  <data name="stats_losses" xml:space="preserve">
-    <value>Losses</value>
-  </data>
-  <data name="stats_modes" xml:space="preserve">
-    <value>Overall Results</value>
-  </data>
-  <data name="stats_mode" xml:space="preserve">
-    <value>Mode</value>
-  </data>
-  <data name="stats_performance" xml:space="preserve">
-    <value>Performance</value>
-  </data>
-  <data name="stats_total" xml:space="preserve">
-    <value>Total</value>
-  </data>
-  <data name="stats_today" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="stats_average" xml:space="preserve">
-    <value>Per battle</value>
-  </data>
-  <data name="stats_dealt" xml:space="preserve">
-    <value>Damage dealt</value>
-  </data>
-  <data name="stats_taken" xml:space="preserve">
-    <value>Damage taken</value>
-  </data>
-  <data name="stats_kills" xml:space="preserve">
-    <value>KOs</value>
-  </data>
-  <data name="stats_burst_damage" xml:space="preserve">
-    <value>Burst damage</value>
-  </data>
-  <data name="stats_flawless" xml:space="preserve">
-    <value>No-damage battles</value>
-  </data>
-  <data name="stats_streaks" xml:space="preserve">
-    <value>Ranked 10-win streaks</value>
-  </data>
-  <data name="stats_solo" xml:space="preserve">
-    <value>Local shuffle</value>
-  </data>
-  <data name="stats_team" xml:space="preserve">
-    <value>Local team</value>
-  </data>
-  <data name="stats_rank_solo" xml:space="preserve">
-    <value>Ranked shuffle</value>
-  </data>
-  <data name="stats_rank_team" xml:space="preserve">
-    <value>Ranked team</value>
-  </data>
-  <data name="stats_local_total" xml:space="preserve">
-    <value>Local total</value>
-  </data>
-  <data name="stats_rank_total" xml:space="preserve">
-    <value>Ranked total</value>
-  </data>
-  <data name="stats_sum" xml:space="preserve">
-    <value>All modes</value>
-  </data>
-  <data name="stats_suits" xml:space="preserve">
-    <value>Mobile Suit Results</value>
-  </data>
-  <data name="stats_last" xml:space="preserve">
-    <value>Last used</value>
-  </data>
-  <data name="stats_other" xml:space="preserve">
-    <value>Other modes (est.)</value>
-  </data>
-  <data name="stats_rank" xml:space="preserve">
-    <value>Ranking</value>
-  </data>
-  <data name="stats_own" xml:space="preserve">
-    <value>Your suits</value>
-  </data>
-  <data name="stats_server" xml:space="preserve">
-    <value>Server (same suit)</value>
-  </data>
-  <data name="screenshots_tab" xml:space="preserve">
-    <value>Game Screenshots</value>
-  </data>
-  <data name="screenshots_open" xml:space="preserve">
-    <value>Open Screenshots Folder</value>
-  </data>
-  <data name="screenshots_empty" xml:space="preserve">
-    <value>No screenshots have been saved for this card.</value>
-  </data>
-  <data name="screenshots_local_only" xml:space="preserve">
-    <value>Open the folder on the computer running the server.</value>
-  </data>
-  <data name="screenshots_open_error" xml:space="preserve">
-    <value>Could not open the screenshots folder.</value>
-  </data>
-  <data name="stats_empty" xml:space="preserve">
-    <value>No matching records</value>
-  </data>
-  <data name="stats_load_error" xml:space="preserve">
-    <value>Could not load player data. Please try again.</value>
-  </data>
-  <data name="card_save_interrupted" xml:space="preserve">
-    <value>Saving was interrupted. Some settings may not have been saved. Check them and try again.</value>
-  </data>
-  <data name="stats_retry" xml:space="preserve">
+  <data name="unhandled_error_reload" xml:space="preserve">
     <value>Retry</value>
+  </data>
+  <data name="detailed_battle_records" xml:space="preserve">
+    <value>Detailed battle records</value>
+  </data>
+  <data name="detailed_battle_records_of" xml:space="preserve">
+    <value>- detailed battle records</value>
+  </data>
+  <data name="stats_today_rank_solo" xml:space="preserve">
+    <value>Today ranked solo</value>
+  </data>
+  <data name="stats_today_rank_team" xml:space="preserve">
+    <value>Today ranked team</value>
+  </data>
+  <data name="stats_today_rank_total" xml:space="preserve">
+    <value>Today ranked total</value>
+  </data>
+  <data name="player_stats_usage_rate_rank" xml:space="preserve">
+    <value>Player usage rank</value>
+  </data>
+  <data name="player_stats_battle_count_rank" xml:space="preserve">
+    <value>Player battle rank</value>
+  </data>
+  <data name="player_stats_win_count_rank" xml:space="preserve">
+    <value>Player win rank</value>
+  </data>
+  <data name="player_stats_win_rate_rank" xml:space="preserve">
+    <value>Player win rate rank</value>
+  </data>
+  <data name="own_ranking_title" xml:space="preserve">
+    <value>My mobile suit usage and win rate ranking</value>
+  </data>
+  <data name="window_player_ranking" xml:space="preserve">
+    <value>Player leaderboard</value>
+  </data>
+  <data name="player_battle_count_ranking" xml:space="preserve">
+    <value>Player battle count leaderboard</value>
+  </data>
+  <data name="player_win_count_ranking" xml:space="preserve">
+    <value>Player win count leaderboard</value>
+  </data>
+  <data name="player_stats_own_usage_rate_rank" xml:space="preserve">
+    <value>Usage rank</value>
+  </data>
+  <data name="player_stats_own_battle_count_rank" xml:space="preserve">
+    <value>Battle rank</value>
+  </data>
+  <data name="player_stats_own_win_count_rank" xml:space="preserve">
+    <value>Win rank</value>
+  </data>
+  <data name="player_stats_own_win_rate_rank" xml:space="preserve">
+    <value>Win rate rank</value>
+  </data>
+  <data name="player_stats_global_usage_rate_rank" xml:space="preserve">
+    <value>Player usage rank</value>
+  </data>
+  <data name="player_stats_global_battle_count_rank" xml:space="preserve">
+    <value>Player battle rank</value>
+  </data>
+  <data name="player_stats_global_win_count_rank" xml:space="preserve">
+    <value>Player win rank</value>
+  </data>
+  <data name="player_stats_global_win_rate_rank" xml:space="preserve">
+    <value>Player win rate rank</value>
+  </data>
+  <data name="server_mobile_suit_usages_tab_wins" xml:space="preserve">
+    <value>Wins</value>
+  </data>
+  <data name="server_mobile_suit_usages_tab_win_rate" xml:space="preserve">
+    <value>Win rate</value>
+  </data>
+  <data name="no_screenshots" xml:space="preserve">
+    <value>No screenshots</value>
+  </data>
+  <data name="stats_other_battle_count" xml:space="preserve">
+    <value>Other battles</value>
+  </data>
+  <data name="stats_avg_kills" xml:space="preserve">
+    <value>Avg kills</value>
+  </data>
+  <data name="stats_avg_score" xml:space="preserve">
+    <value>Avg score</value>
+  </data>
+  <data name="stats_avg_overheat" xml:space="preserve">
+    <value>Avg overheat count</value>
+  </data>
+  <data name="stats_avg_burst" xml:space="preserve">
+    <value>Avg burst count</value>
+  </data>
+  <data name="stats_avg_ex_burst" xml:space="preserve">
+    <value>Avg EX burst damage</value>
+  </data>
+  <data name="bgm_drag_remove" xml:space="preserve">
+    <value>Drag here to remove</value>
+  </data>
+  <data name="bgm_list_full" xml:space="preserve">
+    <value>Already 6 BGM tracks, cannot add more</value>
   </data>
 </root>

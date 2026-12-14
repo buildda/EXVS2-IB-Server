@@ -1,6 +1,9 @@
 @page "/Cards/ViewDetail/{ChipId}"
-@using WebUIInfinite.Client.Pages.Components.View
-@inject ILogger<ViewCard> Logger
+@inject ILogger<CustomizeCard> Logger
+@inject ISnackbar Snackbar
+@inject ITriadStageDataService TriadStageDataService
+
+@using WebUIInfinite.Client.Services.Triad
 
 <MudBreadcrumbs Items="breadcrumbs" Class="px-0"></MudBreadcrumbs>
 
@@ -17,40 +20,54 @@
 
 @if (_loading)
 {
-    <MudOverlay Visible="true" DarkBackground="true" ZIndex="9999">
-        <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
-    </MudOverlay>
+    <MudProgressLinear Indeterminate="true" Color="Color.Primary" Class="mb-4" />
 }
 else
 {
     <MudStack Class="mt-2">
-        <MudTabs @bind-ActivePanelIndex="_activeTab" @bind-ActivePanelIndex:after="TabChanged" Outlined="true" Position="Position.Top" Rounded="true" Border="true"
-                 MinimumTabWidth="clamp(88px, 28vw, 160px)" ApplyEffectsToContainer="true" Class="mt-8" PanelClass="pa-2 pa-sm-6">
-            <MudTabPanel Text="@localizer["stats_tab"]">
-                <PlayerStatisticsComponent Context="_viewCardContext" />
+        <MudTabs Outlined="true" Position="Position.Top" Rounded="true" Border="true" ApplyEffectsToContainer="true" Class="mt-8" PanelClass="pa-6"
+                 @bind-ActivePanelIndex="_activeTabIndex">
+            <MudTabPanel Text="@localizer["player_stats_tab"]">
+                <WebUIInfinite.Client.Pages.Components.Statistics.PlayerStatisticsComponent
+                    AccessCode="@AccessCode"
+                    ChipId="@ChipId"
+                />
+            </MudTabPanel>
+            <MudTabPanel Text="@localizer["stats_ms_usage_rate"]">
+                <WebUIInfinite.Client.Pages.Components.Statistics.OwnMobileSuitRankingComponent
+                    AccessCode="@AccessCode" ChipId="@ChipId" Metric="usage"/>
+            </MudTabPanel>
+            <MudTabPanel Text="@localizer["player_stats_battle_count"]">
+                <WebUIInfinite.Client.Pages.Components.Statistics.OwnMobileSuitRankingComponent
+                    AccessCode="@AccessCode" ChipId="@ChipId" Metric="battles"/>
+            </MudTabPanel>
+            <MudTabPanel Text="@localizer["player_stats_win_count"]">
+                <WebUIInfinite.Client.Pages.Components.Statistics.OwnMobileSuitRankingComponent
+                    AccessCode="@AccessCode" ChipId="@ChipId" Metric="wins"/>
+            </MudTabPanel>
+            <MudTabPanel Text="@localizer["player_stats_win_rate"]">
+                <WebUIInfinite.Client.Pages.Components.Statistics.OwnMobileSuitRankingComponent
+                    AccessCode="@AccessCode" ChipId="@ChipId" Metric="winrate"/>
+            </MudTabPanel>
+            <MudTabPanel Text="@localizer["triadcoursescores"]">
+                <WebUIInfinite.Client.Pages.Components.View.TriadViewComponent
+                    TriadCourseConfigs="TriadStageDataService.GetTriadCourseConfigs()"
+                    TriadCourseOverallResult="_viewCardContext.TriadCourseOverallResult"
+                />
             </MudTabPanel>
             <MudTabPanel Text="@localizer["battle_histories"]">
-                @if (!_historyLoaded)
-                {
-                    @if (_historyFailed)
-                    {
-                        <MudAlert Severity="Severity.Error">
-                            @localizer["stats_load_error"]
-                            <MudButton OnClick="ShowAllHistory" Color="Color.Primary">@localizer["stats_retry"]</MudButton>
-                        </MudAlert>
-                    }
-                    else
-                    {
-                        <MudProgressLinear Indeterminate Color="Color.Primary" />
-                    }
-                }
-                else
-                {
-                    <BattleHistoriesComponent BattleHistorySummaries="_viewCardContext.BattleHistorySummaries" />
-                }
+                <WebUIInfinite.Client.Pages.Components.View.BattleHistoriesComponent
+                    AccessCode="@AccessCode"
+                    ChipId="@ChipId"
+                    MobileSuitId="MsId"
+                    BattleHistoryId="BattleId"
+                />
             </MudTabPanel>
-            <MudTabPanel Text="@localizer["screenshots_tab"]">
-                <GameScreenshotsComponent Context="_viewCardContext" />
+            <MudTabPanel Text="@localizer["card_screenshots"]">
+                <WebUIInfinite.Client.Pages.Components.View.CardScreenshotsComponent
+                    AccessCode="@AccessCode"
+                    ChipId="@ChipId"
+                />
             </MudTabPanel>
         </MudTabs>
     </MudStack>

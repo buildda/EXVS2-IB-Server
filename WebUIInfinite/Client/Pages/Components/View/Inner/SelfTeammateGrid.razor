@@ -7,13 +7,15 @@
 
 @{
     var mobileSuitId = BattleHistoryPlayer.MobileSuitId;
+    var skinId = BattleHistoryPlayer.SkinId;
     var pilotImagePath = $"images/pilots/{mobileSuitId}_{BattleHistoryPlayer.CostumeId}.webp";
+    var mobileSuitPath = $"images/mobile_suits/history/self/{mobileSuitId}_{skinId}.webp";
 }
 <MudItem xs="6" Style="margin-top: auto;">
     <MudImage ObjectPosition="ObjectPosition.Center" Src="@pilotImagePath" Fluid="true" ObjectFit="ObjectFit.Cover"/>
 </MudItem>
 <MudItem xs="6">
-    <BattleSuitImage MobileSuitId="@mobileSuitId" SkinId="@BattleHistoryPlayer.SkinId" Mirrored="true" />
+    <MudImage ObjectPosition="ObjectPosition.Center" Src="@mobileSuitPath" Fluid="true" ObjectFit="ObjectFit.Cover"/>
 </MudItem>
 @{
     var mobileSuit = @MobileSuitDataService.GetMobileSuitById(mobileSuitId);
@@ -70,10 +72,16 @@
     <MudImage ObjectPosition="ObjectPosition.Center" Src="@classImage" Width="90" Fluid="true" ObjectFit="ObjectFit.Cover"/>
 </MudItem>
 <MudItem sm="3" Class="my-auto">
-    @if (BattleHistoryPlayer.HasCard && BattleHistoryPlayer.LevelId is >= 1 and <= 1000)
+    @if (BattleHistoryPlayer.HasCard)
     {
-        var levelImage = $"images/player_level/level/{BattleHistoryPlayer.LevelId}.webp";
-        <MudImage ObjectPosition="ObjectPosition.Center" Src="@levelImage" Width="90" Fluid="true" ObjectFit="ObjectFit.Cover"/>
+        <PlayerLevelBadge LevelId="@BattleHistoryPlayer.LevelId"
+                          BadgeId="@BattleHistoryPlayer.PrestigeId"
+                          LevelFolder="@BattleHistoryPlayer.PrestigeId.ToString()"
+                          Width="90"/>
+    }
+    else
+    {
+        <MudImage ObjectPosition="ObjectPosition.Center" Src="images/player_level/NO_CARD.webp" Width="90" Fluid="true" ObjectFit="ObjectFit.Cover"/>
     }
 </MudItem>
 <MudItem xs="2" Class="my-auto" Style="text-align: right;">

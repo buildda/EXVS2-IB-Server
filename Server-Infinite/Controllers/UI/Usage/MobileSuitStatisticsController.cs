@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using ServerInfinite.Handlers.UI.Usage;
 using ServerInfinite.Persistence;
 using WebUIInfinite.Shared.Dto.Usage;
-
 namespace ServerInfinite.Controllers.UI.Usage;
 
 [ApiController]
@@ -23,6 +22,15 @@ public class MobileSuitStatisticsController(IMediator mediator, ServerDbContext 
     public async Task<List<BurstUsageDto>> GetBurstUsages()
     {
         var response = await mediator.Send(new GetBurstUsagesCommand());
+        return response;
+    }
+
+    /// <summary>Use-rate page drill-in: per-player ranking for one mobile suit.</summary>
+    [HttpGet("getPlayerRanking/{mstMobileSuitId}")]
+    [Produces("application/json")]
+    public async Task<List<MobileSuitPlayerRankingDto>> GetPlayerRanking(uint mstMobileSuitId)
+    {
+        var response = await mediator.Send(new GetMobileSuitPlayerRankingCommand(mstMobileSuitId));
         return response;
     }
 }

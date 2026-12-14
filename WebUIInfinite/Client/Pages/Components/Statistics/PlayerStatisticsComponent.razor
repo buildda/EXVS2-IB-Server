@@ -1,0 +1,299 @@
+@using WebUIInfinite.Client.Services.Mastery
+@using WebUIInfinite.Shared.Dto.Statistics
+
+
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" Color="Color.Primary" />
+}
+else if (_errorMessage is not null)
+{
+    <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true">@_errorMessage</MudAlert>
+}
+else if (_statistics is not null)
+{
+    <MudText Typo="Typo.h6" Class="mb-2">@localizer["player_stats_mobile_suit_title"]</MudText>
+
+    <MudText Typo="Typo.body2" Style="font-weight: bold;" Class="mb-2">@localizer["ms_stats_click_hint"]</MudText>
+    <div style="overflow-x: auto; border-radius: 8px; box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2); padding: 0 1px;">
+    <MudTable T="MobileSuitStatisticsRow" Items="_mobileSuitRows" Hover="true" Elevation="0" Breakpoint="Breakpoint.None" RowsPerPage="5" OnRowClick="OnMobileSuitRowClick">
+        <HeaderContent>
+            <MudTh Style="white-space:nowrap; text-align:left; min-width:230px; padding:8px 14px; position:sticky; left:0; z-index:3; background-color:var(--mud-palette-surface);">@localizer["server_mobile_suit_usages_table_ms"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["stats_cost"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:140px; padding:8px 14px;">@localizer["msdialog_mastery"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">EXP</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:100px; padding:8px 14px;">@localizer["stats_other_battle_count"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:80px; padding:8px 14px;">@localizer["player_stats_battle_count"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:80px; padding:8px 14px;">@localizer["player_stats_win_count"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:80px; padding:8px 14px;">@localizer["player_stats_lose_count"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["player_stats_win_rate"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["stats_ms_usage_rate"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["stats_total_damage_dealt"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["stats_total_damage_taken"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["stats_kills"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["stats_total_score"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:100px; padding:8px 14px;">@localizer["stats_overheat_count"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:100px; padding:8px 14px;">@localizer["stats_total_burst_count"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:100px; padding:8px 14px;">@localizer["stats_ex_burst_damage"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["stats_avg_damage"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["stats_avg_damage_taken"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["stats_avg_kills"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">@localizer["stats_avg_score"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:100px; padding:8px 14px;">@localizer["stats_avg_overheat"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:100px; padding:8px 14px;">@localizer["stats_avg_burst"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:110px; padding:8px 14px;">@localizer["stats_avg_ex_burst"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:100px; padding:8px 14px;">@localizer["stats_no_damage_battles"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">Fighting</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">Shooting</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:90px; padding:8px 14px;">Extend</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:110px; padding:8px 14px;">@localizer["player_stats_own_usage_rate_rank"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:110px; padding:8px 14px;">@localizer["player_stats_own_battle_count_rank"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:110px; padding:8px 14px;">@localizer["player_stats_own_win_count_rank"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:110px; padding:8px 14px;">@localizer["player_stats_own_win_rate_rank"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:110px; padding:8px 14px;">@localizer["player_stats_global_usage_rate_rank"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:110px; padding:8px 14px;">@localizer["player_stats_global_battle_count_rank"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:110px; padding:8px 14px;">@localizer["player_stats_global_win_count_rank"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:110px; padding:8px 14px;">@localizer["player_stats_global_win_rate_rank"]</MudTh>
+            <MudTh Style="white-space:nowrap; text-align:center; min-width:140px; padding:8px 14px;">@localizer["stats_last_played"]</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="@localizer["server_mobile_suit_usages_table_ms"]" Style="padding:8px 14px; white-space: normal; position:sticky; left:0; z-index:2; background-color:var(--mud-palette-surface);">
+                <div class="d-flex flex-grow-1 gap-4" style="align-items: center;">
+                    <div class="d-flex flex-none my-auto">
+                        <MudImage ObjectPosition="ObjectPosition.Center" Width="120" Fluid="true" ObjectFit="ObjectFit.Cover"
+                                  Src="@($"images/mobile_suits/{context.MstMobileSuitId}.webp")" />
+                    </div>
+                    <div class="d-flex my-auto"
+                         style="flex: 1 1 auto; min-width: 0; max-width: 110px; white-space: normal; word-break: break-word; line-height: 1.2;">
+                        @context.Name
+                    </div>
+                </div>
+            </MudTd>
+            <MudTd DataLabel="@localizer["stats_cost"]" Style="text-align:center; white-space:nowrap; padding:8px 14px;">
+                <span style="@GetCostStyle(context.Cost)">@context.Cost</span>
+            </MudTd>
+            <MudTd DataLabel="@localizer["msdialog_mastery"]" Style="text-align:center; padding:8px 14px;">
+                @if (context.Mastery.UseDescription)
+                {
+                    <span style="font-style: italic; font-weight: bold; color: #fe0;">@context.Mastery.Description</span>
+                }
+                else
+                {
+                    <MudImage ObjectPosition="ObjectPosition.Center" Width="100" Fluid="true" ObjectFit="ObjectFit.Cover"
+                              Src="@($"images/mastery/mobile_suit/{context.Mastery.Id}.webp")" />
+                }
+            </MudTd>
+            <MudTd DataLabel="EXP" Style="text-align:center">@context.Exp</MudTd>
+            <MudTd DataLabel="@localizer["stats_other_battle_count"]" Style="text-align:center">@(context.Exp > context.BattleCount ? context.Exp - context.BattleCount : 0)</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_battle_count"]" Style="text-align:center; white-space:nowrap">@context.BattleCount</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_win_count"]" Style="text-align:center; white-space:nowrap">@context.WinCount</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_lose_count"]" Style="text-align:center; white-space:nowrap">@context.LoseCount</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_win_rate"]" Style="text-align:center; white-space:nowrap">@FormatRate(context.WinRate)</MudTd>
+            <MudTd DataLabel="@localizer["stats_ms_usage_rate"]" Style="text-align:center">@FormatRate(context.UsageRate)</MudTd>
+            <MudTd DataLabel="@localizer["stats_total_damage_dealt"]" Style="text-align:center">@context.TotalGivenDamage</MudTd>
+            <MudTd DataLabel="@localizer["stats_total_damage_taken"]" Style="text-align:center">@context.TotalTakenDamage</MudTd>
+            <MudTd DataLabel="@localizer["stats_kills"]" Style="text-align:center; white-space:nowrap">@context.KillCount</MudTd>
+            <MudTd DataLabel="@localizer["stats_total_score"]" Style="text-align:center">@context.TotalScore</MudTd>
+            <MudTd DataLabel="@localizer["stats_overheat_count"]" Style="text-align:center">@context.OverheatCount</MudTd>
+            <MudTd DataLabel="@localizer["stats_total_burst_count"]" Style="text-align:center">@context.BurstCount</MudTd>
+            <MudTd DataLabel="@localizer["stats_ex_burst_damage"]" Style="text-align:center">@context.ExBurstDamage</MudTd>
+            <MudTd DataLabel="@localizer["stats_avg_damage"]" Style="text-align:center">@FormatNumber(context.AverageDamage)</MudTd>
+            <MudTd DataLabel="@localizer["stats_avg_damage_taken"]" Style="text-align:center">@FormatNumber(context.AverageDamageTaken)</MudTd>
+            <MudTd DataLabel="@localizer["stats_avg_kills"]" Style="text-align:center">@FormatNumber(context.KillsPerBattle)</MudTd>
+            <MudTd DataLabel="@localizer["stats_avg_score"]" Style="text-align:center">@FormatNumber(context.AvgScore)</MudTd>
+            <MudTd DataLabel="@localizer["stats_avg_overheat"]" Style="text-align:center">@FormatNumber(context.AvgOverheat)</MudTd>
+            <MudTd DataLabel="@localizer["stats_avg_burst"]" Style="text-align:center">@FormatNumber(context.AvgBurst)</MudTd>
+            <MudTd DataLabel="@localizer["stats_avg_ex_burst"]" Style="text-align:center">@FormatNumber(context.AvgExBurst)</MudTd>
+            <MudTd DataLabel="@localizer["stats_no_damage_battles"]" Style="text-align:center">@context.NoDamageBattleCount</MudTd>
+            <MudTd DataLabel="Fighting" Style="text-align:center">@FormatBurstCount(context.FightingBurstCount, context)</MudTd>
+            <MudTd DataLabel="Shooting" Style="text-align:center">@FormatBurstCount(context.ShootingBurstCount, context)</MudTd>
+            <MudTd DataLabel="Extend" Style="text-align:center">@FormatBurstCount(context.ExtendBurstCount, context)</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_own_usage_rate_rank"]" Style="text-align:center">@(context.OwnUsageRateRank == 0 ? "-" : context.OwnUsageRateRank.ToString())</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_own_battle_count_rank"]" Style="text-align:center">@(context.OwnBattleCountRank == 0 ? "-" : context.OwnBattleCountRank.ToString())</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_own_win_count_rank"]" Style="text-align:center">@(context.OwnWinCountRank == 0 ? "-" : context.OwnWinCountRank.ToString())</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_own_win_rate_rank"]" Style="text-align:center">@(context.OwnWinRateRank == 0 ? "-" : context.OwnWinRateRank.ToString())</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_global_usage_rate_rank"]" Style="text-align:center">@(context.UsageRateRank == 0 ? "-" : context.UsageRateRank.ToString())</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_global_battle_count_rank"]" Style="text-align:center">@(context.BattleCountRank == 0 ? "-" : context.BattleCountRank.ToString())</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_global_win_count_rank"]" Style="text-align:center">@(context.WinCountRank == 0 ? "-" : context.WinCountRank.ToString())</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_global_win_rate_rank"]" Style="text-align:center">@(context.WinRateRank == 0 ? "-" : context.WinRateRank.ToString())</MudTd>
+            <MudTd DataLabel="@localizer["stats_last_played"]" Style="text-align:center">@context.LastPlayed</MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@_mobileSuitPageSizeOptions" />
+        </PagerContent>
+        <NoRecordsContent>
+            <MudText Class="pa-2">-</MudText>
+        </NoRecordsContent>
+    </MudTable>
+    </div>
+
+    <MudText Typo="Typo.h6" Class="mt-8 mb-2">@localizer["player_stats_title"]</MudText>
+
+    <MudSimpleTable Elevation="5" Hover="true">
+        <thead>
+            <tr>
+                <th>@localizer["player_stats_mode"]</th>
+                <th style="text-align: center">@localizer["player_stats_battle_count"]</th>
+                <th style="text-align: center">@localizer["player_stats_win_count"]</th>
+                <th style="text-align: center">@localizer["player_stats_lose_count"]</th>
+                <th style="text-align: center">@localizer["player_stats_win_rate"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in _modeRows)
+            {
+                <tr>
+                    <td>@localizer[row.LabelKey]</td>
+                    <td style="text-align: center">@row.Statistics.BattleCount</td>
+                    <td style="text-align: center">@row.Statistics.WinCount</td>
+                    <td style="text-align: center">@row.Statistics.LoseCount</td>
+                    <td style="text-align: center">@FormatRate(row.Statistics.WinRate)</td>
+                </tr>
+            }
+        </tbody>
+    </MudSimpleTable>
+
+    <MudText Typo="Typo.h6" Class="mt-8 mb-2">@localizer["stats_overall_title"]</MudText>
+
+    <MudGrid>
+        <MudItem xs="12" md="6">
+            <MudSimpleTable Elevation="5" Hover="true">
+                <tbody>
+                    <tr>
+                        <td>@localizer["stats_total_damage_dealt"]</td>
+                        <td style="text-align: right">@_statistics.Overall.TotalGivenDamage</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_total_damage_taken"]</td>
+                        <td style="text-align: right">@_statistics.Overall.TotalTakenDamage</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_kills"]</td>
+                        <td style="text-align: right">@_statistics.Overall.KillCount</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_total_score"]</td>
+                        <td style="text-align: right">@_statistics.Overall.TotalScore</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_overheat_count"]</td>
+                        <td style="text-align: right">@_statistics.Overall.OverheatCount</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_total_burst_count"]</td>
+                        <td style="text-align: right">@_statistics.Overall.BurstCount</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_ex_burst_damage"]</td>
+                        <td style="text-align: right">@_statistics.Overall.ExBurstDamage</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_avg_damage"]</td>
+                        <td style="text-align: right">@FormatNumber(_statistics.Overall.AverageDamage)</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_avg_damage_taken"]</td>
+                        <td style="text-align: right">@FormatNumber(_statistics.Overall.AverageDamageTaken)</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_avg_kills"]</td>
+                        <td style="text-align: right">@FormatNumber(AvgOverall(x => x.KillCount))</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_avg_score"]</td>
+                        <td style="text-align: right">@FormatNumber(AvgOverall(x => x.TotalScore))</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_avg_overheat"]</td>
+                        <td style="text-align: right">@FormatNumber(AvgOverall(x => x.OverheatCount))</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_avg_burst"]</td>
+                        <td style="text-align: right">@FormatNumber(AvgOverall(x => x.BurstCount))</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_avg_ex_burst"]</td>
+                        <td style="text-align: right">@FormatNumber(AvgOverall(x => x.ExBurstDamage))</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_no_damage_battles"]</td>
+                        <td style="text-align: right">@_statistics.Overall.NoDamageBattleCount</td>
+                    </tr>
+                    <tr>
+                        <td>@localizer["stats_class_10_win_streak"]</td>
+                        <td style="text-align: right">@_statistics.Overall.ClassTenConsecutiveWinCount</td>
+                    </tr>
+                </tbody>
+            </MudSimpleTable>
+        </MudItem>
+        <MudItem xs="12" md="3">
+            <MudTable T="BurstStatisticsRow" Items="_burstRows" Hover="true" Elevation="5" Breakpoint="Breakpoint.None">
+                <HeaderContent>
+                    <MudTh>@localizer["stats_burst_type"]</MudTh>
+                    <MudTh Style="text-align:center">@localizer["player_stats_battle_count"]</MudTh>
+                    <MudTh Style="text-align:center">@localizer["player_stats_win_rate"]</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="@localizer["stats_burst_type"]">@context.Name</MudTd>
+                    <MudTd DataLabel="@localizer["player_stats_battle_count"]" Style="text-align:center">@context.BattleCount</MudTd>
+                    <MudTd DataLabel="@localizer["player_stats_win_rate"]" Style="text-align:center">@FormatRate(context.WinRate)</MudTd>
+                </RowTemplate>
+                <NoRecordsContent>
+                    <MudText Class="pa-2">-</MudText>
+                </NoRecordsContent>
+            </MudTable>
+        </MudItem>
+        <MudItem xs="12" md="3">
+            <MudTable T="CostStatisticsRow" Items="_costRows" Hover="true" Elevation="5" Breakpoint="Breakpoint.None">
+                <HeaderContent>
+                    <MudTh>@localizer["stats_cost"]</MudTh>
+                    <MudTh Style="text-align:center">@localizer["player_stats_battle_count"]</MudTh>
+                    <MudTh Style="text-align:center">@localizer["player_stats_win_rate"]</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="@localizer["stats_cost"]">
+                        <span style="@GetCostStyle(context.Cost)">@context.Cost</span>
+                    </MudTd>
+                    <MudTd DataLabel="@localizer["player_stats_battle_count"]" Style="text-align:center">@context.BattleCount</MudTd>
+                    <MudTd DataLabel="@localizer["player_stats_win_rate"]" Style="text-align:center">@FormatRate(context.WinRate)</MudTd>
+                </RowTemplate>
+                <NoRecordsContent>
+                    <MudText Class="pa-2">-</MudText>
+                </NoRecordsContent>
+            </MudTable>
+        </MudItem>
+    </MudGrid>
+
+    <MudText Typo="Typo.h6" Class="mt-8 mb-2">@localizer["stats_recent_battles"]</MudText>
+
+    <MudText Typo="Typo.body2" Style="font-weight: bold;" Class="mb-2">@localizer["recent_battles_click_hint"]</MudText>
+    <MudTable T="RecentBattleRow" Items="_recentBattleRows" Hover="true" Elevation="5" OnRowClick="OnRecentBattleRowClick">
+        <HeaderContent>
+            <MudTh>@localizer["stats_date"]</MudTh>
+            <MudTh>@localizer["player_stats_mode"]</MudTh>
+            <MudTh>@localizer["server_mobile_suit_usages_table_ms"]</MudTh>
+            <MudTh>@localizer["stats_result"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["stats_damage_dealt"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["stats_damage_taken"]</MudTh>
+            <MudTh Style="text-align:center">@localizer["stats_time"]</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="@localizer["stats_date"]">@context.Date</MudTd>
+            <MudTd DataLabel="@localizer["player_stats_mode"]">@context.Mode</MudTd>
+            <MudTd DataLabel="@localizer["server_mobile_suit_usages_table_ms"]">@context.MobileSuitName</MudTd>
+            <MudTd DataLabel="@localizer["stats_result"]">
+                <span style="@(context.IsWin ? "color: #2196f3;" : "color: #f44336;")">@context.Result</span>
+            </MudTd>
+            <MudTd DataLabel="@localizer["stats_damage_dealt"]" Style="text-align:center">@context.GivenDamage</MudTd>
+            <MudTd DataLabel="@localizer["stats_damage_taken"]" Style="text-align:center">@context.TakenDamage</MudTd>
+            <MudTd DataLabel="@localizer["stats_time"]" Style="text-align:center">@context.Time</MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager RowsPerPageString="@localizer["rows_per_page"]" PageSizeOptions="@_recentBattlePageSizeOptions" />
+        </PagerContent>
+        <NoRecordsContent>
+            <MudText Class="pa-2">-</MudText>
+        </NoRecordsContent>
+    </MudTable>
+}
